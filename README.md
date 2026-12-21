@@ -1,6 +1,7 @@
 # Vero o Falso — Italiano 3 (6 Rounds · 63 Questions)
 
-**Live App:** https://appuccinohub.github.io/vero-o-falso/
+**Live App (Italian 3):** https://appuccinohub.github.io/vero-o-falso/
+**Italian 2 version:** https://appuccinohub.github.io/vero-o-falso/level2.html
 
 ### Direct Links
 - **Full Activity Hub (Opening Directions + All 6 Rounds · 63 Questions):** https://appuccinohub.github.io/vero-o-falso/

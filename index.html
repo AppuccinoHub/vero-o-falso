@@ -406,6 +406,9 @@ body[data-lang="it"] .bi-en { display: none !important; }
   .card-intro{font-size:.74em;padding:3px 10px;border-radius:12px;}
   .art-frame img{max-height:145px!important;}
 }
+
+.next-btn.next-big{font-size:1.15em;padding:14px 26px;border-radius:999px;border:3px solid #FFF;background:linear-gradient(180deg,#2FA36B,#17713F);box-shadow:0 6px 0 #0C3F22;font-weight:900;font-family:var(--fun);}
+.next-btn.next-big:active{transform:translateY(4px);box-shadow:0 2px 0 #0C3F22;}
 </style>
 </head>
 <body data-lang="both">
@@ -425,6 +428,7 @@ body[data-lang="it"] .bi-en { display: none !important; }
     </button>
     <div class="progress-dots" id="progressDots" aria-label="Progress"></div>
     <div class="controls">
+      <a class="top-btn" id="lvlLink" href="https://appuccinohub.github.io/vero-o-falso/level2.html">Italian 2 version</a>
       <button class="top-btn active" id="btnLang" type="button" title="Toggle EN + IT / EN / IT">EN + IT</button>
       <button class="top-btn" id="btnProjector" type="button" aria-pressed="false">Projector</button>
       <button class="top-btn active" id="btnSound" type="button" aria-pressed="true">Sound: On</button>
@@ -561,6 +565,20 @@ function applyOrder(key, fresh){
   var arr = getRoundList(key);
   arr.length=0; list.forEach(function(x){ arr.push(x); });
 }
+
+
+function openWhyAfterCorrect(){
+  clearAutoTimer();
+  var d=document.getElementById("whyDrawer"); if(d) d.classList.add("show");
+  var n=document.getElementById("nextNow");
+  if(n){ n.classList.add("next-big"); setTimeout(function(){ try{ n.scrollIntoView({block:"end",behavior:"smooth"}); }catch(_e){} },60); }
+}
+document.addEventListener("keydown", function(e){
+  if(!state.answered) return;
+  if(e.key!=="Enter" && e.key!==" " && e.key!=="Spacebar") return;
+  var a=document.activeElement; if(a && (a.tagName==="BUTTON" || a.tagName==="TEXTAREA" || (a.tagName==="INPUT" && !a.disabled))) return;
+  var n=document.getElementById("nextNow"); if(n){ e.preventDefault(); n.click(); }
+});
 
 const STORE_KEY = "vof_italiano3_progress_v1";
 function loadProgress() {
@@ -952,11 +970,11 @@ function submitVF(choice) {
       '<div class="feedback-head"><span>Esatto! · Spot on!</span></div>' +
       biHTML(item.why_it, item.why_en) +
       '<div class="feedback-actions">' +
-        '<span class="auto-note">Moving to next card automatically… · Avanti automaticamente…</span>' +
+        '<span class="auto-note">Read the why, then tap Next · Leggi e poi Avanti</span>' +
         '<button class="next-btn" id="nextNow" type="button">Next · Avanti →</button>' +
       '</div>';
     document.getElementById("nextNow").onclick = function() { sfx.click(); advanceCard(); };
-    state.autoTimer = setTimeout(advanceCard, 2100);
+    openWhyAfterCorrect();
   } else {
     sfx.gentle();
     fb.classList.add("gentle");
@@ -1071,14 +1089,14 @@ function checkUsalo() {
       biHTML(item.why_it, item.why_en) +
       '<div class="feedback-actions">' +
         '<button class="listen-btn" id="usaloListen" type="button">Listen · Ascolta</button>' +
-        '<span class="auto-note">Moving to next card…</span>' +
+        '<span class="auto-note">Read the why, then tap Next · Leggi e poi Avanti</span>' +
         '<button class="next-btn" id="nextNow" type="button">Next · Avanti →</button>' +
       '</div>';
     const lBtn = document.getElementById("usaloListen");
     lBtn.onclick = function() { playClip(item.audio, lBtn); };
     setTimeout(function(){ if (state.view === "r3") playClip(item.audio, lBtn); }, 900);
     document.getElementById("nextNow").onclick = function() { sfx.click(); advanceCard(); };
-    state.autoTimer = setTimeout(advanceCard, 2400);
+    openWhyAfterCorrect();
   } else if (bare.includes(val)) {
     sfx.gentle();
     fb.className = "feedback-banner show gentle";

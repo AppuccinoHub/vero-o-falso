@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vero o Falso — Italian 2</title>
+<style>
+:root {
+  --pine-dark: #133526;
+  --pine: #163D2C;
+  --pine-mid: #1E563B;
+  --pine-soft: #E9F1EC;
+  --crimson: #8F1D2C;
+  --crimson-mid: #A82436;
+  --crimson-soft: #FBECEF;
+  --gold: #C8922A;
+  --gold-light: #E7C266;
+  --gold-ink: #7A5207;
+  --gold-soft: #FDF5E3;
+  --bg: #F3EDE0;
+  --surface: #FBF8F1;
+  --surface-alt: #F6F0E4;
+  --ink: #1A241F;
+  --ink-muted: #42524A;
+  --border: #D9CCB0;
+  --shadow: 0 10px 28px rgba(22, 61, 44, 0.12);
+  --radius: 18px;
+  --base-size: 18px;
+}
+body.projector { --base-size: 24px; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: hidden;
+  background-color: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--base-size); line-height: 1.5; -webkit-font-smoothing: antialiased;
+}
+body {
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(200, 146, 42, 0.08) 0, rgba(200, 146, 42, 0) 26%),
+    radial-gradient(circle at 88% 18%, rgba(22, 61, 44, 0.07) 0, rgba(22, 61, 44, 0) 28%),
+    radial-gradient(circle at 85% 86%, rgba(143, 29, 44, 0.06) 0, rgba(143, 29, 44, 0) 30%),
+    radial-gradient(circle at 15% 85%, rgba(200, 146, 42, 0.07) 0, rgba(200, 146, 42, 0) 28%);
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+.holiday-trim {
+  width: 100%; height: 10px;
+  background: repeating-linear-gradient(90deg, var(--pine-dark) 0 28px, var(--gold) 28px 34px, var(--crimson) 34px 62px, var(--gold) 62px 68px);
+  border-bottom: 2px solid var(--gold-light);
+}
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: linear-gradient(180deg, var(--pine-dark) 0%, var(--pine) 100%);
+  color: #FBF8F1; border-bottom: 3px solid var(--gold);
+  box-shadow: 0 4px 16px rgba(19, 53, 38, 0.22);
+}
+.topbar-inner {
+  max-width: 1220px; margin: 0 auto; padding: 10px 14px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; background: transparent; border: none;
+  color: #FBF8F1; cursor: pointer; padding: 4px 6px; border-radius: 10px; text-align: left;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.brand:hover { background: rgba(255,255,255,0.08); }
+.brand-title { font-size: 1.18em; font-weight: 700; letter-spacing: 0.01em; line-height: 1.15; color: #FBF8F1; }
+.brand-sub {
+  display: block; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.65em; color: var(--gold-light); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600;
+}
+.progress-dots { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; max-width: 100%; }
+.dot {
+  width: 11px; height: 11px; border-radius: 50%;
+  background: rgba(251, 248, 241, 0.28); border: 1.5px solid rgba(231, 194, 102, 0.6);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.dot.done { background: var(--gold-light); border-color: #FFF7DE; }
+.dot.current { background: #FBF8F1; border-color: var(--gold-light); transform: scale(1.28); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.top-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 999px;
+  border: 1.5px solid var(--gold-light); background: rgba(251, 248, 241, 0.1);
+  color: #FBF8F1; font-size: 0.78em; font-weight: 700; cursor: pointer; line-height: 1.1; white-space: nowrap;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.top-btn:hover { background: rgba(231, 194, 102, 0.24); }
+.top-btn:active { transform: scale(0.96); }
+.top-btn.active { background: var(--gold-light); color: var(--pine-dark); border-color: #FFF7DE; }
+.top-btn:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 2px; }
+.festive-motifs {
+  max-width: 1220px; width: 100%; margin: 0 auto; padding: 6px 16px 0;
+  display: flex; align-items: center; justify-content: space-between; pointer-events: none; opacity: 0.9;
+}
+.main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 12px 16px 32px; }
+.bi { display: flex; flex-direction: column; gap: 5px; }
+.bi-line { display: flex; align-items: baseline; gap: 8px; }
+.lang-pill {
+  flex: 0 0 auto; display: inline-block; font-size: 0.66em; font-weight: 800;
+  letter-spacing: 0.05em; padding: 2px 6px; border-radius: 5px; text-transform: uppercase;
+}
+.lang-pill.it { background: var(--pine-soft); color: var(--pine-dark); border: 1px solid rgba(22, 61, 44, 0.25); }
+.lang-pill.en { background: var(--gold-soft); color: var(--gold-ink); border: 1px solid rgba(200, 146, 42, 0.35); }
+body[data-lang="en"] .bi-it { display: none !important; }
+body[data-lang="it"] .bi-en { display: none !important; }
+.story-card {
+  background: var(--surface); border: 2px solid var(--gold); border-radius: var(--radius);
+  box-shadow: var(--shadow), inset 0 0 0 4px var(--surface), inset 0 0 0 5.5px rgba(200, 146, 42, 0.36);
+  padding: 22px; position: relative;
+}
+.vote-bar {
+  background: var(--surface); border: 2px solid var(--pine); border-radius: 16px;
+  padding: 12px 16px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(22, 61, 44, 0.1); display: none;
+}
+.vote-bar.open { display: block; }
+.vote-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.vote-title { font-weight: 800; color: var(--pine-dark); font-size: 0.92em; display: flex; align-items: center; gap: 8px; }
+.vote-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vote-btn {
+  padding: 8px 14px; border-radius: 12px; font-weight: 800; font-size: 0.85em;
+  cursor: pointer; border: 2px solid var(--gold); transition: transform 0.1s ease;
+}
+.vote-btn:active { transform: scale(0.95); }
+.vote-btn.vero { background: var(--pine); color: #FBF8F1; }
+.vote-btn.falso { background: var(--crimson); color: #FBF8F1; }
+.vote-btn.lock { background: var(--gold-soft); color: var(--pine-dark); border-color: var(--gold); }
+.vote-btn.reset { background: #EFE8D8; color: var(--ink); border-color: #B9A989; }
+.vote-btn.reset.confirm { background: var(--crimson); color: #FBF8F1; border-color: var(--gold-light); }
+.vote-meter-wrap { margin-top: 10px; display: flex; align-items: center; gap: 10px; }
+.vote-meter {
+  flex: 1; height: 14px; background: #E8DFCA; border-radius: 999px;
+  overflow: hidden; display: flex; border: 1px solid #CBB993;
+}
+.vote-fill-v { background: var(--pine-mid); height: 100%; transition: width 0.2s ease; }
+.vote-fill-f { background: var(--crimson-mid); height: 100%; transition: width 0.2s ease; }
+.vote-status { font-size: 0.82em; font-weight: 700; color: var(--pine-dark); min-width: 150px; text-align: right; }
+.hub-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; align-items: center; }
+.hero-frame {
+  border: 3px solid var(--gold); border-radius: 16px; padding: 6px;
+  background: linear-gradient(135deg, #FBF8F1, #F1E5C8); box-shadow: 0 8px 22px rgba(22, 61, 44, 0.14);
+}
+.hero-frame img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.hub-title { font-family: Georgia, "Times New Roman", serif; font-size: 2em; line-height: 1.15; color: var(--pine-dark); margin: 0 0 8px; }
+.hub-badge {
+  display: inline-flex; align-items: center; gap: 6px; background: var(--crimson); color: #FBF8F1;
+  font-size: 0.76em; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--gold-light); margin-bottom: 10px;
+}
+.directions-box {
+  background: var(--surface-alt); border: 1.5px solid var(--border); border-left: 5px solid var(--pine);
+  border-radius: 12px; padding: 14px 16px; margin: 14px 0;
+}
+.round-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+.round-tile {
+  background: var(--surface); border: 2px solid var(--border); border-top: 5px solid var(--pine);
+  border-radius: 15px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+  gap: 10px; box-shadow: 0 4px 14px rgba(22, 61, 44, 0.07);
+}
+.round-tile.r2 { border-top-color: var(--crimson); }
+.round-tile.r3 { border-top-color: var(--gold); }
+.round-tile h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.12em; color: var(--pine-dark); }
+.round-meta { font-size: 0.8em; font-weight: 700; color: var(--gold-ink); }
+.primary-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px;
+  border-radius: 12px; border: 2px solid var(--gold);
+  background: linear-gradient(180deg, var(--pine-mid) 0%, var(--pine-dark) 100%);
+  color: #FBF8F1; font-size: 0.95em; font-weight: 800; cursor: pointer; width: 100%;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.primary-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(22, 61, 44, 0.22); }
+.primary-cta:active { transform: translateY(0); }
+.primary-cta.crimson { background: linear-gradient(180deg, var(--crimson-mid) 0%, var(--crimson) 100%); }
+.primary-cta.gold-cta { background: linear-gradient(180deg, #9A6B11 0%, #754E07 100%); }
+.round-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 14px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1.5px solid var(--border);
+}
+.round-pill {
+  display: inline-flex; align-items: center; gap: 8px; font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 1.1em; color: var(--pine-dark);
+}
+.card-counter {
+  font-size: 0.85em; font-weight: 800; color: var(--crimson); background: var(--crimson-soft);
+  padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(143, 29, 44, 0.28);
+}
+.card-grid { display: grid; grid-template-columns: minmax(260px, 44%) 1fr; gap: 24px; align-items: start; }
+.art-col { display: flex; flex-direction: column; gap: 10px; }
+.art-frame {
+  border: 3px solid var(--gold); border-radius: 16px; padding: 6px;
+  background: linear-gradient(145deg, #FFFDF7, #EFE2C2);
+  box-shadow: 0 8px 20px rgba(22, 61, 44, 0.14); cursor: pointer;
+  transition: transform 0.15s ease; width: 100%; text-align: left;
+}
+.art-frame:hover { transform: translateY(-2px); }
+.art-frame img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.art-caption {
+  font-size: 0.78em; font-weight: 700; color: var(--ink-muted); text-align: center;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.clue-box {
+  display: none; background: var(--gold-soft); border: 1.5px solid var(--gold);
+  border-radius: 12px; padding: 10px 12px; font-size: 0.88em;
+}
+.clue-box.show { display: block; }
+.work-col { display: flex; flex-direction: column; gap: 14px; }
+.topic-tag {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  background: var(--pine-soft); color: var(--pine-dark); border: 1px solid rgba(22, 61, 44, 0.25);
+  border-radius: 999px; padding: 4px 12px; font-size: 0.78em; font-weight: 800;
+}
+.sentence-box { background: #FFFDF8; border: 2px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+.italian-sentence { font-family: Georgia, "Times New Roman", serif; font-size: 1.48em; line-height: 1.38; color: var(--ink); margin: 0 0 12px; }
+.italian-sentence mark {
+  background: #F9E3A6; color: var(--pine-dark); padding: 1px 6px; border-radius: 6px;
+  font-weight: 700; border-bottom: 2px solid var(--gold);
+}
+.listen-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+  border: 2px solid var(--pine); background: var(--pine-soft); color: var(--pine-dark);
+  font-size: 0.88em; font-weight: 800; cursor: pointer; transition: background 0.15s ease, transform 0.1s ease;
+}
+.listen-btn:hover { background: #D7E8DD; }
+.listen-btn:active { transform: scale(0.96); }
+.listen-btn.playing { background: var(--pine); color: #FBF8F1; }
+.vf-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.vf-btn {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 18px 16px; border-radius: 16px; border: 3px solid var(--gold-light);
+  color: #FBF8F1; font-family: Georgia, "Times New Roman", serif; font-size: 1.35em; font-weight: 700;
+  letter-spacing: 0.04em; cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.vf-btn::after {
+  content: ""; position: absolute; inset: 4px; border-radius: 11px;
+  border: 1px dashed rgba(255, 245, 214, 0.45); pointer-events: none;
+}
+.vf-btn.vero { background: linear-gradient(180deg, #216143 0%, #163D2C 100%); box-shadow: 0 6px 0 #0D261B, 0 10px 18px rgba(22, 61, 44, 0.22); }
+.vf-btn.falso { background: linear-gradient(180deg, #B2283B 0%, #8F1D2C 100%); box-shadow: 0 6px 0 #5E111C, 0 10px 18px rgba(143, 29, 44, 0.22); }
+.vf-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
+.vf-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.3); }
+.vf-btn:disabled { opacity: 0.65; cursor: default; transform: none; }
+.vf-btn.chosen { outline: 4px solid var(--gold); outline-offset: 2px; opacity: 1; }
+.vf-sub {
+  display: block; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.48em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #FCE9B8;
+}
+.hint-banner { display: none; background: var(--gold-soft); border: 2px solid var(--gold); border-radius: 14px; padding: 12px 15px; }
+.hint-banner.show { display: block; }
+.feedback-banner { display: none; border-radius: 14px; padding: 15px 18px; border: 2px solid var(--pine); background: var(--pine-soft); }
+.feedback-banner.show { display: block; }
+.feedback-banner.gentle { border-color: var(--gold); background: #FEF8EB; }
+.feedback-head { font-family: Georgia, "Times New Roman", serif; font-size: 1.08em; font-weight: 700; color: var(--pine-dark); margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+.feedback-banner.gentle .feedback-head { color: var(--crimson); }
+.feedback-actions { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.auto-note { font-size: 0.8em; font-weight: 700; color: var(--pine); }
+.next-btn { padding: 10px 18px; border-radius: 12px; border: 2px solid var(--gold); background: var(--pine); color: #FBF8F1; font-size: 0.9em; font-weight: 800; cursor: pointer; }
+.next-btn:hover { background: var(--pine-mid); }
+.usalo-frame { font-family: Georgia, "Times New Roman", serif; font-size: 1.35em; line-height: 1.5; color: var(--ink); margin: 0 0 12px; }
+.blank-slot {
+  display: inline-block; min-width: 110px; padding: 2px 10px;
+  border-bottom: 3px solid var(--crimson); background: var(--gold-soft);
+  border-radius: 6px 6px 0 0; color: var(--pine-dark); font-weight: 700;
+}
+.type-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.type-input {
+  flex: 1; min-width: 190px; padding: 12px 14px; border-radius: 12px;
+  border: 2px solid var(--pine); background: #FFFFFF; color: var(--ink); font-size: 1em; font-weight: 600;
+}
+.check-btn {
+  padding: 12px 20px; border-radius: 12px; border: 2px solid var(--gold);
+  background: linear-gradient(180deg, var(--pine-mid), var(--pine-dark));
+  color: #FBF8F1; font-size: 0.95em; font-weight: 800; cursor: pointer;
+}
+.chips-toggle {
+  align-self: flex-start; background: transparent; border: 1.5px solid var(--pine);
+  color: var(--pine-dark); border-radius: 999px; padding: 6px 14px; font-size: 0.82em; font-weight: 700; cursor: pointer;
+}
+.chips-toggle:hover { background: var(--pine-soft); }
+.chips-tray {
+  display: none; flex-wrap: wrap; gap: 8px; padding: 12px;
+  background: var(--surface-alt); border: 1.5px dashed var(--gold); border-radius: 12px;
+}
+.chips-tray.open { display: flex; }
+.chip-btn {
+  padding: 8px 14px; border-radius: 999px; border: 2px solid var(--pine);
+  background: #FFFDF8; color: var(--pine-dark); font-size: 0.92em; font-weight: 700; cursor: pointer;
+}
+.chip-btn:hover { background: var(--pine-soft); }
+.chip-clear {
+  padding: 8px 12px; border-radius: 999px; border: 1.5px solid var(--crimson);
+  background: var(--crimson-soft); color: var(--crimson); font-size: 0.84em; font-weight: 700; cursor: pointer;
+}
+.done-box { text-align: center; padding: 20px 10px; }
+.done-box h2 { font-family: Georgia, "Times New Roman", serif; color: var(--pine-dark); font-size: 1.8em; margin: 10px 0 8px; }
+.done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+.done-actions .primary-cta { width: auto; min-width: 210px; }
+.footer { text-align: center; padding: 14px 16px 22px; font-size: 0.78em; color: var(--ink-muted); border-top: 1px solid var(--border); margin-top: auto; }
+@media (max-width: 880px) {
+  .hub-grid, .card-grid, .round-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .topbar-inner { padding: 8px 10px; }
+  .story-card { padding: 14px; }
+  .vf-buttons { grid-template-columns: 1fr; }
+  .italian-sentence { font-size: 1.25em; }
+  .top-btn { padding: 6px 9px; font-size: 0.74em; }
+  .festive-motifs { display: none; }
+}
+
+/* ===== FUN GAME-SHOW REDESIGN ===== */
+:root{--fun:"Arial Rounded MT Bold","Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;}
+.brand,.brand-title,.hub-title,.round-pill,.round-tile h3,.feedback-head,.done-box h2,.vf-btn,.primary-cta,.italian-sentence,.usalo-frame{font-family:var(--fun)!important;}
+.italian-sentence,.usalo-frame{font-weight:600;}
+.hub-title{font-size:2.3em;font-weight:900;letter-spacing:-0.01em;color:var(--crimson);text-shadow:3px 3px 0 #F6D98A;}
+.round-pill{font-weight:900;font-size:1.15em;background:var(--pine);color:#FFF;padding:6px 16px;border-radius:999px;border:3px solid var(--gold-light);}
+.card-counter{font-size:0.95em;border:2px solid var(--crimson);}
+.topic-tag,.hub-badge{border-radius:999px;font-size:0.85em;transform:rotate(-1.5deg);border:2px solid var(--gold);}
+.story-card{border:4px solid var(--crimson);border-radius:26px;box-shadow:0 8px 0 var(--pine),0 16px 30px rgba(0,0,0,.12);}
+.story-card::before,.story-card::after{content:"";position:absolute;width:46px;height:46px;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'><path d='M4 6 Q14 2 22 10' stroke='%231E563B' stroke-width='5' fill='none' stroke-linecap='round'/><circle cx='12' cy='18' r='7' fill='%23A82436' stroke='%23E7C266' stroke-width='2'/><circle cx='26' cy='14' r='6' fill='%23C8922A'/><circle cx='10' cy='16' r='2' fill='%23fff' opacity='.7'/></svg>") no-repeat;}
+.story-card::before{top:-14px;left:-12px;}
+.story-card::after{top:-14px;right:-12px;transform:scaleX(-1);}
+.bunting{width:100%;height:44px;overflow:hidden;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='44' viewBox='0 0 200 44'><path d='M0 4 Q50 14 100 4 Q150 14 200 4' stroke='%231E563B' stroke-width='3' fill='none'/><path d='M10 6 L30 6 L20 30 Z' fill='%23A82436'/><path d='M40 9 L60 9 L50 33 Z' fill='%23C8922A'/><path d='M70 8 L90 8 L80 32 Z' fill='%231E563B'/><circle cx='112' cy='22' r='8' fill='%23A82436' stroke='%23E7C266' stroke-width='2'/><rect x='109' y='11' width='6' height='4' fill='%23E7C266'/><path d='M140 9 L160 9 L150 33 Z' fill='%23C8922A'/><path d='M180 4 L182 12 L190 14 L182 16 L180 24 L178 16 L170 14 L178 12 Z' fill='%23E7C266'/><g stroke='%231E563B' stroke-width='1.6'><path d='M128 30 V40 M123 35 H133'/></g></svg>") repeat-x;}
+.confetti-bg{position:relative;}
+.vf-btn{border-radius:28px!important;font-size:1.6em!important;font-weight:900!important;padding:22px 16px!important;border:4px solid #FFF!important;text-shadow:0 2px 0 rgba(0,0,0,.25);}
+.vf-btn.vero{background:radial-gradient(circle at 50% 25%,#2FA36B,#17713F 70%)!important;box-shadow:0 10px 0 #0C3F22,0 16px 22px rgba(0,0,0,.22)!important;}
+.vf-btn.falso{background:radial-gradient(circle at 50% 25%,#E0394F,#B01C30 70%)!important;box-shadow:0 10px 0 #5E0E19,0 16px 22px rgba(0,0,0,.22)!important;}
+.vf-btn:hover:not(:disabled){transform:translateY(-4px) scale(1.03)!important;}
+.vf-btn:active:not(:disabled){transform:translateY(8px)!important;box-shadow:0 2px 0 #222!important;}
+.vf-btn::after{border:2px dashed rgba(255,255,255,.5)!important;border-radius:22px!important;}
+.primary-cta{border-radius:999px;font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.25);border:3px solid #FFF;}
+.primary-cta:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.25);}
+.top-btn{font-weight:800;}
+.hub-grid{align-items:start!important;}
+.hero-col{display:flex;flex-direction:column;align-items:center;gap:12px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold-soft);color:var(--pine-dark);border:3px dashed var(--crimson);border-radius:999px;padding:8px 16px;font-weight:900;font-family:var(--fun);transform:rotate(-2deg);text-align:center;}
+.feedback-banner{border-radius:20px;border-width:3px;}
+.round-tile{border-radius:22px;border-width:3px;}
+.round-tile:hover{transform:translateY(-3px) rotate(-.4deg);transition:transform .15s;}
+.burst{position:fixed;left:0;top:0;width:100%;height:0;pointer-events:none;z-index:80;}
+.burst i{position:fixed;width:12px;height:12px;border-radius:3px;opacity:0;animation:pop 1.1s ease-out forwards;}
+@keyframes pop{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(260deg)}}
+@media (prefers-reduced-motion: reduce){.burst{display:none}.vf-btn,.round-tile{transition:none!important}}
+@media (max-width:520px){.hub-title{font-size:1.7em}.vf-btn{font-size:1.3em!important}.story-card::before,.story-card::after{display:none}.bunting{height:36px}}
+
+/* ===== WHY DRAWER + ZERO-SCROLL FIT ===== */
+.why-btn{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:9px 16px;border-radius:999px;border:2px solid var(--crimson);background:var(--crimson-soft);color:var(--crimson);font-weight:900;font-size:.88em;cursor:pointer;font-family:var(--fun);}
+.why-btn:hover{background:#F7D9DF}
+.r3-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.r3-tools .why-btn{margin-left:0}
+.why-drawer{display:none;background:#FFFDF8;border:3px solid var(--crimson);border-radius:20px;padding:14px 16px;}
+.why-drawer.show{display:block}
+.why-actions{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.copy-btn{padding:8px 14px;border-radius:999px;border:2px solid var(--pine);background:var(--pine-soft);color:var(--pine-dark);font-weight:800;font-size:.85em;cursor:pointer}
+.copy-toast{font-weight:900;color:var(--pine)}
+.festive-motifs{display:none!important}
+.bunting{height:34px}
+.main{padding-top:8px}
+.story-card{padding:14px 20px}
+.round-header{margin-bottom:10px;padding-bottom:8px}
+.work-col{gap:10px}
+.art-frame img{max-height:calc(100vh - 290px);object-fit:cover}
+.hero-frame img{max-height:calc(100vh - 330px);object-fit:cover}
+.hub-title{font-size:1.85em;margin-bottom:4px}
+.directions-box{padding:10px 14px;margin:8px 0;font-size:.9em}
+.hub-badge{margin-bottom:6px}
+@media (max-width:520px){
+  body{--base-size:16px}
+  .topbar-inner{padding:5px 8px;gap:4px}
+  .brand svg{width:24px;height:24px}.brand-sub{display:none}.brand-title{font-size:1em}
+  .progress-dots{display:none}
+  .controls{gap:4px;flex-wrap:nowrap}
+  .top-btn{padding:5px 7px;font-size:.66em}
+  .bunting{height:24px;background-size:140px 31px}
+  .main{padding:6px 8px 20px}
+  .story-card{padding:10px;border-width:3px;border-radius:18px}
+  .round-header{flex-wrap:nowrap;margin-bottom:8px;padding-bottom:6px}
+  .round-pill{font-size:.8em;padding:4px 10px}
+  .card-counter{font-size:.72em;padding:3px 8px;white-space:nowrap}
+  .card-grid{gap:8px}
+  .art-col{gap:4px}
+  .art-frame{padding:3px;border-width:2px}
+  .art-frame img{max-height:175px;width:100%;object-fit:cover}
+  .art-caption{font-size:.68em}
+  .topic-tag{display:none}
+  .sentence-box{padding:10px 12px}
+  .italian-sentence{font-size:1.12em;margin-bottom:8px}
+  .listen-btn,.why-btn{padding:6px 10px;font-size:.78em}
+  .why-btn{margin-left:4px}
+  .vf-buttons{grid-template-columns:1fr 1fr!important;gap:10px}
+  .vf-btn{font-size:1.1em!important;padding:12px 6px!important;gap:6px;border-width:3px!important}
+  .vf-btn svg{width:20px;height:20px}
+  .vf-sub{font-size:.55em}
+  .hub-title{font-size:1.5em}
+}
+
+/* ===== 6-ROUND EXPANSION & ENGLISH INTRO PILL ===== */
+.card-intro{
+  display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+  background:var(--gold-soft);color:var(--pine-dark);
+  border:2px solid var(--gold);border-radius:999px;
+  padding:4px 12px;font-size:.82em;font-weight:800;line-height:1.25;
+}
+.round-tile.r4{border-top-color:var(--pine);}
+.round-tile.r5{border-top-color:var(--crimson);}
+.round-tile.r6{border-top-color:var(--gold);}
+@media (max-width:520px){
+  .card-intro{font-size:.74em;padding:3px 10px;border-radius:12px;}
+  .art-frame img{max-height:145px!important;}
+}
+
+.next-btn.next-big{font-size:1.15em;padding:14px 26px;border-radius:999px;border:3px solid #FFF;background:linear-gradient(180deg,#2FA36B,#17713F);box-shadow:0 6px 0 #0C3F22;font-weight:900;font-family:var(--fun);}
+.next-btn.next-big:active{transform:translateY(4px);box-shadow:0 2px 0 #0C3F22;}
+.lvl2 #btnLang,.lvl2 #listenBtn{display:none!important}
+</style>
+</head>
+<body data-lang="en" class="lvl2">
+<div class="holiday-trim" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" id="btnHome" type="button" aria-label="Home">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="19" r="13" fill="#8F1D2C" stroke="#E7C266" stroke-width="2.2"/>
+        <rect x="14" y="3" width="8" height="4" rx="1.5" fill="#E7C266"/>
+        <path d="M18 11L19.8 16.2L25 18L19.8 19.8L18 25L16.2 19.8L11 18L16.2 16.2L18 11Z" fill="#FBF8F1"/>
+      </svg>
+      <span>
+        <span class="brand-title">Vero o Falso</span>
+        <span class="brand-sub">Italian 2 · True or False</span>
+      </span>
+    </button>
+    <div class="progress-dots" id="progressDots" aria-label="Progress"></div>
+    <div class="controls">
+      <a class="top-btn" id="lvlLink" href="https://appuccinohub.github.io/vero-o-falso/">Italian 3 version</a>
+      <button class="top-btn active" id="btnLang" type="button" title="Toggle EN + IT / EN / IT">EN + IT</button>
+      <button class="top-btn" id="btnProjector" type="button" aria-pressed="false">Projector</button>
+      <button class="top-btn active" id="btnSound" type="button" aria-pressed="true">Sound: On</button>
+      <button class="top-btn" id="btnHint" type="button">Hint</button>
+      <button class="top-btn" id="btnVoteToggle" type="button" aria-pressed="false">Class Vote</button>
+    </div>
+  </div>
+</header>
+<div class="bunting" aria-hidden="true"></div>
+<div class="festive-motifs" aria-hidden="true">
+  <svg width="180" height="24" viewBox="0 0 180 24" fill="none">
+    <path d="M4 12 Q26 3 48 12 Q70 21 92 12" stroke="#1E563B" stroke-width="2.2" fill="none"/>
+    <circle cx="26" cy="8" r="3.4" fill="#8F1D2C"/>
+    <circle cx="48" cy="12" r="3.4" fill="#C8922A"/>
+    <circle cx="70" cy="16" r="3.4" fill="#8F1D2C"/>
+    <path d="M118 4 V20 M110 12 H126 M112.5 6.5 L123.5 17.5 M123.5 6.5 L112.5 17.5" stroke="#1E563B" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M150 4 L152 10 L158 12 L152 14 L150 20 L148 14 L142 12 L148 10 Z" fill="#C8922A"/>
+  </svg>
+  <svg width="180" height="24" viewBox="0 0 180 24" fill="none">
+    <path d="M18 4 L20 10 L26 12 L20 14 L18 20 L16 14 L10 12 L16 10 Z" fill="#C8922A"/>
+    <circle cx="48" cy="12" r="8.5" stroke="#163D2C" stroke-width="1.8" fill="#FBF8F1"/>
+    <path d="M48 6.5 V12 L52 13.5" stroke="#8F1D2C" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M74 12 Q96 21 118 12 Q140 3 162 12" stroke="#1E563B" stroke-width="2.2" fill="none"/>
+    <circle cx="96" cy="16" r="3.4" fill="#8F1D2C"/>
+    <circle cx="118" cy="12" r="3.4" fill="#C8922A"/>
+    <circle cx="140" cy="8" r="3.4" fill="#8F1D2C"/>
+  </svg>
+</div>
+<main class="main" id="appMain">
+  <section class="vote-bar" id="voteBar" aria-label="Class Vote">
+    <div class="vote-row">
+      <div class="vote-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#C8922A"/></svg>
+        <span>Class Vote · Voto di classe</span>
+      </div>
+      <div class="vote-controls">
+        <button class="vote-btn vero" id="voteVero" type="button">+1 VERO (<span id="countVero">0</span>)</button>
+        <button class="vote-btn falso" id="voteFalso" type="button">+1 FALSO (<span id="countFalso">0</span>)</button>
+        <button class="vote-btn lock" id="voteLock" type="button">Use Majority · Usa la maggioranza</button>
+        <button class="vote-btn reset" id="voteReset" type="button">Reset votes</button>
+      </div>
+    </div>
+    <div class="vote-meter-wrap">
+      <div class="vote-meter" aria-hidden="true">
+        <div class="vote-fill-v" id="voteFillV" style="width:50%"></div>
+        <div class="vote-fill-f" id="voteFillF" style="width:50%"></div>
+      </div>
+      <div class="vote-status" id="voteStatus">Waiting for votes</div>
+    </div>
+  </section>
+  <div id="viewRoot"></div>
+</main>
+<footer class="footer">
+  Made with AI by Asu Sco · Italiano 3 · Works offline &amp; on Chromebooks, phones, and classroom projectors · No accounts or student data collected.
+</footer>
+<script>
+const APP_DATA = {"round1": [{"id": "r1_01", "img": "r1_smoking", "audio": "r1_01", "term": "lo smoking", "sentence": "In Italy, <mark>lo smoking</mark> is what Marco wears to a fancy party: a tuxedo.", "answer": true, "clue_en": "Look at what Marco is wearing: a formal black tuxedo with a bow tie.", "clue_it": "Guarda cosa indossa Marco: un abito elegante nero con il papillon.", "hint_en": "In Italy, this borrowed English word has nothing to do with cigarettes — it's formal evening wear!", "hint_it": "In Italia questa parola inglese non riguarda il fumo: è un abito elegante da sera!", "why_en": "Vero! In Italy, <strong>lo smoking</strong> means a <em>tuxedo</em> (from the old British 'smoking jacket'), never the act of smoking.", "why_it": "Vero! In italiano <strong>lo smoking</strong> indica l'abito elegante da sera maschile, mai l'azione di fumare."}, {"id": "r1_09", "img": "r1_find_your_punch", "audio": "r1_09", "term": "find your punch", "sentence": "Before a game, Italian coaches always shout <mark>find your punch</mark>!", "answer": false, "clue_en": "A coach giving a locker-room pep talk before a match.", "clue_it": "Un allenatore che motiva la squadra negli spogliatoi prima della partita.", "hint_en": "Standalone <em>il punch</em> is real in Italian, but is the full English phrase 'find your punch' used as an Italian slogan?", "hint_it": "La parola <em>punch</em> esiste da sola, ma la frase intera 'find your punch' si usa davvero in Italia?", "why_en": "Falso! Neither 'find your punch' nor 'trovare il tuo punch' is a real Italian expression or slogan. Coaches say <em>trova la grinta!</em> or <em>dai tutto!</em>", "why_it": "Falso! 'Find your punch' non è un modo di dire né uno slogan usato in Italia. Un allenatore direbbe <em>trova la grinta!</em> o <em>dai tutto!</em>"}, {"id": "r1_02", "img": "r1_mister", "audio": "r1_02", "term": "il mister", "sentence": "In Italian soccer, <mark>il mister</mark> is the team&rsquo;s coach.", "answer": true, "clue_en": "A soccer coach on the pitch with a whistle and tactical clipboard.", "clue_it": "Un allenatore di calcio in campo con fischietto e lavagnetta.", "hint_en": "Think about Italian soccer (calcio): players and fans use this word every weekend.", "hint_it": "Pensa al calcio italiano: giocatori e tifosi usano questa parola ogni fine settimana.", "why_en": "Vero! <strong>Il mister</strong> is everyday Italian for a sports or soccer coach (<em>l'allenatore</em>), dating back to early English coaches in Italy.", "why_it": "Vero! <strong>Il mister</strong> è il modo più comune in Italia per chiamare l'allenatore di calcio o di una squadra."}, {"id": "r1_10", "img": "r1_street_caffe", "audio": "r1_10", "term": "lo street-caffè", "sentence": "In Italy, a morning espresso at the bar is called <mark>uno street-caffè</mark>.", "answer": false, "clue_en": "A barista sliding a small ceramic espresso cup across a marble bar counter.", "clue_it": "Un barista che serve un espresso in tazzina sul bancone di marmo.", "hint_en": "Italians do say <em>street food</em> — but do they call their morning espresso 'street-caffè'?", "hint_it": "In Italia si dice <em>street food</em>, ma il caffè della mattina si chiama davvero 'street-caffè'?", "why_en": "Falso! 'Lo street-caffè' is invented. In Italy you order <em>un caffè al banco</em> (at the counter) or <em>un caffè d'asporto</em> (to go).", "why_it": "Falso! 'Street-caffè' non esiste in italiano. Al bar si prende <em>un caffè al banco</em> oppure <em>un caffè d'asporto</em>."}, {"id": "r1_03", "img": "r1_ticket", "audio": "r1_03", "term": "il ticket", "sentence": "In Italy, you pay <mark>il ticket</mark> at the clinic for a medical visit.", "answer": true, "clue_en": "A clinic reception desk handing over a healthcare copay receipt.", "clue_it": "Lo sportello di una clinica con la ricevuta per la visita medica.", "hint_en": "For a train or movie ticket, Italians say <em>il biglietto</em>. Where do they actually use <em>il ticket</em>?", "hint_it": "Per il treno o il cinema si dice <em>il biglietto</em>. Dove si usa davvero <em>il ticket</em>?", "why_en": "Vero! In Italy, <strong>il ticket</strong> (<em>ticket sanitario</em>) is a public-healthcare copay. For trains, buses, or movies, say <em>il biglietto</em>.", "why_it": "Vero! In Italia <strong>il ticket</strong> (<em>ticket sanitario</em>) è il contributo per le visite mediche. Per treni o cinema si dice <em>il biglietto</em>."}, {"id": "r1_04", "img": "r1_footing", "audio": "r1_04", "term": "il footing", "sentence": "In Italy, <mark>fare footing</mark> means going jogging in the park.", "answer": true, "clue_en": "Elena is jogging outdoors along a sunny park path.", "clue_it": "Elena corre nel parco lungo un viale alberato.", "hint_en": "It sounds like English, yet native English speakers rarely use this word for running!", "hint_it": "Sembra inglese, ma chi parla inglese quasi non usa questa parola per correre!", "why_en": "Vero! <strong>Fare footing</strong> is a classic Italian pseudo-anglicism meaning <em>to go jogging</em> (alongside <em>fare jogging</em> or <em>correre</em>).", "why_it": "Vero! <strong>Fare footing</strong> è un classico anglicismo usato in Italia per dire <em>correre per tenersi in forma</em> (jogging)."}, {"id": "r1_11", "img": "r1_brain_break", "audio": "r1_11", "term": "il brain-break", "sentence": "Italian schools call a short class break <mark>un brain-break</mark>.", "answer": false, "clue_en": "Students stretching and chatting during a short classroom break.", "clue_it": "Studenti che si rilassano e chiacchierano durante una pausa in classe.", "hint_en": "US teachers say 'brain break' all the time — does it show up in Italian high schools?", "hint_it": "Nelle scuole americane si dice 'brain break', ma si usa davvero nei licei italiani?", "why_en": "Falso! 'Brain-break' is not an Italian school anglicism. Italian students say <em>una pausa</em> or <em>l'intervallo</em> (the mid-morning break).", "why_it": "Falso! 'Brain-break' non si usa nella scuola italiana: gli studenti dicono <em>una pausa</em> oppure <em>l'intervallo</em>."}, {"id": "r1_05", "img": "r1_punch", "audio": "r1_05", "term": "il punch / il ponce", "sentence": "In winter in Livorno, many people order a hot <mark>punch</mark> or <mark>ponce</mark> to drink.", "answer": true, "clue_en": "A steaming glass mug of warm spiced citrus drink in a Tuscan café.", "clue_it": "Una tazza fumante di bevanda calda speziata agli agrumi in un bar toscano.", "hint_en": "Check both the drink and boxing meanings: is standalone <em>il punch</em> in Italian dictionaries?", "hint_it": "Pensa alle bevande calde invernali (e anche al pugilato): <em>il punch</em> è davvero nel dizionario italiano?", "why_en": "Vero! Standalone <strong>il punch</strong> (or <strong>il ponce</strong>, famous in Livorno) is in Treccani for a hot spiced winter drink — and in boxing for a heavy blow.", "why_it": "Vero! <strong>Il punch</strong> (o <strong>il ponce</strong>, celebre a Livorno) è registrato nella Treccani come bevanda calda speziata, e nel pugilato come colpo deciso."}, {"id": "r1_12", "img": "r1_sun_walk", "audio": "r1_12", "term": "il sun-walk", "sentence": "In August, Italians take <mark>un sun-walk</mark> along the seafront.", "answer": false, "clue_en": "Friends strolling along a sunny Italian seaside promenade.", "clue_it": "Amici che camminano con calma sul lungomare al sole.", "hint_en": "Italy already has one of the most famous Italian words in the world for a leisurely walk!", "hint_it": "L'italiano ha già una parola famosissima in tutto il mondo per una camminata rilassante!", "why_en": "Falso! 'Sun-walk' is completely made up. Italians have their own iconic word: <em>una passeggiata</em> (or <em>fare due passi</em>).", "why_it": "Falso! 'Sun-walk' è inventato: in italiano si dice <em>fare una passeggiata</em> oppure <em>fare due passi</em>."}, {"id": "r1_06", "img": "r1_smart_working", "audio": "r1_06", "term": "lo smart working", "sentence": "In Italy, working from home is called <mark>lo smart working</mark>.", "answer": true, "clue_en": "A parent working on a laptop at a sunny home desk instead of an office.", "clue_it": "Un genitore che lavora al computer dalla scrivania di casa.", "hint_en": "In US English we say 'remote work' or 'WFH.' What do Italian offices and newspapers say?", "hint_it": "In inglese americano si dice 'remote work'. Come si chiama in Italia il lavoro agile da casa?", "why_en": "Vero! <strong>Lo smart working</strong> is the standard everyday Italian phrase for working remotely / from home (<em>lavoro agile</em>).", "why_it": "Vero! <strong>Lo smart working</strong> è l'espressione più usata in Italia per il lavoro agile o da casa."}, {"id": "r1_07", "img": "r1_body", "audio": "r1_07", "term": "il body", "sentence": "In Italy, a dancer&rsquo;s leotard is called <mark>il body</mark>.", "answer": true, "clue_en": "A dancer wearing a black fitted leotard in a sunlit studio.", "clue_it": "Una ballerina che indossa un capo aderente nero in sala prove.", "hint_en": "For a human body, Italians say <em>il corpo</em>. Here <em>il body</em> is something you wear!", "hint_it": "Per il corpo umano si dice <em>il corpo</em>. Qui <em>il body</em> è qualcosa che si indossa!", "why_en": "Vero! In Italian, <strong>il body</strong> means a <em>bodysuit</em> or <em>leotard</em> (for dance, fashion, or babies) — never a human body (<em>il corpo</em>).", "why_it": "Vero! In italiano <strong>il body</strong> è il capo d'abbigliamento aderente (per danza, moda o neonati), non il corpo umano (<em>il corpo</em>)."}, {"id": "r1_13", "img": "r1_study_mood", "audio": "r1_13", "term": "lo study-mood", "sentence": "Italian teens say <mark>sono in study-mood</mark> when they&rsquo;re ready to study.", "answer": false, "clue_en": "A teenager focused at a sunlit wooden desk with notebooks and highlighters.", "clue_it": "Uno studente concentrato alla scrivania con quaderni ed evidenziatori.", "hint_en": "Italian teens do use <em>mood</em> on social media, but is 'essere in study-mood' a standard Italian anglicism?", "hint_it": "I ragazzi usano <em>mood</em> sui social, ma 'essere in study-mood' è un'espressione diffusa in Italia?", "why_en": "Falso! While <em>mood</em> appears on social media, 'study-mood' is not an established Italian phrase. Students say <em>sono in modalità studio</em> or <em>devo mettermi sotto</em>.", "why_it": "Falso! Anche se <em>mood</em> compare sui social, 'study-mood' non è un'espressione italiana: si dice <em>sono in modalità studio</em> o <em>devo mettermi sotto</em>."}, {"id": "r1_08", "img": "r1_cringe", "audio": "r1_08", "term": "cringe", "sentence": "Italian teens say an awkward old video is <mark>cringe</mark>.", "answer": true, "clue_en": "Two Italian teens laughing and wincing at an awkward old video on a phone.", "clue_it": "Due ragazzi che ridono imbarazzati guardando un vecchio video sul telefono.", "hint_en": "Italian teens and even the Accademia della Crusca have talked about this slang adjective.", "hint_it": "I ragazzi italiani — e persino l'Accademia della Crusca — usano e studiano questo aggettivo!", "why_en": "Vero! <strong>Cringe</strong> is widely used in current Italian teen slang (documented by the Accademia della Crusca) to mean awkward or secondhand-embarrassing.", "why_it": "Vero! <strong>Cringe</strong> è usatissimo nel linguaggio giovanile italiano (documentato dall'Accademia della Crusca) per dire imbarazzante."}, {"id": "r1_14", "img": "r1_food_club", "audio": "r1_14", "term": "il food-club", "sentence": "On Sundays, Italian families eat with their grandparents at <mark>il food-club</mark>.", "answer": false, "clue_en": "A multi-generational Italian family eating pasta under a sunlit outdoor pergola.", "clue_it": "Una famiglia riunita a tavola all'aperto sotto un pergolato con piatti di pasta.", "hint_en": "Would Italian grandparents ever call their favorite Sunday pasta spot a 'food-club'?", "hint_it": "I nonni italiani chiamerebbero mai il loro ristorante preferito della domenica 'food-club'?", "why_en": "Falso! 'Food-club' is fake. Families in Italy go to <em>la trattoria</em>, <em>l'osteria</em>, or <em>il ristorante</em>.", "why_it": "Falso! 'Food-club' è inventato: in Italia con la famiglia si va in <em>trattoria</em>, in <em>osteria</em> o al <em>ristorante</em>."}], "round2": [{"id": "r2_01", "img": "r2_gubbio", "audio": "r2_01", "tag_en": "December Holiday", "tag_it": "Feste di dicembre", "sentence": "In Gubbio, Umbria, they light the world&rsquo;s largest holiday tree of lights on the side of a mountain.", "answer": true, "clue_en": "Thousands of green and gold lights forming a giant pine tree up a dark mountain slope.", "clue_it": "Migliaia di luci verdi e dorate che disegnano un gigantesco albero sul fianco della montagna.", "hint_en": "Think of Monte Ingino in Umbria — lit up every December since 1981!", "hint_it": "Pensa al Monte Ingino in Umbria, acceso ogni dicembre dal 1981!", "why_en": "Vero! The lights on Monte Ingino in Gubbio stretch over 750 meters up the mountainside and hold the Guinness World Record for the world's largest holiday light tree.", "why_it": "Vero! Le luci sul Monte Ingino a Gubbio superano i 750 metri di altezza e detengono il record mondiale come albero luminoso più grande del mondo."}, {"id": "r2_02", "img": "r2_rosso", "audio": "r2_02", "tag_en": "New Year's Eve", "tag_it": "Capodanno", "sentence": "On New Year&rsquo;s Eve (<mark>Capodanno</mark>), many people in Italy wear something red for good luck.", "answer": true, "clue_en": "Festive bright red winter items beside confetti and a clock approaching midnight.", "clue_it": "Accessori rossi festivi accanto ai coriandoli e a un orologio vicino alla mezzanotte.", "hint_en": "This playful New Year's Eve color tradition is famous all across Italy.", "hint_it": "Questa simpatica tradizione di Capodanno legata a un colore è famosissima in tutta Italia.", "why_en": "Vero! Wearing something red on New Year's Eve (especially <em>l'intimo rosso a Capodanno</em>) is a classic secular Italian good-luck tradition.", "why_it": "Vero! Indossare qualcosa di rosso a Capodanno (soprattutto <em>l'intimo rosso</em>) è una celebre tradizione portafortuna in Italia."}, {"id": "r2_05", "img": "r2_limone", "audio": "r2_05", "tag_en": "December Holiday", "tag_it": "Feste di dicembre", "sentence": "In Italy, on December 24 families hang a fresh lemon on the front door to call the snow.", "answer": false, "clue_en": "A bright yellow lemon tied with a red ribbon to an Italian wooden front door.", "clue_it": "Un limone giallo appeso con un fiocco rosso alla porta d'ingresso.", "hint_en": "Lemons are iconic in southern Italy (Amalfi, Sorrento, Sicily), where snow is super rare — does this sound real?", "hint_it": "I limoni sono tipici del Sud Italia, dove la neve è rarissima: ti sembra una tradizione vera?", "why_en": "Falso! Totally invented! Lemons are famous in southern Italy (Amalfi, Sorrento, Sicily), not for hanging on doors to summon snow.", "why_it": "Falso! È tutto inventato! I limoni sono famosi nel Sud Italia (Amalfi, Sorrento, Sicilia), ma non si appendono alle porte per chiamare la neve."}, {"id": "r2_03", "img": "r2_lenticchie", "audio": "r2_03", "tag_en": "New Year's Eve", "tag_it": "Capodanno", "sentence": "On the night of December 31, Italians eat <mark>le lenticchie</mark> (lentils) for luck and prosperity.", "answer": true, "clue_en": "A steaming rustic ceramic bowl of golden-brown cooked lentils on a festive table.", "clue_it": "Una ciotola rustica di lenticchie calde su una tavola festiva di Capodanno.", "hint_en": "Look at the tiny round shape of lentils — what do they resemble?", "hint_it": "Guarda la forma piccola e rotonda delle lenticchie: a cosa assomigliano?", "why_en": "Vero! Eating <strong>le lenticchie</strong> on New Year's Eve is an ancient tradition: their round, coin-like shape symbolizes prosperity and good fortune for the new year.", "why_it": "Vero! Mangiare <strong>le lenticchie</strong> a Capodanno è un'antica usanza: la loro forma rotonda ricorda le monete e simboleggia prosperità."}, {"id": "r2_04", "img": "r2_befana", "audio": "r2_04", "tag_en": "January 6", "tag_it": "6 gennaio", "sentence": "On January 6, <mark>la Befana</mark> brings sweets to kids and sweet coal (<mark>carbone dolce</mark>) to kids who misbehaved.", "answer": true, "clue_en": "A cheerful folk grandmother on a broomstick carrying candy and sweet black sugar coal.", "clue_it": "Una simpatica vecchina sulla scopa con un sacco pieno di caramelle e carbone dolce.", "hint_en": "In Italy, the holiday season wraps up on January 6 — and the 'coal' is actually edible!", "hint_it": "In Italia le feste si chiudono il 6 gennaio, e il 'carbone' si può mangiare davvero!", "why_en": "Vero! On January 6, Italian folklore celebrates <strong>la Befana</strong>, who fills stockings with treats — and even the 'coal' (<em>carbone dolce</em>) is actually crunchy black sugar candy!", "why_it": "Vero! Il 6 gennaio nel folklore italiano arriva <strong>la Befana</strong> con la calza piena di dolci — e il <em>carbone dolce</em> è in realtà zucchero caramellato!"}, {"id": "r2_09", "img": "r2_passeggiata", "audio": "r2_09", "tag_en": "Daily Life", "tag_it": "Vita quotidiana", "sentence": "The Italian evening <mark>passeggiata</mark> is a timed five-kilometer race.", "answer": false, "clue_en": "Friends and families strolling slowly with gelato cones in a golden-hour piazza.", "clue_it": "Amici e famiglie che camminano lentamente con il gelato in piazza al tramonto.", "hint_en": "Look closely at the picture — does anyone look like they're racing a stopwatch?", "hint_it": "Guarda bene l'immagine: sembra una corsa con il cronometro o un momento rilassato?", "why_en": "Falso! <strong>La passeggiata</strong> is the opposite of a race — it's a relaxed, social evening stroll through town to chat, get gelato, and run into neighbors.", "why_it": "Falso! <strong>La passeggiata</strong> non è affatto una gara: è un momento rilassato per camminare in centro, chiacchierare, prendere un gelato e salutare gli amici."}, {"id": "r2_07", "img": "r2_san_marino", "audio": "r2_07", "tag_en": "Geography", "tag_it": "Geografia", "sentence": "<mark>San Marino</mark> is a tiny independent country completely surrounded by Italy.", "answer": true, "clue_en": "Medieval stone fortress towers perched high on a steep mountain cliff.", "clue_it": "Torri medievali in pietra costruite in cima a una rupe panoramica.", "hint_en": "It sits in central-northern Italy near Emilia-Romagna and Marche and is one of the world's oldest republics.", "hint_it": "Si trova tra l'Emilia-Romagna e le Marche ed è una delle repubbliche più antiche del mondo.", "why_en": "Vero! The Republic of <strong>San Marino</strong> is an independent microstate completely surrounded by Italy, founded in 301 CE — one of the oldest republics in the world.", "why_it": "Vero! La Repubblica di <strong>San Marino</strong> è uno stato indipendente completamente circondato dall'Italia ed è una delle repubbliche più antiche del mondo."}, {"id": "r2_08", "img": "r2_azzurri", "audio": "r2_08", "tag_en": "Sports & History", "tag_it": "Sport e storia", "sentence": "Italy&rsquo;s national soccer team wears blue (<mark>la maglia azzurra</mark>) even though blue isn&rsquo;t on the Italian flag.", "answer": true, "clue_en": "A royal-blue soccer jersey folded beside a soccer ball on a sunny pitch.", "clue_it": "Una maglia da calcio azzurra piegata accanto a un pallone sul prato.", "hint_en": "The Italian flag is green, white, and red — yet what nickname do Italian national teams have?", "hint_it": "La bandiera italiana è verde, bianca e rossa, ma come vengono chiamati i giocatori della nazionale?", "why_en": "Vero! Italy's national teams wear <strong>la maglia azzurra</strong> (and are nicknamed <em>gli Azzurri</em>) in honor of historic Savoy blue, even though the flag is green, white, and red.", "why_it": "Vero! Le nazionali italiane indossano <strong>la maglia azzurra</strong> (da cui il soprannome <em>gli Azzurri</em>) per lo storico azzurro Savoia, anche se la bandiera è verde, bianca e rossa."}, {"id": "r2_06", "img": "r2_cappuccino", "audio": "r2_06", "tag_en": "Food Culture", "tag_it": "Cultura del cibo", "sentence": "In Italy, a law forbids ordering a <mark>cappuccino</mark> after lunch.", "answer": false, "clue_en": "A foamy cappuccino with heart latte art beside a breakfast cornetto in morning sunlight.", "clue_it": "Un cappuccino schiumoso accanto a un cornetto nella luce del mattino.", "hint_en": "Is this a real law, or just a daily habit?", "hint_it": "È una vera legge o solo un'abitudine?", "why_en": "Falso! No law forbids it. Many Italians drink cappuccino <em>a colazione</em> and order <em>un caffè</em> after big meals — it's a habit, not a rule. Baristas will happily make you one anytime!", "why_it": "Falso! Nessuna legge lo vieta. Molti italiani bevono il cappuccino <em>a colazione</em> e dopo un pasto abbondante prendono <em>un caffè</em>: è un'abitudine, non una regola!"}, {"id": "r2_10", "img": "r2_etna", "audio": "r2_10", "tag_en": "Geography & Nature", "tag_it": "Geografia e natura", "sentence": "<mark>L&rsquo;Etna</mark>, in Sicily, is the tallest active volcano in Europe.", "answer": true, "clue_en": "A tall snow-dusted volcano with a gentle plume of white steam above Sicilian lemon groves.", "clue_it": "Un grande vulcano innevato con un filo di vapore sopra i limoneti siciliani.", "hint_en": "Rising over 3,300 meters above eastern Sicily, it's a UNESCO World Heritage site.", "hint_it": "Supera i 3.300 metri nella Sicilia orientale ed è patrimonio UNESCO.", "why_en": "Vero! <strong>L'Etna</strong> towers over eastern Sicily (over 3,300 m / 10,900 ft) and is Europe's tallest active volcano.", "why_it": "Vero! <strong>L'Etna</strong>, nella Sicilia orientale, supera i 3.300 metri ed è il vulcano attivo più alto d'Europa."}], "round3": [], "round4": [{"id": "r4_01", "img": "r4_architecture", "audio": "r4_01", "intro": "Ancient Rome · Volcanic Concrete", "sentence": "The ancient Romans invented concrete that repairs itself.", "answer": true, "clue_en": "Look at the ancient Roman arches still standing after 2,000 years.", "clue_it": "Guarda gli antichi archi romani ancora in piedi dopo duemila anni.", "hint_en": "Think about volcanic ash from the Bay of Naples reacting with rainwater.", "hint_it": "Pensa alla cenere vulcanica del Golfo di Napoli a contatto con l'acqua piovana.", "why_en": "Vero! Roman volcanic concrete (<em>opus caementicium</em>) mixed Bay of Naples ash (<em>pozzolana</em>) with quicklime clasts; rainwater entering tiny cracks recrystallizes the lime and seals them (confirmed by MIT in 2023 and Pompeii studies in 2025).", "why_it": "Vero! Il calcestruzzo romano (<em>opus caementicium</em>) mescolava cenere vulcanica (<em>pozzolana</em>) e calce viva: l'acqua piovana nelle crepe fa ricristallizzare la calce e le richiude (confermato dal MIT nel 2023 e da studi su Pompei nel 2025)."}, {"id": "r4_02", "img": "r4_architecture", "audio": "r4_02", "intro": "Ancient Rome · Home Heating", "sentence": "The ancient Romans had underfloor heating.", "answer": true, "clue_en": "Roman baths and wealthy villas stayed warm even in winter.", "clue_it": "Le terme e le ville romane restavano calde anche d'inverno.", "hint_en": "Ever heard of the <em>hypocaustum</em> — hot air flowing beneath raised tiled floors?", "hint_it": "Hai mai sentito parlare dell'<em>ipocausto</em>, con aria calda sotto il pavimento rialzato?", "why_en": "Vero! Romans perfected and scaled the <em>hypocaustum</em> (1st c. BCE), routing hot air from a furnace under raised tiled floors in baths and villas (building on earlier Greek prototypes at Olympia).", "why_it": "Vero! I Romani perfezionarono l'<em>ipocausto</em> (I sec. a.C.), facendo passare aria calda da una fornace sotto pavimenti rialzati nelle terme e nelle ville."}, {"id": "r4_03", "img": "r4_everyday", "audio": "r4_03", "intro": "Ancient Rome · The First Books", "sentence": "The bound book with pages (the <mark>codex</mark>), instead of a scroll, first caught on in ancient Rome.", "answer": true, "clue_en": "Look at the bound codex with stacked pages on the Roman study table.", "clue_it": "Guarda il codice rilegato con pagine sovrapposte sul tavolo romano.", "hint_en": "The Roman poet Martial praised compact paged books around 84–86 CE!", "hint_it": "Il poeta romano Marziale lodava già i libri compatti a pagine intorno all'84–86 d.C.!", "why_en": "Vero! By the 1st century CE (praised by the Roman poet Martial around 84–86 CE), Romans popularized the <em>codex</em> — stacked pages bound along a spine — replacing clumsy scrolls.", "why_it": "Vero! Nel I secolo d.C. (lodato dal poeta Marziale intorno all'84–86 d.C.) i Romani diffusero il <em>codex</em>, con pagine rilegate sul dorso al posto dei rotoli scomodi."}, {"id": "r4_04", "img": "r4_architecture", "audio": "r4_04", "intro": "Ancient Rome · Engineering", "sentence": "The ancient Romans built over 80,000 km of paved roads (<mark>Tutte le strade portano a Roma</mark>).", "answer": true, "clue_en": "A multi-layered stone Roman highway stretching across the hills.", "clue_it": "Una strada romana lastricata che attraversa le colline.", "hint_en": "Think of the famous saying: <em>Tutte le strade portano a Roma!</em>", "hint_it": "Pensa al famoso detto: <em>Tutte le strade portano a Roma!</em>", "why_en": "Vero! Roman engineers built multi-layered stone roads with drainage ditches (<em>Via Appia</em>, 312 BCE onward) totaling over 80,000 km of main highways — inspiring <em>&ldquo;Tutte le strade portano a Roma.&rdquo;</em>", "why_it": "Vero! Gli ingegneri romani costruirono strade lastricate a più strati con canali di scolo (dalla <em>Via Appia</em> nel 312 a.C.) per oltre 80.000 km di arterie principali."}, {"id": "r4_05", "img": "r4_architecture", "audio": "r4_05", "intro": "Ancient Rome · Water Systems", "sentence": "The ancient Romans invented the very first aqueduct in human history.", "answer": false, "clue_en": "Romans are famous for arched aqueducts — but were they the very first in human history?", "clue_it": "I Romani sono famosi per gli acquedotti ad archi, ma furono davvero i primissimi nella storia?", "hint_en": "Watch the word <em>primissimo</em> (very first): what about Assyrians, Persians, and Greeks?", "hint_it": "Attenzione alla parola <em>primissimo</em>: cosa avevano costruito prima Assiri, Persiani e Greci?", "why_en": "Falso! Earlier civilizations (Assyrians, Persians, and Greeks) built water channels centuries before Rome. Romans perfected massive arched stone aqueducts starting with the <em>Aqua Appia</em> (312 BCE).", "why_it": "Falso! Civiltà più antiche (Assiri, Persiani e Greci) costruirono canali idrici secoli prima di Roma. I Romani perfezionarono i grandi acquedotti ad archi a partire dall'<em>Aqua Appia</em> (312 a.C.)."}, {"id": "r4_06", "img": "r4_everyday", "audio": "r4_06", "intro": "Ancient Rome · Optics", "sentence": "The ancient Romans invented eyeglasses (<mark>gli occhiali</mark>).", "answer": false, "clue_en": "Look at the round water-filled glass globe on the study table, not wearable glasses.", "clue_it": "Guarda la sfera di vetro piena d'acqua sul tavolo, non gli occhiali moderni.", "hint_en": "Were wearable eyeglasses invented in Ancient Rome or in medieval Italy?", "hint_it": "Gli occhiali da vista sono nati nell'antica Roma o nell'Italia medievale?", "why_en": "Falso! Eyeglasses were invented in <strong>medieval Italy</strong> (around 1286 in Tuscany/Venice), over 800 years after the Western Roman Empire fell. Romans only used water-filled glass globes as crude magnifiers.", "why_it": "Falso! Gli occhiali da vista nacquero nell'<strong>Italia medievale</strong> (intorno al 1286 tra Toscana e Venezia), oltre 800 anni dopo la fine dell'Impero Romano d'Occidente."}, {"id": "r4_07", "img": "r4_everyday", "audio": "r4_07", "intro": "Ancient Rome · Cavalry", "sentence": "Roman soldiers used stirrups to stay in the saddle on horseback.", "answer": false, "clue_en": "Roman horsemen stayed seated using a special four-horned saddle instead of foot stirrups.", "clue_it": "I cavalieri romani usavano una sella con quattro pomoli, senza appoggi per i piedi.", "hint_en": "Did stirrups exist in Roman times, or did they arrive in Europe centuries later from Central Asia?", "hint_it": "Le staffe esistevano già ai tempi dei Romani o arrivarono in Europa secoli dopo dall'Asia centrale?", "why_en": "Falso! Roman cavalry rode <strong>without stirrups</strong>, using a four-horned saddle for grip. Stirrups arrived in Europe centuries later from Central Asia via the Avars and Byzantines (6th–7th c. CE).", "why_it": "Falso! La cavalleria romana cavalcava <strong>senza staffe</strong>, usando una sella a quattro pomoli. Le staffe arrivarono in Europa secoli dopo dall'Asia centrale (VI–VII sec. d.C.)."}, {"id": "r4_08", "img": "r4_everyday", "audio": "r4_08", "intro": "Ancient Rome · Navigation", "sentence": "Roman sailors used a magnetic compass (<mark>la bussola</mark>) to sail the Mediterranean.", "answer": false, "clue_en": "Ancient Mediterranean sailors navigated by stars, winds, and coastlines.", "clue_it": "I marinai antichi si orientavano con le stelle, i venti e le coste.", "hint_en": "Where was the magnetic compass invented, and when did Amalfi sailors popularize it?", "hint_it": "Dove fu inventata la bussola magnetica e quando si diffuse nel Mediterraneo?", "why_en": "Falso! The magnetic compass was invented in China and reached the Mediterranean in the Middle Ages (popularized by Amalfi sailors around the 12th–13th c.). Romans navigated by stars, winds, and coastlines.", "why_it": "Falso! La bussola magnetica nacque in Cina e arrivò nel Mediterraneo nel Medioevo (diffusa dai marinai di Amalfi tra XII e XIII secolo). I Romani navigavano con stelle, venti e coste."}, {"id": "r4_09", "img": "r4_architecture", "audio": "r4_09", "intro": "Ancient Rome · City Life", "sentence": "Ancient Rome already had multi-level shopping malls (<mark>i Mercati di Traiano</mark>).", "answer": true, "clue_en": "Look at the multi-level brick Roman market arcade with rows of shops.", "clue_it": "Guarda l'edificio romano in mattoni a più piani pieno di botteghe.", "hint_en": "Think of Trajan's Market (<em>Mercati di Traiano</em>) in central Rome!", "hint_it": "Pensa ai celebri <em>Mercati di Traiano</em> nel centro di Roma!", "why_en": "Vero! Trajan's Market (<em>Mercati di Traiano</em>, ~100–110 CE in Rome) was a multi-level brick-and-concrete complex with over 150 shops and offices — the ancestor of the modern shopping mall.", "why_it": "Vero! I <em>Mercati di Traiano</em> (~100–110 d.C. a Roma) erano un complesso in mattoni e calcestruzzo su più livelli con oltre 150 botteghe e uffici: l'antenato del centro commerciale."}, {"id": "r4_10", "img": "r4_everyday", "audio": "r4_10", "intro": "Ancient Rome · Food History", "sentence": "The Romans already ate pasta with tomato sauce (<mark>la salsa di pomodoro</mark>).", "answer": false, "clue_en": "Notice what's on the Roman table: flatbread, olives, and oil — no red tomato sauce!", "clue_it": "Guarda la tavola romana: focaccia, olive e olio, niente salsa di pomodoro!", "hint_en": "Where did tomatoes originally come from, and what century did they reach Europe?", "hint_it": "Da quale continente arrivano i pomodori e in che secolo raggiunsero l'Italia?", "why_en": "Falso! Tomatoes are native to the Americas and did not reach Italy until the <strong>1500s</strong>. Ancient Romans ate flatbreads, grains, garum (fish sauce), olives, and honey — never tomato sauce.", "why_it": "Falso! I pomodori sono originari delle Americhe e arrivarono in Italia solo nel <strong>Cinquecento</strong>. Gli antichi Romani mangiavano focacce, cereali, garum, olive e miele."}], "round5": [{"id": "r5_01", "img": "r5_ancient", "audio": "r5_01", "intro": "Etruscans (~9th–3rd c. BCE · Central & Northern Italy)", "sentence": "Etruscan women could attend banquets beside men and own property.", "answer": true, "clue_en": "Etruscan painted pottery and tombs show couples reclining together at banquets.", "clue_it": "Le pitture e le ceramiche etrusche mostrano uomini e donne insieme ai banchetti.", "hint_en": "Greek and Roman writers were famously surprised by how much freedom Etruscan women had!", "hint_it": "Gli scrittori greci e romani restavano sorpresi dalla libertà delle donne etrusche!", "why_en": "Vero! Unlike Greek and Roman customs that kept women out of public banquets, Etruscan women dined beside men and owned property — and Etruscans also gave Rome the toga and the alphabet.", "why_it": "Vero! A differenza dei costumi greci e romani, le donne etrusche partecipavano ai banchetti accanto agli uomini e possedevano beni; gli Etruschi trasmisero a Roma anche la toga e l'alfabeto."}, {"id": "r5_02", "img": "r5_ancient", "audio": "r5_02", "intro": "Greeks / Magna Graecia (~8th–3rd c. BCE · Southern Italy & Sicily)", "sentence": "The city of <mark>Napoli</mark> (Naples) was founded by ancient Greeks as Neapolis, &ldquo;New City.&rdquo;", "answer": true, "clue_en": "Classical Greek Doric columns overlooking the sparkling Bay of Naples.", "clue_it": "Colonne doriche greche affacciate sul Golfo di Napoli.", "hint_en": "In Greek, <em>nea</em> = new and <em>polis</em> = city!", "hint_it": "In greco antico <em>nea</em> significa nuova e <em>polis</em> significa città!", "why_en": "Vero! Settlers from Greek Cumae founded Parthenope and then <em>Neapolis</em> (&ldquo;New City&rdquo;) in the 6th–5th c. BCE — which is why Neapolitans are still called <em>partenopei</em> today.", "why_it": "Vero! I coloni greci di Cuma fondarono Partenope e poi <em>Neapolis</em> (&laquo;Città Nuova&raquo;) tra VI e V secolo a.C.: ecco perché i napoletani si chiamano ancora <em>partenopei</em>."}, {"id": "r5_03", "img": "r5_ancient", "audio": "r5_03", "intro": "Romans (509 BCE – 476 CE · Whole Peninsula)", "sentence": "Under the Roman Empire, the whole Italian peninsula spoke just one language from the very beginning.", "answer": false, "clue_en": "Ancient Italy was home to Etruscans, Greeks, Oscans, Umbrians, Celts, and Latins.", "clue_it": "Nell'Italia antica convivevano Etruschi, Greci, Osci, Umbri, Celti e Latini.", "hint_en": "Watch the phrase <em>fin dall'inizio</em> (right from the start)!", "hint_it": "Attenzione all'espressione <em>fin dall'inizio</em>!", "why_en": "Falso! Early Italy was multilingual — people spoke Etruscan, Greek, Oscan, Umbrian, Celtic, and more. Latin only unified the peninsula gradually over centuries of Roman rule.", "why_it": "Falso! L'Italia antica era multilingue (etrusco, greco, osco, umbro, celtico e altro). Il latino unificò la penisola solo gradualmente nel corso di secoli."}, {"id": "r5_04", "img": "r5_ancient", "audio": "r5_04", "intro": "Ostrogoths (493–553 CE · Capital Ravenna)", "sentence": "The Ostrogoths immediately destroyed Rome&rsquo;s laws and Senate when they took power.", "answer": false, "clue_en": "Think of King Theodoric ruling peacefully from Ravenna while keeping Roman institutions.", "clue_it": "Pensa a re Teodorico, che governò da Ravenna conservando le istituzioni romane.", "hint_en": "Did Theodoric the Great destroy Roman law, or preserve it?", "hint_it": "Teodorico il Grande distrusse le leggi romane o le conservò?", "why_en": "Falso! Ostrogothic King Theodoric the Great preserved Roman laws, taxes, and the Roman Senate while ruling from his glittering capital in Ravenna.", "why_it": "Falso! Il re ostrogoto Teodorico il Grande mantenne le leggi romane, il sistema fiscale e il Senato di Roma, governando dalla splendida capitale di Ravenna."}, {"id": "r5_05", "img": "r5_ancient", "audio": "r5_05", "intro": "Byzantines (535–1071 CE · Ravenna & Southern Italy)", "sentence": "The Byzantine Empire ruled parts of southern Italy for over 500 years.", "answer": true, "clue_en": "Byzantine rule lasted from 535 CE until Bari fell in 1071 CE.", "clue_it": "Il dominio bizantino durò dal 535 d.C. fino alla caduta di Bari nel 1071.", "hint_en": "Check the dates in the intro line: 535 to 1071 CE — how many years is that?", "hint_it": "Guarda le date: dal 535 al 1071 d.C. — sono più di cinquecento anni!", "why_en": "Vero! From Justinian's reconquest in 535 until Bari fell to the Normans in 1071 — leaving Greek dialects (<em>Griko</em> / <em>Grecanico</em>) still spoken in pockets of Calabria and Puglia today.", "why_it": "Vero! Dalla riconquista di Giustiniano nel 535 fino alla presa di Bari nel 1071: ancora oggi in piccoli centri di Calabria e Puglia si parlano dialetti greci (<em>griko</em> / <em>grecanico</em>)."}, {"id": "r5_06", "img": "r5_kingdoms", "audio": "r5_06", "intro": "Lombards (568–774 CE North/Center · Benevento until 1077)", "sentence": "The region of <mark>Lombardia</mark> is named after the Germanic Lombards (<mark>i Longobardi</mark>).", "answer": true, "clue_en": "Northern Italy's Lombardy carries the Lombards' name to this day.", "clue_it": "Il nome della Lombardia conserva ancora oggi la memoria dei Longobardi.", "hint_en": "Compare the Italian words <em>Longobardi</em> and <em>Lombardia</em>!", "hint_it": "Confronta i due nomi: <em>Longobardi</em> e <em>Lombardia</em>!", "why_en": "Vero! The Lombards entered Italy in 568 CE, made Pavia their capital, gave their name to Lombardy, and left everyday Italian words like <em>banca</em> and <em>guerra</em>.", "why_it": "Vero! I Longobardi entrarono in Italia nel 568 d.C., scelsero Pavia come capitale, diedero il nome alla Lombardia e lasciarono parole quotidiane come <em>banca</em> e <em>guerra</em>."}, {"id": "r5_07", "img": "r5_kingdoms", "audio": "r5_07", "intro": "Franks (774–888 CE · Northern & Central Italy)", "sentence": "Charlemagne (<mark>Carlo Magno</mark>) conquered the Lombard kingdom and became its king at Pavia in 774.", "answer": true, "clue_en": "Charlemagne took the Lombard capital of Pavia in 774 CE.", "clue_it": "Carlo Magno conquistò Pavia, capitale longobarda, nel 774 d.C.", "hint_en": "Look at the Frankish start date in the intro: 774 CE!", "hint_it": "Guarda l'anno di inizio del periodo franco: proprio il 774 d.C.!", "why_en": "Vero! In 774 CE Charlemagne took Pavia and claimed the title <em>Rex Langobardorum</em> (&ldquo;King of the Lombards&rdquo;), bringing northern and central Italy into the Frankish realm before becoming Emperor in 800 CE.", "why_it": "Vero! Nel 774 d.C. Carlo Magno prese Pavia e assunse il titolo di <em>Rex Langobardorum</em> (&laquo;Re dei Longobardi&raquo;), unendo il Nord e il Centro Italia al regno franco."}, {"id": "r5_08", "img": "r5_kingdoms", "audio": "r5_08", "intro": "Normans (~1030–1194 CE · Southern Italy & Sicily)", "sentence": "The Normans, descendants of the Vikings, founded the Kingdom of Sicily in 1130.", "answer": true, "clue_en": "A golden-stone Sicilian Norman palace courtyard with arches and palm trees.", "clue_it": "Un cortile normanno siciliano in pietra dorata con archi e palme.", "hint_en": "Norman leader Roger II ran a famous multicultural court in Palermo!", "hint_it": "Il sovrano normanno Ruggero II guidava a Palermo una celebre corte multiculturale!", "why_en": "Vero! Norman leader Roger II united Sicily and southern Italy in 1130, running a famously multicultural court in Palermo that used Latin, Greek, and Arabic side by side.", "why_it": "Vero! Nel 1130 Ruggero II unì la Sicilia e il Sud Italia fondando il Regno di Sicilia, con una celebre corte multiculturale a Palermo dove convivevano latino, greco e arabo."}, {"id": "r5_09", "img": "r5_kingdoms", "audio": "r5_09", "intro": "Spanish (Aragonese, Habsburg & Bourbon · 1282/1442–1713/1861)", "sentence": "Spain ruled Naples and southern Italy for over two centuries, leaving traces in the language and in neighborhoods (<mark>i Quartieri Spagnoli</mark>).", "answer": true, "clue_en": "Naples still has its famous Quartieri Spagnoli today!", "clue_it": "A Napoli esistono ancora oggi i famosi Quartieri Spagnoli!", "hint_en": "Direct Spanish viceroys ruled Naples from 1503 to 1707 — over 200 years.", "hint_it": "I viceré spagnoli governarono Napoli dal 1503 al 1707 — oltre due secoli!", "why_en": "Vero! Direct Spanish viceroys ruled Naples from 1503 to 1707 — leaving the famous <em>Quartieri Spagnoli</em> and loanwords — before the Bourbon branch became an independent local kingdom in 1734.", "why_it": "Vero! I viceré spagnoli governarono Napoli dal 1503 al 1707, lasciando i celebri <em>Quartieri Spagnoli</em> e prestiti linguistici, prima del regno indipendente dei Borbone nel 1734."}, {"id": "r5_10", "img": "r5_kingdoms", "audio": "r5_10", "intro": "Austrians / Habsburgs (1713–1866 North · Trentino/Trieste until 1918)", "sentence": "Venice and Milan were part of the Austrian Empire before Italian unification.", "answer": true, "clue_en": "Northern Italian cities lived under Habsburg Austria before Italian unification.", "clue_it": "Le grandi città del Nord Italia furono sotto l'Austria asburgica prima dell'Unità.", "hint_en": "Remember the Kingdom of Lombardy–Venetia (<em>Regno Lombardo-Veneto</em>)!", "hint_it": "Ricorda il <em>Regno Lombardo-Veneto</em> prima del 1859–1866!", "why_en": "Vero! Habsburg Austria ruled Lombardy until 1859, Venetia until 1866, and Trentino-Alto Adige and Trieste until 1918 — which is why German is still co-official in South Tyrol.", "why_it": "Vero! L'Austria asburgica governò la Lombardia fino al 1859, il Veneto fino al 1866 e il Trentino-Alto Adige e Trieste fino al 1918 (ecco perché in Alto Adige il tedesco è ancora co-ufficiale)."}, {"id": "r5_11", "img": "r5_kingdoms", "audio": "r5_11", "intro": "French (Angevin 1266–1442 · Napoleonic 1796–1814)", "sentence": "Italy&rsquo;s green, white and red flag (<mark>il Tricolore</mark>) became an official flag in the time of Napoleon.", "answer": true, "clue_en": "A green, white, and red Tricolore banner fluttering in a sunlit Italian sky.", "clue_it": "Il Tricolore verde, bianco e rosso che sventola nel cielo italiano.", "hint_en": "Adopted in Reggio Emilia on January 7, 1797 — inspired by the French tricolor!", "hint_it": "Adottato a Reggio Emilia il 7 gennaio 1797, ispirato al tricolore francese!", "why_en": "Vero! On January 7, 1797, the Napoleonic Cispadane Republic in Reggio Emilia adopted the green-white-red <em>Tricolore</em> as an official flag, inspired by the French tricolor.", "why_it": "Vero! Il 7 gennaio 1797 la Repubblica Cispadana di epoca napoleonica, a Reggio Emilia, adottò il <em>Tricolore</em> verde, bianco e rosso come bandiera ufficiale."}], "round6": [{"id": "r6_01", "img": "r6_forum", "audio": "r6_01", "intro": "Latin Roots · Arena", "sentence": "The word <mark>arena</mark> (in Italian and English) comes from the Latin word for &ldquo;sand.&rdquo;", "answer": true, "clue_en": "Look at the golden sandy floor inside the ancient Roman amphitheater.", "clue_it": "Guarda la sabbia dorata sul pavimento dell'anfiteatro romano.", "hint_en": "Why did Roman amphitheaters cover the floor with sand?", "hint_it": "Perché gli anfiteatri romani ricoprivano il pavimento di sabbia?", "why_en": "Vero! Roman amphitheater floors were covered with sand (<em>harena/arena</em>) to absorb blood and give gladiators footing — and the word for sand became the word for the whole stadium.", "why_it": "Vero! Il pavimento degli anfiteatri era coperto di sabbia (<em>harena/arena</em>) per assorbire il sangue e dare stabilità ai gladiatori: la parola per sabbia divenne il nome dell'intero stadio."}, {"id": "r6_02", "img": "r6_words", "audio": "r6_02", "intro": "Latin Roots · Bookcase", "sentence": "The English word bookcase comes entirely from Latin.", "answer": false, "clue_en": "Split the English word into two halves: 'book' + 'case'. Are BOTH halves Latin?", "clue_it": "Dividi la parola inglese in due parti: 'book' + 'case'. Vengono entrambe dal latino?", "hint_en": "Compare <em>book</em> (Germanic, like German <em>Buch</em>) vs. <em>case</em> (Latin <em>capsa</em>)!", "hint_it": "Confronta <em>book</em> (germanico, come il tedesco <em>Buch</em>) con <em>case</em> (dal latino <em>capsa</em>)!", "why_en": "Falso! It's a <strong>half-Germanic, half-Latin hybrid</strong>! <em>Book</em> comes from Old English <em>bōc</em>, while <em>case</em> comes from Latin <em>capsa</em> (&ldquo;box&rdquo;). By contrast, <em>library</em> and <em>libreria</em> come purely from Latin <em>liber</em>.", "why_it": "Falso! È un <strong>ibrido metà germanico e metà latino</strong>: <em>book</em> viene dall'inglese antico <em>bōc</em>, mentre <em>case</em> viene dal latino <em>capsa</em> (&laquo;scatola&raquo;). Invece <em>libreria</em> e <em>library</em> vengono dal latino <em>liber</em>."}, {"id": "r6_03", "img": "r6_words", "audio": "r6_03", "intro": "Latin Roots · Library & Libreria", "sentence": "The words <mark>libreria</mark> and library come from the Latin word for &ldquo;tree bark.&rdquo;", "answer": true, "clue_en": "Notice the curled piece of smooth tree bark next to the stack of books!", "clue_it": "Guarda la corteccia d'albero liscia accanto alla pila di libri!", "hint_en": "Before paper existed, what natural part of a tree did ancient writers use?", "hint_it": "Prima della carta, quale parte liscia degli alberi si usava per scrivere?", "why_en": "Vero! Latin <em>liber</em> originally meant the smooth <strong>inner bark of a tree</strong>, used as an early writing surface before it came to mean &ldquo;book.&rdquo;", "why_it": "Vero! In latino <em>liber</em> indicava in origine la <strong>corteccia interna liscia dell'albero</strong>, usata come superficie per scrivere prima di significare &laquo;libro&raquo;."}, {"id": "r6_04", "img": "r6_words", "audio": "r6_04", "intro": "Latin Roots · Muscle & Muscolo", "sentence": "The Italian word <mark>muscolo</mark> (muscle) comes from Latin musculus, &ldquo;little mouse.&rdquo;", "answer": true, "clue_en": "Spot the tiny friendly brown mouse peeking out on the library desk!", "clue_it": "Guarda il simpatico topolino marrone sulla scrivania!", "hint_en": "In Latin, <em>mus</em> = mouse and <em>-culus</em> = little!", "hint_it": "In latino <em>mus</em> significa topo e <em>-culus</em> significa piccolo!", "why_en": "Vero! Romans thought a flexing bicep looked like a tiny mouse scurrying under the skin — so they literally named it <em>musculus</em> (&ldquo;little mouse&rdquo;).", "why_it": "Vero! Ai Romani un bicipite che si contrae sotto la pelle sembrava un topolino che corre: per questo lo chiamarono letteralmente <em>musculus</em> (&laquo;topolino&raquo;)."}, {"id": "r6_05", "img": "r6_forum", "audio": "r6_05", "intro": "Latin Roots · Candidate & Candidato", "sentence": "The Italian word <mark>candidato</mark> (candidate) comes from the Latin for &ldquo;dressed in white.&rdquo;", "answer": true, "clue_en": "A Roman citizen waving in the Forum wearing a bright white toga.", "clue_it": "Un cittadino romano nel Foro con una toga bianco brillante.", "hint_en": "Think of the Italian word <em>candido</em> (pure white) and <em>toga candida</em>!", "hint_it": "Pensa all'aggettivo italiano <em>candido</em> (bianco brillante) e alla <em>toga candida</em>!", "why_en": "Vero! Roman politicians campaigning for office wore a specially whitened toga (<em>toga candida</em>, from <em>candidus</em>, &ldquo;bright white&rdquo;) to stand out in the Forum.", "why_it": "Vero! I politici romani in campagna elettorale indossavano una toga sbiancata apposta (<em>toga candida</em>, da <em>candidus</em>, &laquo;bianco splendente&raquo;) per farsi notare nel Foro."}, {"id": "r6_06", "img": "r6_forum", "audio": "r6_06", "intro": "Latin Roots · Salary & Salario", "sentence": "The words <mark>salario</mark> and salary come from the Latin word for &ldquo;salt.&rdquo;", "answer": true, "clue_en": "Look at the rustic wooden bowl of sparkling white sea salt crystals!", "clue_it": "Guarda la ciotola di legno piena di cristalli bianchi di sale marino!", "hint_en": "In Italian, salt is <em>il sale</em> — look at the first three letters of <em>salario</em>!", "hint_it": "Guarda l'inizio della parola <em>salario</em>: viene proprio da <em>sale</em>!", "why_en": "Vero! From Latin <em>salarium</em> (&ldquo;salt allowance/money&rdquo;), reflecting how valuable salt was in the ancient world for preserving food and paying stipends.", "why_it": "Vero! Viene dal latino <em>salarium</em> (&laquo;indennità per il sale&raquo;), a testimonianza di quanto fosse prezioso il sale nell'antichità per conservare il cibo."}, {"id": "r6_07", "img": "r6_forum", "audio": "r6_07", "intro": "False Folk Etymology · Sincere", "sentence": "The words <mark>sincero</mark> and sincere come from Latin sine cera, &ldquo;without wax.&rdquo;", "answer": false, "clue_en": "A famous story people love to repeat — but is it actually true according to linguists?", "clue_it": "Una storia famosissima che molti ripetono, ma i linguisti la confermano davvero?", "hint_en": "Look at the intro label carefully: could this be a famous false folk etymology?", "hint_it": "Attenzione: potrebbe essere una delle false etimologie più famose della storia!", "why_en": "Falso! One of the most famous <strong>false folk etymologies</strong> in history! Linguists trace Latin <em>sincerus</em> to roots meaning &ldquo;one/whole growth&rdquo; (&ldquo;pure, unmixed&rdquo;) — the wax-statue story was invented centuries later.", "why_it": "Falso! È una delle <strong>false etimologie popolari</strong> più famose di sempre: i linguisti collegano il latino <em>sincerus</em> a radici che significano &laquo;puro, intatto&raquo;, non &laquo;senza cera&raquo;."}, {"id": "r6_08", "img": "r6_forum", "audio": "r6_08", "intro": "Italian Greeting · Ciao", "sentence": "The Italian greeting <mark>ciao</mark> comes from Latin salve, shortened by Roman soldiers.", "answer": false, "clue_en": "Where in Italy did 'ciao' really start? Think of Venice, not Roman soldiers!", "clue_it": "In quale città italiana è nato davvero 'ciao'? Pensa a Venezia, non ai soldati romani!", "hint_en": "Ever heard the old Venetian polite greeting <em>s-ciavo vostro</em> (&ldquo;at your service&rdquo;)?", "hint_it": "Hai mai sentito l'antico saluto veneziano <em>s-ciavo vostro</em> (&laquo;al vostro servizio&raquo;)?", "why_en": "Falso! <em>Ciao</em> comes from the Venetian greeting <em>s-ciavo vostro</em> (from Medieval Latin <em>sclavus</em>, &ldquo;at your service / your humble servant&rdquo;), shortened into <em>sciào</em> and then <em>ciao</em>.", "why_it": "Falso! <em>Ciao</em> deriva dall'antico saluto veneziano <em>s-ciavo vostro</em> (dal latino medievale <em>sclavus</em>, &laquo;al vostro servizio&raquo;), poi abbreviato in <em>sciào</em> e infine <em>ciao</em>."}, {"id": "r6_09", "img": "r6_words", "audio": "r6_09", "intro": "Latin Word Trap · Portable vs. Airport", "sentence": "The English words portable (<mark>portatile</mark>) and airport (<mark>aeroporto</mark>) come from the same Latin word.", "answer": false, "clue_en": "Look at the miniature wooden sailboat: one word means 'harbor', the other means 'to carry'!", "clue_it": "Guarda la barchetta a vela: una parola significa 'porto', l'altra significa 'portare'!", "hint_en": "Compare Latin <em>portare</em> (to carry) vs. Latin <em>portus</em> (harbor/haven).", "hint_it": "Confronta il latino <em>portare</em> con il latino <em>portus</em> (porto, rifugio).", "why_en": "Falso! Classic trap! <em>Portable</em> comes from Latin <em>portare</em> (&ldquo;to carry&rdquo;), while <em>port / airport</em> comes from a completely different Latin word, <em>portus</em> (&ldquo;harbor/haven&rdquo;).", "why_it": "Falso! Trappola classica: <em>portable</em> viene dal latino <em>portare</em>, mentre <em>port / airport</em> viene da un'altra parola latina, <em>portus</em> (&laquo;porto, approdo&raquo;)."}, {"id": "r6_10", "img": "r6_words", "audio": "r6_10", "intro": "Word Origin · Clue", "sentence": "The English word clue comes from Latin clavis, &ldquo;key&rdquo; (<mark>chiave</mark>).", "answer": false, "clue_en": "Spot the bright golden ball of yarn on the library desk!", "clue_it": "Guarda il gomitolo di filo dorato sulla scrivania!", "hint_en": "Think of the Greek myth of Ariadne's thread (<em>clew</em> = ball of yarn) in the Labyrinth!", "hint_it": "Pensa al mito greco del filo di Arianna nel Labirinto!", "why_en": "Falso! <em>Clue</em> comes from Old English <em>clew</em> (&ldquo;a ball of yarn&rdquo;) — from the Greek myth of Ariadne's thread guiding Theseus out of the Labyrinth! Latin <em>clavis</em> gave Italian <em>chiave</em> and English <em>clef</em>, not <em>clue</em>.", "why_it": "Falso! <em>Clue</em> viene dall'inglese antico <em>clew</em> (&laquo;gomitolo di filo&raquo;), dal mito del filo di Arianna nel Labirinto! Il latino <em>clavis</em> ha dato l'italiano <em>chiave</em> e l'inglese <em>clef</em>, non <em>clue</em>."}]};
+const imgSrc = function(k) { return "img/" + k + ".webp"; };
+const audioSrc = function(k) { return "audio/" + k + ".mp3"; };
+
+
+function confettiPop(){
+  try{
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var b=document.createElement("div"); b.className="burst";
+    var cols=["#A82436","#1E563B","#E7C266","#C8922A","#2FA36B"];
+    var cx=window.innerWidth/2, cy=window.innerHeight*0.55;
+    for(var i=0;i<34;i++){var p=document.createElement("i");var a=Math.random()*Math.PI*2,d=90+Math.random()*170;
+      p.style.left=cx+"px";p.style.top=cy+"px";p.style.background=cols[i%cols.length];
+      p.style.setProperty("--dx",Math.cos(a)*d+"px");p.style.setProperty("--dy",(Math.sin(a)*d-60)+"px");
+      if(i%3===0)p.style.borderRadius="50%";b.appendChild(p);}
+    document.body.appendChild(b); setTimeout(function(){b.remove();},1300);
+  }catch(_e){}
+}
+
+const WHY = {"r1_01": ["<strong>Lo smoking</strong> comes from the English <em>smoking jacket</em>, a velvet jacket Victorian gentlemen wore after dinner. Italians (and the French) shortened it to just 'smoking' in the late 1800s, and the word shifted to mean the whole formal tuxedo. Fun fact: in English nobody calls a tuxedo a 'smoking'!", "<strong>Lo smoking</strong> viene dall'inglese <em>smoking jacket</em>, la giacca che i signori inglesi dell'Ottocento indossavano dopo cena. In italiano (e in francese) la parola si è accorciata ed è passata a indicare tutto l'abito da sera. Curiosità: in inglese nessuno lo chiama 'smoking'!", "why Italians call a tuxedo 'lo smoking' and how that word came into Italian"], "r1_02": ["English coaches helped bring soccer to Italy in the late 1800s and early 1900s, and players called them 'Mister'. The habit stuck: today Italian players and reporters still call the head coach <strong>il mister</strong>. The formal Italian word is <em>l'allenatore</em>.", "Alla fine dell'Ottocento e all'inizio del Novecento molti allenatori inglesi hanno portato il calcio in Italia, e i giocatori li chiamavano 'Mister'. L'abitudine è rimasta: ancora oggi si dice <strong>il mister</strong>. La parola formale è <em>l'allenatore</em>.", "why Italian soccer players call their coach 'il mister'"], "r1_03": ["Italy has a public national health service (<em>Servizio Sanitario Nazionale</em>). Since the 1980s, patients pay a small share for many visits and exams, and everyone calls that fee <strong>il ticket</strong>. For trains, buses or movies, Italians say <em>il biglietto</em> — a classic false friend!", "L'Italia ha un servizio sanitario pubblico (<em>Servizio Sanitario Nazionale</em>). Dagli anni Ottanta i pazienti pagano una piccola quota per molte visite ed esami: questa quota si chiama <strong>il ticket</strong>. Per treni, autobus o cinema si dice <em>il biglietto</em>.", "why 'il ticket' in Italy means a healthcare copay instead of a train or movie ticket"], "r1_04": ["<strong>Footing</strong> is a 'pseudo-anglicism': it looks English, but English speakers say <em>jogging</em>. It became popular in Italian (and French) in the 1970s–80s when running for fitness became trendy. Today Italians say both <em>fare footing</em> and <em>fare jogging</em>.", "<strong>Footing</strong> è un 'falso anglicismo': sembra inglese, ma in inglese si dice <em>jogging</em>. È diventato di moda in italiano (e in francese) negli anni Settanta e Ottanta. Oggi si dice sia <em>fare footing</em> sia <em>fare jogging</em>.", "why Italians say 'fare footing' for jogging when English speakers don't use that word"], "r1_05": ["<strong>Punch</strong> the drink arrived in Europe from British sailors and traders in the 1600s–1700s. In Livorno, a port city, it became the local <strong>ponce alla livornese</strong>: hot coffee with rum and lemon zest. Separately, <em>il punch</em> in boxing means a strong blow. Both are in Italian dictionaries like Treccani.", "Il <strong>punch</strong> come bevanda è arrivato in Europa con i marinai e i mercanti inglesi tra il Seicento e il Settecento. A Livorno, città di porto, è nato il <strong>ponce alla livornese</strong>: caffè caldo con rum e scorza di limone. Nel pugilato, invece, <em>il punch</em> è un colpo forte.", "how the drink 'punch' became 'il ponce' in Livorno, Italy"], "r1_06": ["In English, 'smart working' is rare; people say <em>remote work</em> or <em>working from home</em>. Italian companies started using <strong>smart working</strong> in the 2010s, and it exploded in 2020. The official Italian law term is <em>lavoro agile</em>.", "In inglese 'smart working' si usa poco: si dice <em>remote work</em> o <em>working from home</em>. Le aziende italiane hanno cominciato a usare <strong>smart working</strong> negli anni Dieci, e dal 2020 è diventato comunissimo. Il termine ufficiale nelle leggi è <em>lavoro agile</em>.", "why Italians say 'smart working' for working from home"], "r1_07": ["<strong>Il body</strong> comes from English <em>bodysuit</em>, shortened to just 'body'. In Italian it names the clothing item (leotard, bodysuit, baby onesie). For the human body, Italian uses <em>il corpo</em>.", "<strong>Il body</strong> viene dall'inglese <em>bodysuit</em>, accorciato in 'body'. In italiano indica solo il capo d'abbigliamento (per danza, moda o neonati). Per il corpo umano si dice <em>il corpo</em>.", "why 'il body' in Italian means a leotard or bodysuit, not the human body"], "r1_08": ["<strong>Cringe</strong> spread among Italian teens through social media around 2019–2021. The Accademia della Crusca (Italy's famous language academy) has written about it. In Italian it works as an invariable adjective: <em>un video cringe, delle foto cringe</em>.", "<strong>Cringe</strong> si è diffuso tra i ragazzi italiani grazie ai social, più o meno dal 2019. Ne ha parlato anche l'Accademia della Crusca. In italiano è un aggettivo invariabile: <em>un video cringe, delle foto cringe</em>.", "how the English word 'cringe' became Italian teen slang"], "r1_09": ["'Find your punch' was invented for this game. Italian doesn't borrow full English sentences like this as slogans. To pump up a team, Italian coaches say <em>Tirate fuori la grinta!</em>, <em>Dai tutto!</em> or <em>Forza ragazzi!</em>", "'Find your punch' è inventato per questo gioco. L'italiano non prende frasi intere inglesi come questa. Per caricare la squadra, un allenatore dice <em>Tirate fuori la grinta!</em>, <em>Dai tutto!</em> o <em>Forza ragazzi!</em>", "what Italian coaches actually say to motivate a team, instead of an English phrase like 'find your punch'"], "r1_10": ["'Street-caffè' is made up. Italians do borrow <em>street food</em>, but coffee culture has its own Italian words: <em>un caffè al banco</em> (standing at the counter, usually cheaper) or <em>un caffè da asporto / d'asporto</em> (to go). Many Italians drink espresso quickly standing at the bar.", "'Street-caffè' è inventato. In italiano si dice <em>street food</em>, ma per il caffè si usano parole italiane: <em>un caffè al banco</em> (in piedi, di solito costa meno) o <em>un caffè d'asporto</em>. Molti italiani bevono l'espresso in piedi al bar.", "how Italians order coffee at a bar and why 'street-caffè' is not an Italian word"], "r1_11": ["'Brain break' is common in US schools but not in Italy. Italian high schools usually have <em>l'intervallo</em>, a short mid-morning break when students eat a snack (<em>la merenda</em>) and chat. During a lesson, a teacher might say <em>facciamo una pausa</em>.", "Il 'brain break' è comune nelle scuole americane, non in Italia. Nei licei italiani c'è <em>l'intervallo</em>, una breve pausa a metà mattina per mangiare <em>la merenda</em> e chiacchierare. Durante la lezione si dice <em>facciamo una pausa</em>.", "what breaks are like in Italian high schools and what they call them"], "r1_12": ["'Sun-walk' is invented. Italian already has a world-famous word: <em>la passeggiata</em>, the relaxed stroll, often on the <em>lungomare</em> (seafront) in summer. You can also say <em>fare due passi</em>.", "'Sun-walk' è inventato. L'italiano ha già una parola famosa nel mondo: <em>la passeggiata</em>, spesso sul <em>lungomare</em> d'estate. Si può dire anche <em>fare due passi</em>.", "why Italians say 'fare una passeggiata' and what an Italian seaside stroll is like"], "r1_13": ["'Study-mood' is not established Italian. Italian teens do use <em>mood</em> on social media, but to say they're focused on studying they say <em>sono in modalità studio</em> or <em>devo mettermi sotto</em>. <em>L'interrogazione</em> is an oral check-in with the teacher, very common in Italian schools.", "'Study-mood' non è un'espressione italiana. I ragazzi usano <em>mood</em> sui social, ma per lo studio dicono <em>sono in modalità studio</em> o <em>devo mettermi sotto</em>. <em>L'interrogazione</em> orale è molto comune nella scuola italiana.", "what an 'interrogazione' is in Italian schools and how Italian teens say they are in study mode"], "r1_14": ["'Food-club' is invented. Italian families eat out at a <em>trattoria</em> (casual, family-run, home-style food), an <em>osteria</em> (originally a simple inn serving wine and food), or a <em>ristorante</em> (usually more formal). Sunday lunch with grandparents is a beloved tradition.", "'Food-club' è inventato. Le famiglie italiane vanno in <em>trattoria</em> (locale familiare con cucina casalinga), in <em>osteria</em> (in origine un locale semplice con vino e cibo) o al <em>ristorante</em> (di solito più elegante). Il pranzo della domenica con i nonni è una tradizione amata.", "the difference between a trattoria, an osteria and a ristorante in Italy"], "r2_01": ["Since 1981, volunteers in Gubbio (Umbria) light a giant tree-shaped design of lights on the slopes of Monte Ingino every December 7. It is over 750 meters tall and was listed by Guinness World Records in 1991 as the world's largest holiday light tree.", "Dal 1981 alcuni volontari di Gubbio (Umbria) accendono ogni 7 dicembre un enorme albero di luci sul Monte Ingino. È alto più di 750 metri e nel 1991 è entrato nel Guinness dei primati come albero luminoso più grande del mondo.", "the history of Gubbio's giant hillside holiday light tree in Umbria"], "r2_02": ["Wearing red on New Year's Eve, especially red underwear, is a popular Italian good-luck custom. Red has long been linked to luck, energy and protection. Some people say the item should be a gift, not bought for yourself! It's a playful tradition, not something everyone does.", "Indossare qualcosa di rosso a Capodanno, soprattutto l'intimo, è un'usanza portafortuna molto diffusa. Il rosso è da sempre legato a fortuna, energia e protezione. Secondo alcuni deve essere un regalo! È una tradizione scherzosa, non tutti la seguono.", "why many Italians wear red on New Year's Eve"], "r2_03": ["Lentils (<em>le lenticchie</em>) look like tiny coins, so eating them on New Year's Eve is meant to bring money and prosperity. They're often served with <em>cotechino</em> or <em>zampone</em> (pork sausages). The custom has very old roots — ancient Romans gave purses of lentils as New Year gifts.", "Le lenticchie sembrano piccole monete, quindi mangiarle a Capodanno porta soldi e prosperità. Spesso si servono con il <em>cotechino</em> o lo <em>zampone</em>. L'usanza è molto antica: già gli antichi Romani regalavano borse di lenticchie a inizio anno.", "why Italians eat lentils on New Year's Eve"], "r2_04": ["<strong>La Befana</strong> is a folk figure of Italian tradition: a kind old woman on a broomstick who fills children's stockings on the night of January 5–6. Kids who misbehaved get <em>carbone dolce</em>, black sugar candy shaped like coal. Her day marks the end of the holiday season: <em>l'Epifania tutte le feste porta via</em>.", "<strong>La Befana</strong> è una figura del folklore italiano: una vecchina gentile sulla scopa che nella notte tra il 5 e il 6 gennaio riempie le calze dei bambini. Chi ha fatto marachelle riceve il <em>carbone dolce</em>, di zucchero. Con lei finiscono le feste.", "the Italian folk tradition of La Befana and sweet coal on January 6"], "r2_05": ["This tradition is invented. Lemons are a symbol of the Amalfi Coast, Sorrento and Sicily, famous for <em>limoncello</em> and lemon groves — but they have nothing to do with snow or December doors. Real December door decorations in Italy are usually wreaths (<em>ghirlande</em>).", "Questa tradizione è inventata. I limoni sono il simbolo della Costiera Amalfitana, di Sorrento e della Sicilia, famosi per il <em>limoncello</em>, ma non c'entrano con la neve. A dicembre sulle porte si mettono di solito le <em>ghirlande</em>.", "whether Italians have any lemon traditions and how they really decorate doors in December"], "r2_06": ["Many Italians see cappuccino as a breakfast drink, often with a <em>cornetto</em>. After a big meal, milk feels heavy, so people usually order an espresso (<em>un caffè</em>). It's a habit, not a rule — and baristas will happily make you one anytime!", "Molti italiani considerano il cappuccino una bevanda da colazione, spesso con il <em>cornetto</em>. Dopo un pasto abbondante il latte sembra pesante, quindi si prende un espresso. È un'abitudine, non una regola!", "why many Italians don't drink cappuccino after lunch or dinner"], "r2_07": ["San Marino is an independent republic of about 61 square kilometers, completely surrounded by Italy (between Emilia-Romagna and Marche). Tradition says it was founded in 301 CE, making it one of the oldest republics in the world. Its three towers sit on Monte Titano.", "San Marino è una repubblica indipendente di circa 61 chilometri quadrati, tutta circondata dall'Italia, tra Emilia-Romagna e Marche. Secondo la tradizione è stata fondata nel 301 ed è una delle repubbliche più antiche del mondo. Le sue tre torri sono sul Monte Titano.", "the history of San Marino and how it stayed independent inside Italy"], "r2_08": ["The blue (<em>azzurro</em>) comes from the House of Savoy, Italy's royal family when the country was unified. The national soccer team first wore blue in 1911, and the color stayed even after Italy became a republic in 1946. That's why the teams are called <em>gli Azzurri</em>.", "L'azzurro viene da Casa Savoia, la famiglia reale al tempo dell'Unità d'Italia. La nazionale di calcio ha indossato l'azzurro per la prima volta nel 1911, e il colore è rimasto anche dopo la nascita della Repubblica nel 1946.", "why Italy's national soccer team wears blue when the flag is green, white and red"], "r2_09": ["<em>La passeggiata</em> is a social evening stroll, especially in small towns and in summer, along the main street or piazza. People dress nicely, chat, grab gelato and see friends. There's no race and no stopwatch — the point is to slow down and be together.", "<em>La passeggiata</em> è una camminata serale per stare insieme, soprattutto nei paesi e d'estate, sul corso o in piazza. Ci si veste bene, si chiacchiera, si prende un gelato. Nessuna gara: l'idea è rallentare.", "the Italian tradition of the evening passeggiata"], "r2_10": ["Mount Etna, in eastern Sicily, is about 3,300 meters tall (its height changes with eruptions) and is the highest active volcano in Europe. It's a UNESCO World Heritage site since 2013. Its volcanic soil makes nearby farms great for pistachios, wine and citrus.", "L'Etna, nella Sicilia orientale, è alto circa 3.300 metri (l'altezza cambia con le eruzioni) ed è il vulcano attivo più alto d'Europa. Dal 2013 è patrimonio UNESCO. Il terreno vulcanico è perfetto per pistacchi, vino e agrumi.", "interesting facts about Mount Etna in Sicily"], "r3_01": ["<strong>Smoking</strong> starts with <em>s + consonant</em> (s-m), so Italian uses the article <strong>lo</strong>, like <em>lo studente</em> or <em>lo zaino</em>. Borrowed English nouns are usually masculine in Italian. <br><strong>Bonus — il gala vs. la gala:</strong> <em>il gala</em> (masculine, never changes in the plural, from French <em>le gala</em>, often stressed at the end: <em>ga-LÀ</em>) is a formal event or party, like this one. <em>La gala</em> (feminine, stress on the first syllable: <em>GÀ-la</em>) means finery or dressy elegance, and you see it in set phrases like <em>serata di gala</em> (gala evening) and <em>abito di gala</em> (formal outfit).", "<strong>Smoking</strong> comincia con <em>s + consonante</em>, quindi vuole l'articolo <strong>lo</strong>, come <em>lo studente</em> o <em>lo zaino</em>. Le parole inglesi prese in prestito sono di solito maschili. <br><strong>Bonus — il gala e la gala:</strong> <em>il gala</em> (maschile, invariabile, dal francese <em>le gala</em>, spesso con l'accento finale: <em>ga-LÀ</em>) è una festa o un evento elegante, come questo. <em>La gala</em> (femminile, accento sulla prima sillaba: <em>GÀ-la</em>) significa sfarzo, eleganza, e si trova in espressioni fisse come <em>serata di gala</em> e <em>abito di gala</em>.", "why Italian uses the article 'lo' with 'smoking'"], "r3_02": ["<strong>Mister</strong> starts with a single consonant (m), so it takes <strong>il</strong>. The verb <em>saluta</em> is third person singular because <em>il mister</em> is one person.", "<strong>Mister</strong> comincia con una consonante semplice, quindi vuole <strong>il</strong>. Il verbo <em>saluta</em> è alla terza persona singolare perché il mister è una persona.", "why Italian says 'il mister' with the article 'il'"], "r3_03": ["<strong>Ticket</strong> starts with a regular consonant (t), so it takes <strong>il</strong>. Notice <em>allo sportello</em> = <em>a + lo</em>, because <em>sportello</em> starts with s + consonant.", "<strong>Ticket</strong> comincia con una consonante semplice, quindi <strong>il ticket</strong>. Nota <em>allo sportello</em> = <em>a + lo</em>, perché <em>sportello</em> comincia con s + consonante.", "why it's 'il ticket' but 'allo sportello' in Italian"], "r3_04": ["Italian uses <em>fare</em> with many sports and activities: <em>fare footing, fare sport, fare yoga</em>. With <em>fare</em>, the activity usually has no article, so it's <strong>fa footing</strong>, not <em>fa il footing</em>.", "In italiano si usa <em>fare</em> con molti sport: <em>fare footing, fare sport, fare yoga</em>. Di solito senza articolo: <strong>fa footing</strong>.", "why Italian says 'fare footing' without an article"], "r3_05": ["We use the indefinite article <strong>un</strong> because it's <em>a</em> hot drink, not a specific one. <em>Punch</em> is masculine, so the adjective is <em>caldo</em> (masculine). Both <em>un punch</em> and <em>un ponce</em> work.", "Usiamo l'articolo indeterminativo <strong>un</strong> perché è una bevanda qualsiasi. <em>Punch</em> è maschile, quindi l'aggettivo è <em>caldo</em>. Vanno bene sia <em>un punch</em> sia <em>un ponce</em>.", "why Italian says 'un punch caldo' with 'un' and a masculine adjective"], "r3_06": ["After <em>in</em> to describe a way of doing something, Italian often drops the article: <em>in macchina, in vacanza, in smart working</em>. So: <strong>lavora in smart working</strong>.", "Dopo <em>in</em>, per indicare un modo, spesso non si usa l'articolo: <em>in macchina, in vacanza, in smart working</em>. Quindi: <strong>lavora in smart working</strong>.", "why Italian says 'in smart working' without an article"], "r3_07": ["<strong>Un body</strong>: <em>body</em> is masculine, so it takes <em>un</em> and the adjective <em>rosso</em>. Placing the color after the noun is the normal Italian order.", "<strong>Un body</strong>: <em>body</em> è maschile, quindi <em>un</em> e l'aggettivo <em>rosso</em>. Il colore dopo il nome è l'ordine normale in italiano.", "why Italian says 'un body rosso' with the color after the noun"], "r3_08": ["<strong>Cringe</strong> is invariable: it doesn't change for masculine/feminine or singular/plural. <em>Quella foto è cringe, quelle foto sono cringe</em>. Many borrowed English adjectives work this way.", "<strong>Cringe</strong> è invariabile: non cambia per genere o numero. <em>Quella foto è cringe, quelle foto sono cringe</em>.", "why the borrowed word 'cringe' never changes its ending in Italian"], "r4_01": ["Vero! Roman volcanic concrete (<em>opus caementicium</em>) mixed Bay of Naples ash (<em>pozzolana</em>) with quicklime clasts; rainwater entering tiny cracks recrystallizes the lime and seals them (confirmed by MIT in 2023 and Pompeii studies in 2025).", "Vero! Il calcestruzzo romano (<em>opus caementicium</em>) mescolava cenere vulcanica (<em>pozzolana</em>) e calce viva: l'acqua piovana nelle crepe fa ricristallizzare la calce e le richiude (confermato dal MIT nel 2023 e da studi su Pompei nel 2025).", "how Roman self-healing volcanic concrete (opus caementicium) actually works"], "r4_02": ["Vero! Romans perfected and scaled the <em>hypocaustum</em> (1st c. BCE), routing hot air from a furnace under raised tiled floors in baths and villas (building on earlier Greek prototypes at Olympia).", "Vero! I Romani perfezionarono l'<em>ipocausto</em> (I sec. a.C.), facendo passare aria calda da una fornace sotto pavimenti rialzati nelle terme e nelle ville.", "how the Roman hypocaustum underfloor heating system worked"], "r4_03": ["Vero! By the 1st century CE (praised by the Roman poet Martial around 84–86 CE), Romans popularized the <em>codex</em> — stacked pages bound along a spine — replacing clumsy scrolls.", "Vero! Nel I secolo d.C. (lodato dal poeta Marziale intorno all'84–86 d.C.) i Romani diffusero il <em>codex</em>, con pagine rilegate sul dorso al posto dei rotoli scomodi.", "how ancient Romans popularized the bound codex book over scrolls"], "r4_04": ["Vero! Roman engineers built multi-layered stone roads with drainage ditches (<em>Via Appia</em>, 312 BCE onward) totaling over 80,000 km of main highways — inspiring <em>&ldquo;Tutte le strade portano a Roma.&rdquo;</em>", "Vero! Gli ingegneri romani costruirono strade lastricate a più strati con canali di scolo (dalla <em>Via Appia</em> nel 312 a.C.) per oltre 80.000 km di arterie principali.", "how Roman engineers built over 80,000 km of paved roads like the Via Appia"], "r4_05": ["Falso! Earlier civilizations (Assyrians, Persians, and Greeks) built water channels centuries before Rome. Romans perfected massive arched stone aqueducts starting with the <em>Aqua Appia</em> (312 BCE).", "Falso! Civiltà più antiche (Assiri, Persiani e Greci) costruirono canali idrici secoli prima di Roma. I Romani perfezionarono i grandi acquedotti ad archi a partire dall'<em>Aqua Appia</em> (312 a.C.).", "who built the first aqueducts before Rome and how Romans improved them"], "r4_06": ["Falso! Eyeglasses were invented in <strong>medieval Italy</strong> (around 1286 in Tuscany/Venice), over 800 years after the Western Roman Empire fell. Romans only used water-filled glass globes as crude magnifiers.", "Falso! Gli occhiali da vista nacquero nell'<strong>Italia medievale</strong> (intorno al 1286 tra Toscana e Venezia), oltre 800 anni dopo la fine dell'Impero Romano d'Occidente.", "when and where eyeglasses were actually invented in medieval Italy"], "r4_07": ["Falso! Roman cavalry rode <strong>without stirrups</strong>, using a four-horned saddle for grip. Stirrups arrived in Europe centuries later from Central Asia via the Avars and Byzantines (6th–7th c. CE).", "Falso! La cavalleria romana cavalcava <strong>senza staffe</strong>, usando una sella a quattro pomoli. Le staffe arrivarono in Europa secoli dopo dall'Asia centrale (VI–VII sec. d.C.).", "how Roman cavalry stayed in the saddle without stirrups and when stirrups reached Europe"], "r4_08": ["Falso! The magnetic compass was invented in China and reached the Mediterranean in the Middle Ages (popularized by Amalfi sailors around the 12th–13th c.). Romans navigated by stars, winds, and coastlines.", "Falso! La bussola magnetica nacque in Cina e arrivò nel Mediterraneo nel Medioevo (diffusa dai marinai di Amalfi tra XII e XIII secolo). I Romani navigavano con stelle, venti e coste.", "how Roman sailors navigated the Mediterranean before the magnetic compass arrived"], "r4_09": ["Vero! Trajan's Market (<em>Mercati di Traiano</em>, ~100–110 CE in Rome) was a multi-level brick-and-concrete complex with over 150 shops and offices — the ancestor of the modern shopping mall.", "Vero! I <em>Mercati di Traiano</em> (~100–110 d.C. a Roma) erano un complesso in mattoni e calcestruzzo su più livelli con oltre 150 botteghe e uffici: l'antenato del centro commerciale.", "what Trajan's Market (Mercati di Traiano) in Rome was like"], "r4_10": ["Falso! Tomatoes are native to the Americas and did not reach Italy until the <strong>1500s</strong>. Ancient Romans ate flatbreads, grains, garum (fish sauce), olives, and honey — never tomato sauce.", "Falso! I pomodori sono originari delle Americhe e arrivarono in Italia solo nel <strong>Cinquecento</strong>. Gli antichi Romani mangiavano focacce, cereali, garum, olive e miele.", "when tomatoes reached Italy and what ancient Romans actually ate"], "r5_01": ["Vero! Unlike Greek and Roman customs that kept women out of public banquets, Etruscan women dined beside men and owned property — and Etruscans also gave Rome the toga and the alphabet.", "Vero! A differenza dei costumi greci e romani, le donne etrusche partecipavano ai banchetti accanto agli uomini e possedevano beni; gli Etruschi trasmisero a Roma anche la toga e l'alfabeto.", "why Etruscan women had unusual freedom compared to Greek and Roman customs"], "r5_02": ["Vero! Settlers from Greek Cumae founded Parthenope and then <em>Neapolis</em> (&ldquo;New City&rdquo;) in the 6th–5th c. BCE — which is why Neapolitans are still called <em>partenopei</em> today.", "Vero! I coloni greci di Cuma fondarono Partenope e poi <em>Neapolis</em> (&laquo;Città Nuova&raquo;) tra VI e V secolo a.C.: ecco perché i napoletani si chiamano ancora <em>partenopei</em>.", "how ancient Greek settlers founded Neapolis (Naples) and why locals are called partenopei"], "r5_03": ["Falso! Early Italy was multilingual — people spoke Etruscan, Greek, Oscan, Umbrian, Celtic, and more. Latin only unified the peninsula gradually over centuries of Roman rule.", "Falso! L'Italia antica era multilingue (etrusco, greco, osco, umbro, celtico e altro). Il latino unificò la penisola solo gradualmente nel corso di secoli.", "what languages were spoken across Italy before Latin unified the peninsula"], "r5_04": ["Falso! Ostrogothic King Theodoric the Great preserved Roman laws, taxes, and the Roman Senate while ruling from his glittering capital in Ravenna.", "Falso! Il re ostrogoto Teodorico il Grande mantenne le leggi romane, il sistema fiscale e il Senato di Roma, governando dalla splendida capitale di Ravenna.", "how Ostrogothic King Theodoric ruled Italy from Ravenna while keeping Roman laws"], "r5_05": ["Vero! From Justinian's reconquest in 535 until Bari fell to the Normans in 1071 — leaving Greek dialects (<em>Griko</em> / <em>Grecanico</em>) still spoken in pockets of Calabria and Puglia today.", "Vero! Dalla riconquista di Giustiniano nel 535 fino alla presa di Bari nel 1071: ancora oggi in piccoli centri di Calabria e Puglia si parlano dialetti greci (<em>griko</em> / <em>grecanico</em>).", "how Byzantine rule in southern Italy lasted over 500 years and left Griko dialects behind"], "r5_06": ["Vero! The Lombards entered Italy in 568 CE, made Pavia their capital, gave their name to Lombardy, and left everyday Italian words like <em>banca</em> and <em>guerra</em>.", "Vero! I Longobardi entrarono in Italia nel 568 d.C., scelsero Pavia come capitale, diedero il nome alla Lombardia e lasciarono parole quotidiane come <em>banca</em> e <em>guerra</em>.", "how the Lombards gave Lombardy its name and left words like banca and guerra in Italian"], "r5_07": ["Vero! In 774 CE Charlemagne took Pavia and claimed the title <em>Rex Langobardorum</em> (&ldquo;King of the Lombards&rdquo;), bringing northern and central Italy into the Frankish realm before becoming Emperor in 800 CE.", "Vero! Nel 774 d.C. Carlo Magno prese Pavia e assunse il titolo di <em>Rex Langobardorum</em> (&laquo;Re dei Longobardi&raquo;), unendo il Nord e il Centro Italia al regno franco.", "how Charlemagne conquered the Lombard kingdom at Pavia in 774 CE"], "r5_08": ["Vero! Norman leader Roger II united Sicily and southern Italy in 1130, running a famously multicultural court in Palermo that used Latin, Greek, and Arabic side by side.", "Vero! Nel 1130 Ruggero II unì la Sicilia e il Sud Italia fondando il Regno di Sicilia, con una celebre corte multiculturale a Palermo dove convivevano latino, greco e arabo.", "how the Normans founded the multicultural Kingdom of Sicily in 1130"], "r5_09": ["Vero! Direct Spanish viceroys ruled Naples from 1503 to 1707 — leaving the famous <em>Quartieri Spagnoli</em> and loanwords — before the Bourbon branch became an independent local kingdom in 1734.", "Vero! I viceré spagnoli governarono Napoli dal 1503 al 1707, lasciando i celebri <em>Quartieri Spagnoli</em> e prestiti linguistici, prima del regno indipendente dei Borbone nel 1734.", "how over two centuries of Spanish rule shaped Naples and the Quartieri Spagnoli"], "r5_10": ["Vero! Habsburg Austria ruled Lombardy until 1859, Venetia until 1866, and Trentino-Alto Adige and Trieste until 1918 — which is why German is still co-official in South Tyrol.", "Vero! L'Austria asburgica governò la Lombardia fino al 1859, il Veneto fino al 1866 e il Trentino-Alto Adige e Trieste fino al 1918 (ecco perché in Alto Adige il tedesco è ancora co-ufficiale).", "how Habsburg Austria ruled Milan, Venice, and northern Italy before Italian unification"], "r5_11": ["Vero! On January 7, 1797, the Napoleonic Cispadane Republic in Reggio Emilia adopted the green-white-red <em>Tricolore</em> as an official flag, inspired by the French tricolor.", "Vero! Il 7 gennaio 1797 la Repubblica Cispadana di epoca napoleonica, a Reggio Emilia, adottò il <em>Tricolore</em> verde, bianco e rosso come bandiera ufficiale.", "how Italy's green-white-red Tricolore became an official flag in 1797 under Napoleon"], "r6_01": ["Vero! Roman amphitheater floors were covered with sand (<em>harena/arena</em>) to absorb blood and give gladiators footing — and the word for sand became the word for the whole stadium.", "Vero! Il pavimento degli anfiteatri era coperto di sabbia (<em>harena/arena</em>) per assorbire il sangue e dare stabilità ai gladiatori: la parola per sabbia divenne il nome dell'intero stadio.", "why the word arena comes from the Latin word for sand (harena)"], "r6_02": ["Falso! It's a <strong>half-Germanic, half-Latin hybrid</strong>! <em>Book</em> comes from Old English <em>bōc</em>, while <em>case</em> comes from Latin <em>capsa</em> (&ldquo;box&rdquo;). By contrast, <em>library</em> and <em>libreria</em> come purely from Latin <em>liber</em>.", "Falso! È un <strong>ibrido metà germanico e metà latino</strong>: <em>book</em> viene dall'inglese antico <em>bōc</em>, mentre <em>case</em> viene dal latino <em>capsa</em> (&laquo;scatola&raquo;). Invece <em>libreria</em> e <em>library</em> vengono dal latino <em>liber</em>.", "why English 'bookcase' is a Germanic + Latin hybrid while 'library' and 'libreria' are purely Latin"], "r6_03": ["Vero! Latin <em>liber</em> originally meant the smooth <strong>inner bark of a tree</strong>, used as an early writing surface before it came to mean &ldquo;book.&rdquo;", "Vero! In latino <em>liber</em> indicava in origine la <strong>corteccia interna liscia dell'albero</strong>, usata come superficie per scrivere prima di significare &laquo;libro&raquo;.", "how Latin liber ('inner tree bark') became both Italian libreria and English library"], "r6_04": ["Vero! Romans thought a flexing bicep looked like a tiny mouse scurrying under the skin — so they literally named it <em>musculus</em> (&ldquo;little mouse&rdquo;).", "Vero! Ai Romani un bicipite che si contrae sotto la pelle sembrava un topolino che corre: per questo lo chiamarono letteralmente <em>musculus</em> (&laquo;topolino&raquo;).", "why the Latin word musculus ('little mouse') gave us muscle and muscolo"], "r6_05": ["Vero! Roman politicians campaigning for office wore a specially whitened toga (<em>toga candida</em>, from <em>candidus</em>, &ldquo;bright white&rdquo;) to stand out in the Forum.", "Vero! I politici romani in campagna elettorale indossavano una toga sbiancata apposta (<em>toga candida</em>, da <em>candidus</em>, &laquo;bianco splendente&raquo;) per farsi notare nel Foro.", "how the Roman bright-white toga candida gave us candidate and candidato"], "r6_06": ["Vero! From Latin <em>salarium</em> (&ldquo;salt allowance/money&rdquo;), reflecting how valuable salt was in the ancient world for preserving food and paying stipends.", "Vero! Viene dal latino <em>salarium</em> (&laquo;indennità per il sale&raquo;), a testimonianza di quanto fosse prezioso il sale nell'antichità per conservare il cibo.", "how Latin salarium ('salt allowance') gave us salary and salario"], "r6_07": ["Falso! One of the most famous <strong>false folk etymologies</strong> in history! Linguists trace Latin <em>sincerus</em> to roots meaning &ldquo;one/whole growth&rdquo; (&ldquo;pure, unmixed&rdquo;) — the wax-statue story was invented centuries later.", "Falso! È una delle <strong>false etimologie popolari</strong> più famose di sempre: i linguisti collegano il latino <em>sincerus</em> a radici che significano &laquo;puro, intatto&raquo;, non &laquo;senza cera&raquo;.", "why the famous 'sine cera' (without wax) story for sincere is actually a false folk etymology"], "r6_08": ["Falso! <em>Ciao</em> comes from the Venetian greeting <em>s-ciavo vostro</em> (from Medieval Latin <em>sclavus</em>, &ldquo;at your service / your humble servant&rdquo;), shortened into <em>sciào</em> and then <em>ciao</em>.", "Falso! <em>Ciao</em> deriva dall'antico saluto veneziano <em>s-ciavo vostro</em> (dal latino medievale <em>sclavus</em>, &laquo;al vostro servizio&raquo;), poi abbreviato in <em>sciào</em> e infine <em>ciao</em>.", "how the Italian greeting ciao really came from the Venetian phrase s-ciavo vostro"], "r6_09": ["Falso! Classic trap! <em>Portable</em> comes from Latin <em>portare</em> (&ldquo;to carry&rdquo;), while <em>port / airport</em> comes from a completely different Latin word, <em>portus</em> (&ldquo;harbor/haven&rdquo;).", "Falso! Trappola classica: <em>portable</em> viene dal latino <em>portare</em>, mentre <em>port / airport</em> viene da un'altra parola latina, <em>portus</em> (&laquo;porto, approdo&raquo;).", "why English portable (from portare) and airport (from portus) come from two different Latin words"], "r6_10": ["Falso! <em>Clue</em> comes from Old English <em>clew</em> (&ldquo;a ball of yarn&rdquo;) — from the Greek myth of Ariadne's thread guiding Theseus out of the Labyrinth! Latin <em>clavis</em> gave Italian <em>chiave</em> and English <em>clef</em>, not <em>clue</em>.", "Falso! <em>Clue</em> viene dall'inglese antico <em>clew</em> (&laquo;gomitolo di filo&raquo;), dal mito del filo di Arianna nel Labirinto! Il latino <em>clavis</em> ha dato l'italiano <em>chiave</em> e l'inglese <em>clef</em>, non <em>clue</em>.", "how English clue came from Old English clew ('ball of yarn') rather than Latin clavis"]};
+function stripTags(s){ return String(s).replace(/<[^>]+>/g,""); }
+function whyDrawer(item){
+  var w = WHY[item.id]; if(!w) return "";
+  return "<div class=\"why-drawer\" id=\"whyDrawer\"><div class=\"feedback-head\">💡 Why? · Come mai?</div>" + biHTML(w[1], w[0]) +
+    "<div class=\"why-actions\"><button class=\"copy-btn\" id=\"copyQ\" type=\"button\" data-id=\"" + item.id + "\">📋 Copy question for AI · Copia domanda</button><span class=\"copy-toast\" id=\"copyToast\" role=\"status\"></span></div></div>";
+}
+function findItem(id){ var all=APP_DATA.round1.concat(APP_DATA.round2, APP_DATA.round3, APP_DATA.round4, APP_DATA.round5, APP_DATA.round6); for(var i=0;i<all.length;i++){ if(all[i].id===id) return all[i]; } return null; }
+function copyQuestion(id){
+  var item=findItem(id), w=WHY[id]; if(!item||!w) return;
+  var sent = stripTags(item.full_it || item.sentence);
+  var txt = "In my Italian 3 class, we're looking at this Italian sentence: \"" + sent + "\". A student asked " + w[2] + ". Please explain clearly for high school students, with one or two simple examples.";
+  function done(){ var t=document.getElementById("copyToast"); if(t){ t.textContent="Copied! · Copiato!"; setTimeout(function(){ t.textContent=""; },2200);} sfx.good(); }
+  function fallback(){ try{ var ta=document.createElement("textarea"); ta.value=txt; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.left="-9999px"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }catch(_e){} done(); }
+  try{ if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(done, fallback); } else fallback(); }catch(_e){ fallback(); }
+}
+document.addEventListener("click", function(e){
+  var w = e.target.closest && e.target.closest("#whyBtn");
+  if (w) { sfx.hint(); var d=document.getElementById("whyDrawer"); if(d){ d.classList.toggle("show"); if(d.classList.contains("show")) d.scrollIntoView({block:"nearest"}); } }
+  var c = e.target.closest && e.target.closest("#copyQ");
+  if (c) copyQuestion(c.dataset.id);
+});
+
+
+const ORDER_KEY = "vof_italiano3_order_v1";
+const ORIG = { r1: APP_DATA.round1.slice(), r2: APP_DATA.round2.slice(), r4: APP_DATA.round4.slice(), r5: APP_DATA.round5.slice(), r6: APP_DATA.round6.slice() };
+function fyShuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=a[i]; a[i]=a[j]; a[j]=tmp; } return a; }
+function maxStreak(list){ var best=0,run=0,prev=null; list.forEach(function(x){ run=(x.answer===prev)?run+1:1; prev=x.answer; if(run>best) best=run; }); return best; }
+function getRoundList(key){
+  return APP_DATA["round" + key.slice(1)] || [];
+}
+function makeOrder(key){
+  for(var tries=0;tries<1500;tries++){
+    var out;
+    if(key==="r2"){
+      var hol=["r2_01","r2_02","r2_03","r2_04","r2_05"];
+      out=fyShuffle(ORIG.r2.filter(function(x){return hol.indexOf(x.id)>=0;})).concat(fyShuffle(ORIG.r2.filter(function(x){return hol.indexOf(x.id)<0;})));
+    } else {
+      out=fyShuffle(ORIG[key]);
+    }
+    if(maxStreak(out)<=3) return out;
+  }
+  if(key==="r5"){
+    var vs=fyShuffle(ORIG.r5.filter(function(x){return x.answer;}));
+    var fs=fyShuffle(ORIG.r5.filter(function(x){return !x.answer;}));
+    return [vs[0],vs[1],vs[2],fs[0],vs[3],vs[4],vs[5],fs[1],vs[6],vs[7],vs[8]];
+  }
+  return ORIG[key].slice();
+}
+function applyOrder(key, fresh){
+  var list=null, saved={};
+  try{ saved=JSON.parse(localStorage.getItem(ORDER_KEY)||"{}")||{}; }catch(_e){ saved={}; }
+  if(!fresh && Array.isArray(saved[key]) && saved[key].length===ORIG[key].length){
+    var map={}; ORIG[key].forEach(function(x){ map[x.id]=x; });
+    var ok=saved[key].every(function(id){ return !!map[id]; });
+    if(ok) list=saved[key].map(function(id){ return map[id]; });
+  }
+  if(!list){ list=makeOrder(key); saved[key]=list.map(function(x){return x.id;}); try{ localStorage.setItem(ORDER_KEY, JSON.stringify(saved)); }catch(_e){} }
+  var arr = getRoundList(key);
+  arr.length=0; list.forEach(function(x){ arr.push(x); });
+}
+
+
+function openWhyAfterCorrect(){
+  clearAutoTimer();
+  var d=document.getElementById("whyDrawer"); if(d) d.classList.add("show");
+  var n=document.getElementById("nextNow");
+  if(n){ n.classList.add("next-big"); setTimeout(function(){ try{ n.scrollIntoView({block:"end",behavior:"smooth"}); }catch(_e){} },60); }
+}
+document.addEventListener("keydown", function(e){
+  if(!state.answered) return;
+  if(e.key!=="Enter" && e.key!==" " && e.key!=="Spacebar") return;
+  var a=document.activeElement; if(a && (a.tagName==="BUTTON" || a.tagName==="TEXTAREA" || (a.tagName==="INPUT" && !a.disabled))) return;
+  var n=document.getElementById("nextNow"); if(n){ e.preventDefault(); n.click(); }
+});
+
+const STORE_KEY = "vof_italiano3_progress_v1";
+function loadProgress() {
+  var empty = { r1: [], r2: [], r3: [], r4: [], r5: [], r6: [] };
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return empty;
+    var parsed = JSON.parse(raw);
+    ["r1","r2","r3","r4","r5","r6"].forEach(function(k){
+      if (Array.isArray(parsed[k])) empty[k] = parsed[k];
+    });
+    return empty;
+  } catch (_e) {
+    return empty;
+  }
+}
+function saveProgress(p) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(p)); } catch (_e) {}
+}
+
+let soundOn = true;
+let audioCtx = null;
+function getCtx() {
+  if (!soundOn) return null;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  } catch (_e) { return null; }
+}
+function playTone(freq, dur, type, vol, delay) {
+  const ctx = getCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime + (delay || 0);
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type || "sine";
+  osc.frequency.setValueAtTime(freq, now);
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(vol || 0.09, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + dur + 0.02);
+}
+// Sound engine: tiny WAV chimes synthesized once in JS and played through normal <audio>
+// elements (same path as Sara's MP3s), so they still sound on iPhone with the ring/silent switch
+// and on Chromebooks/projectors, with no Web Audio suspension issues.
+var SFX_URLS = {};
+function synthWav(notes, total, amp){
+  var sr=22050, n=Math.floor(sr*total), data=new Float32Array(n);
+  notes.forEach(function(nt){ var f=nt[0], st=Math.floor(nt[1]*sr), len=Math.floor(nt[2]*sr), shape=nt[3]||"bell";
+    for(var i=0;i<len && st+i<n;i++){ var tt=i/sr, env;
+      if(shape==="bell"){ env=Math.min(1,i/(sr*0.004))*Math.exp(-tt*9); data[st+i]+=env*(Math.sin(2*Math.PI*f*tt)+0.35*Math.sin(2*Math.PI*f*2*tt)+0.12*Math.sin(2*Math.PI*f*3.01*tt)); }
+      else { env=Math.min(1,i/(sr*0.01))*Math.exp(-tt*6); data[st+i]+=env*Math.sin(2*Math.PI*f*tt); } } });
+  var peak=0; for(var k=0;k<n;k++) peak=Math.max(peak,Math.abs(data[k]));
+  var g=peak>0?amp/peak:0, buf=new ArrayBuffer(44+n*2), v=new DataView(buf);
+  function w(o,s){ for(var c=0;c<s.length;c++) v.setUint8(o+c,s.charCodeAt(c)); }
+  w(0,"RIFF"); v.setUint32(4,36+n*2,true); w(8,"WAVE"); w(12,"fmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,sr,true); v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40,n*2,true);
+  for(var j=0;j<n;j++){ v.setInt16(44+j*2, Math.max(-1,Math.min(1,data[j]*g))*32767, true); }
+  try{ return URL.createObjectURL(new Blob([buf],{type:"audio/wav"})); }
+  catch(_e){ var b=""; var u8=new Uint8Array(buf); for(var q=0;q<u8.length;q++) b+=String.fromCharCode(u8[q]); return "data:audio/wav;base64,"+btoa(b); }
+}
+try{
+  SFX_URLS.click  = synthWav([[880,0,0.07,"soft"]], 0.09, 0.55);
+  SFX_URLS.hint   = synthWav([[1046.5,0,0.25],[1318.5,0.08,0.3]], 0.42, 0.6);
+  SFX_URLS.good   = synthWav([[1318.5,0,0.45],[1568,0.13,0.45],[2093,0.26,0.7]], 0.98, 0.92);
+  SFX_URLS.gentle = synthWav([[523.25,0,0.3,"soft"],[440,0.16,0.35,"soft"]], 0.55, 0.38);
+  SFX_URLS.fanfare= synthWav([[1046.5,0,0.4],[1318.5,0.12,0.4],[1568,0.24,0.4],[2093,0.36,0.9]], 1.3, 0.9);
+}catch(_e){}
+window.__sfxLog = [];
+function playSfx(name){
+  if(!soundOn || !SFX_URLS[name]) return;
+  try{ var a=new Audio(SFX_URLS[name]); a.volume=1;
+    var pr=a.play(); window.__sfxLog.push({name:name,status:"started"});
+    if(pr && pr.then) pr.then(function(){ window.__sfxLog.push({name:name,status:"playing"}); }, function(err){ window.__sfxLog.push({name:name,status:"blocked:"+(err&&err.name)}); });
+  }catch(_e){}
+}
+const sfx = {
+  click: function(){ playSfx("click"); },
+  hint: function(){ playSfx("hint"); },
+  good: function(){ playSfx("good"); },
+  gentle: function(){ playSfx("gentle"); },
+  fanfare: function(){ playSfx("fanfare"); }
+};
+
+let currentAudio = null;
+function stopSpeech() {
+  if (currentAudio) {
+    try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (_e) {}
+    currentAudio = null;
+  }
+  document.querySelectorAll(".listen-btn.playing").forEach(function(b) { b.classList.remove("playing"); });
+}
+function playClip(key, btnEl) {
+  stopSpeech();
+  const src = audioSrc(key);
+  if (!src) return;
+  const a = new Audio(src);
+  currentAudio = a;
+  if (btnEl) btnEl.classList.add("playing");
+  a.addEventListener("ended", function() { if (btnEl) btnEl.classList.remove("playing"); });
+  a.addEventListener("error", function() { if (btnEl) btnEl.classList.remove("playing"); });
+  a.play().catch(function() { if (btnEl) btnEl.classList.remove("playing"); });
+}
+
+const state = {
+  view: "home",
+  idx: 0,
+  lang: "both",
+  projector: false,
+  answered: false,
+  autoTimer: null,
+  progress: loadProgress(),
+  voteOpen: false,
+  votes: { v: 0, f: 0 },
+  resetArmed: false,
+  resetTimer: null
+};
+
+function clearAutoTimer() {
+  if (state.autoTimer) { clearTimeout(state.autoTimer); state.autoTimer = null; }
+}
+
+function biHTML(itText, enText) {
+  return '<div class="bi">' +
+    '<div class="bi-line bi-it"><span class="lang-pill it">IT</span><span>' + itText + '</span></div>' +
+    '<div class="bi-line bi-en"><span class="lang-pill en">EN</span><span>' + enText + '</span></div>' +
+    '</div>';
+}
+
+function resetVotesNow() {
+  state.votes = { v: 0, f: 0 };
+  state.resetArmed = false;
+  if (state.resetTimer) clearTimeout(state.resetTimer);
+  updateVoteUI();
+}
+function updateVoteUI() {
+  const v = state.votes.v;
+  const f = state.votes.f;
+  document.getElementById("countVero").textContent = String(v);
+  document.getElementById("countFalso").textContent = String(f);
+  const tot = v + f;
+  const pctV = tot === 0 ? 50 : Math.round((v / tot) * 100);
+  document.getElementById("voteFillV").style.width = pctV + "%";
+  document.getElementById("voteFillF").style.width = (100 - pctV) + "%";
+  const st = document.getElementById("voteStatus");
+  if (tot === 0) st.textContent = "Waiting for votes";
+  else if (v > f) st.textContent = "Majority: VERO (" + v + "–" + f + ")";
+  else if (f > v) st.textContent = "Majority: FALSO (" + f + "–" + v + ")";
+  else st.textContent = "Tie (" + v + "–" + f + ")";
+  const rBtn = document.getElementById("voteReset");
+  if (state.resetArmed) { rBtn.textContent = "Confirm reset?"; rBtn.classList.add("confirm"); }
+  else { rBtn.textContent = "Reset votes"; rBtn.classList.remove("confirm"); }
+}
+
+function renderDots() {
+  const el = document.getElementById("progressDots");
+  if (!/^r[1-6]$/.test(state.view)) {
+    el.innerHTML = "";
+    return;
+  }
+  const list = getRoundList(state.view);
+  const doneSet = new Set(state.progress[state.view] || []);
+  el.innerHTML = list.map(function(item, i) {
+    const cls = ["dot"];
+    if (doneSet.has(item.id)) cls.push("done");
+    if (i === state.idx) cls.push("current");
+    return '<span class="' + cls.join(" ") + '" title="Card ' + (i + 1) + '"></span>';
+  }).join("");
+}
+
+function renderHome() {
+  clearAutoTimer();
+  stopSpeech();
+  state.view = "home";
+  renderDots();
+  const r1Done = state.progress.r1.length, r2Done = state.progress.r2.length, r3Done = state.progress.r3.length;
+  const r4Done = state.progress.r4.length, r5Done = state.progress.r5.length, r6Done = state.progress.r6.length;
+
+  document.getElementById("viewRoot").innerHTML =
+    '<section class="story-card">' +
+      '<div class="hub-grid">' +
+        '<div class="hero-col"><div class="hero-frame"><img src="' + imgSrc("hero") + '" alt="Sunlit Italian piazza welcome illustration"></div><div class="hero-badge">🎄 Buone Feste &amp; Buon Anno! 🕛✨</div></div>' +
+        '<div>' +
+          '<span class="hub-badge">Italiano 3 · 6 Rounds · 63 Questions</span>' +
+          '<h1 class="hub-title">Vero o Falso: Italian Anglicisms, Cultura &amp; Storia</h1>' +
+          '<div class="directions-box">' +
+            biHTML(
+              "<strong>Come si gioca:</strong> Ascolta e leggi ogni frase in italiano, poi scegli <strong>VERO</strong> o <strong>FALSO</strong>. Tocca l&rsquo;immagine per un indizio, usa <strong>Hint</strong> o apri <strong>Why? · Come mai?</strong> per la storia dietro ogni carta!",
+              "<strong>How to play:</strong> Listen to and read each Italian sentence, then choose <strong>VERO</strong> or <strong>FALSO</strong>. Tap any illustration for a clue, use <strong>Hint</strong>, or open <strong>Why? · Come mai?</strong> for the real backstory!"
+            ) +
+          '</div>' +
+          '<div style="font-size:0.84em; color:var(--ink-muted); margin-bottom:10px;">' +
+            biHTML(
+              "<strong>Voto di classe (Proiettore):</strong> Apri <em>Class Vote</em> in alto — vince la maggioranza della classe.",
+              "<strong>Class Vote (Projector):</strong> Open <em>Class Vote</em> in the top bar — class majority wins, with a 2-step reset."
+            ) +
+          '</div>' +
+          '<button class="primary-cta" id="startR1" type="button">Start Round 1 · Inizia il Round 1</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="round-cards">' +
+        '<article class="round-tile r1">' +
+          '<div>' +
+            '<div class="round-meta">ROUND 1 · ' + r1Done + '/' + APP_DATA.round1.length + ' explored</div>' +
+            '<h3>Anglicisms — Vero o Falso?</h3>' +
+            '<div style="margin-top:6px; font-size:0.84em;">' +
+              biHTML("14 veri anglicismi italiani (e falsi amici!) vs. trappole inventate.", "14 cards of real Italian anglicisms (and false friends!) vs. fakes.") +
+            '</div>' +
+          '</div>' +
+          '<button class="primary-cta" data-go="r1" type="button">Open Round 1</button>' +
+        '</article>' +
+        '<article class="round-tile r2">' +
+          '<div>' +
+            '<div class="round-meta">ROUND 2 · ' + r2Done + '/' + APP_DATA.round2.length + ' explored</div>' +
+            '<h3>Cultura — Feste &amp; Italia</h3>' +
+            '<div style="margin-top:6px; font-size:0.84em;">' +
+              biHTML("10 curiosità su feste di dicembre, Capodanno, cibo e vita quotidiana.", "10 claims on December holidays, New Year&rsquo;s Eve, food &amp; daily life.") +
+            '</div>' +
+          '</div>' +
+          '<button class="primary-cta crimson" data-go="r2" type="button">Open Round 2</button>' +
+        '</article>' +
+        '<article class="round-tile r3">' +
+          '<div>' +
+            '<div class="round-meta">ROUND 3 · ' + r3Done + '/' + APP_DATA.round3.length + ' explored</div>' +
+            '<h3>Usalo! — Scrivi in italiano</h3>' +
+            '<div style="margin-top:6px; font-size:0.84em;">' +
+              biHTML("8 sfide per scrivere (o comporre con le tessere) i veri anglicismi.", "8 recall prompts to type or build the real anglicisms in context.") +
+            '</div>' +
+          '</div>' +
+          '<button class="primary-cta gold-cta" data-go="r3" type="button">Open Round 3</button>' +
+        '</article>' +
+        '<article class="round-tile r4">' +
+          '<div>' +
+            '<div class="round-meta">ROUND 4 · ' + r4Done + '/' + APP_DATA.round4.length + ' explored</div>' +
+            '<h3>Roman Inventions · Invenzioni Romane</h3>' +
+            '<div style="margin-top:6px; font-size:0.84em;">' +
+              biHTML("10 invenzioni dell&rsquo;antica Roma: calcestruzzo, strade, libri o miti?", "10 ancient Roman inventions vs. clever historical myths.") +
+            '</div>' +
+          '</div>' +
+          '<button class="primary-cta" data-go="r4" type="button">Open Round 4</button>' +
+        '</article>' +
+        '<article class="round-tile r5">' +
+          '<div>' +
+            '<div class="round-meta">ROUND 5 · ' + r5Done + '/' + APP_DATA.round5.length + ' explored</div>' +
+            '<h3>Who Ruled Italy? · Chi ha governato l&rsquo;Italia?</h3>' +
+            '<div style="margin-top:6px; font-size:0.84em;">' +
+              biHTML("11 carte dagli Etruschi e Greci fino a Normanni, Spagnoli e Napoleone.", "11 cards from Etruscans &amp; Greeks to Normans, Spanish &amp; Napoleon.") +
+            '</div>' +
+          '</div>' +
+          '<button class="primary-cta crimson" data-go="r5" type="button">Open Round 5</button>' +
+        '</article>' +
+        '<article class="round-tile r6">' +
+          '<div>' +
+            '<div class="round-meta">ROUND 6 · ' + r6Done + '/' + APP_DATA.round6.length + ' explored</div>' +
+            '<h3>Latin&rsquo;s Footprint · Le Tracce del Latino</h3>' +
+            '<div style="margin-top:6px; font-size:0.84em;">' +
+              biHTML("10 radici latine sorprendenti (arena, muscolo, salario) e false etimologie.", "10 surprising Latin word origins &amp; famous false etymology traps.") +
+            '</div>' +
+          '</div>' +
+          '<button class="primary-cta gold-cta" data-go="r6" type="button">Open Round 6</button>' +
+        '</article>' +
+      '</div>' +
+    '</section>';
+
+  document.getElementById("startR1").onclick = function() { sfx.click(); startRound("r1", 0); };
+  document.querySelectorAll("[data-go]").forEach(function(btn) {
+    btn.onclick = function() { sfx.click(); startRound(btn.dataset.go, 0); };
+  });
+}
+
+function startRound(roundKey, index, fresh) {
+  if (roundKey !== "r3" && ORIG[roundKey]) applyOrder(roundKey, fresh !== false);
+  clearAutoTimer();
+  stopSpeech();
+  state.view = roundKey;
+  state.idx = index || 0;
+  state.answered = false;
+  resetVotesNow();
+  if (roundKey === "r3") renderUsaloCard();
+  else renderVFCard();
+}
+
+function markDone(roundKey, id) {
+  if (!state.progress[roundKey].includes(id)) {
+    state.progress[roundKey].push(id);
+    saveProgress(state.progress);
+  }
+  renderDots();
+}
+
+const ROUND_LABELS = {
+  r1: "Round 1 · Anglicisms — Vero o Falso?",
+  r2: "Round 2 · Cultura — Vero o Falso?",
+  r4: "Round 4 · Roman Inventions — Invenzioni Romane",
+  r5: "Round 5 · Who Ruled Italy? — Chi ha governato l&rsquo;Italia?",
+  r6: "Round 6 · Latin&rsquo;s Footprint — Le Tracce del Latino"
+};
+
+function renderVFCard() {
+  clearAutoTimer();
+  stopSpeech();
+  state.answered = false;
+  renderDots();
+  const list = getRoundList(state.view);
+  const item = list[state.idx];
+  const roundLabel = ROUND_LABELS[state.view] || "Vero o Falso";
+  const introHTML = item.intro
+    ? '<div class="card-intro">' + item.intro + '</div>'
+    : (state.view === "r2"
+        ? '<div class="topic-tag">' + item.tag_it + ' · ' + item.tag_en + '</div>'
+        : '<div class="topic-tag">Anglicismo · Focus: ' + item.term + '</div>');
+
+  document.getElementById("viewRoot").innerHTML =
+    '<section class="story-card">' +
+      '<div class="round-header">' +
+        '<div class="round-pill">' + roundLabel + '</div>' +
+        '<div class="card-counter">Card ' + (state.idx + 1) + ' / ' + list.length + '</div>' +
+      '</div>' +
+      '<div class="card-grid">' +
+        '<div class="art-col">' +
+          '<button class="art-frame" id="artBtn" type="button" aria-label="Tap illustration for a visual clue">' +
+            '<img src="' + imgSrc(item.img) + '" alt="Illustrated scene for card ' + (state.idx + 1) + '">' +
+          '</button>' +
+          '<div class="art-caption"><span>Tap picture for clue · Tocca l&rsquo;immagine per un indizio</span></div>' +
+          '<div class="clue-box" id="clueBox">' + biHTML(item.clue_it, item.clue_en) + '</div>' +
+        '</div>' +
+        '<div class="work-col">' +
+          introHTML +
+          '<div class="sentence-box">' +
+            '<p class="italian-sentence">' + item.sentence + '</p>' +
+            '<button class="listen-btn" id="listenBtn" type="button">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>' +
+              '<span>Listen · Ascolta</span>' +
+            '</button>' +
+            '<button class="why-btn" id="whyBtn" type="button">💡 Why? · Come mai?</button>' +
+          '</div>' +
+          '<div class="hint-banner" id="hintBanner">' + biHTML(item.hint_it, item.hint_en) + '</div>' +
+          '<div class="vf-buttons">' +
+            '<button class="vf-btn vero" id="btnVero" type="button">' +
+              '<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="rgba(255,255,255,0.14)" stroke="#E7C266" stroke-width="2"/><path d="M8.5 14.5L12.2 18.2L19.8 10.5" stroke="#FBF8F1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+              '<span>VERO<span class="vf-sub">Real · Vero</span></span>' +
+            '</button>' +
+            '<button class="vf-btn falso" id="btnFalso" type="button">' +
+              '<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="rgba(255,255,255,0.14)" stroke="#E7C266" stroke-width="2"/><path d="M14 7.5L15.8 12.2L20.5 14L15.8 15.8L14 20.5L12.2 15.8L7.5 14L12.2 12.2L14 7.5Z" fill="#FBF8F1"/></svg>' +
+              '<span>FALSO<span class="vf-sub">Fake · Inventato</span></span>' +
+            '</button>' +
+          '</div>' +
+          whyDrawer(item) + '<div class="feedback-banner" id="feedbackBanner" role="status" aria-live="polite"></div>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+
+  document.getElementById("artBtn").onclick = function() {
+    sfx.hint();
+    document.getElementById("clueBox").classList.toggle("show");
+  };
+  document.getElementById("listenBtn").onclick = function(e) {
+    playClip(item.audio, e.currentTarget);
+  };
+  document.getElementById("btnVero").onclick = function() { submitVF(true); };
+  document.getElementById("btnFalso").onclick = function() { submitVF(false); };
+}
+
+function submitVF(choice) {
+  if (state.answered) return;
+  state.answered = true;
+  const list = getRoundList(state.view);
+  const item = list[state.idx];
+  const isRight = (choice === item.answer);
+
+  const btnV = document.getElementById("btnVero");
+  const btnF = document.getElementById("btnFalso");
+  btnV.disabled = true;
+  btnF.disabled = true;
+  (choice ? btnV : btnF).classList.add("chosen");
+
+  markDone(state.view, item.id);
+  const fb = document.getElementById("feedbackBanner");
+  fb.classList.add("show");
+
+  if (isRight) {
+    sfx.good(); confettiPop();
+    fb.classList.remove("gentle");
+    fb.innerHTML =
+      '<div class="feedback-head"><span>Esatto! · Spot on!</span></div>' +
+      biHTML(item.why_it, item.why_en) +
+      '<div class="feedback-actions">' +
+        '<span class="auto-note">Read the why, then tap Next · Leggi e poi Avanti</span>' +
+        '<button class="next-btn" id="nextNow" type="button">Next · Avanti →</button>' +
+      '</div>';
+    document.getElementById("nextNow").onclick = function() { sfx.click(); advanceCard(); };
+    openWhyAfterCorrect();
+  } else {
+    sfx.gentle();
+    fb.classList.add("gentle");
+    fb.innerHTML =
+      '<div class="feedback-head"><span>Ecco perché · Here&rsquo;s the real story</span></div>' +
+      biHTML(item.why_it, item.why_en) +
+      '<div class="feedback-actions">' +
+        '<span class="auto-note">Take a moment to read why, then continue.</span>' +
+        '<button class="next-btn" id="nextNow" type="button">Got it · Avanti →</button>' +
+      '</div>';
+    document.getElementById("nextNow").onclick = function() { sfx.click(); advanceCard(); };
+  }
+}
+
+function normalizeAnswer(s) {
+  return s.toLowerCase().trim().replace(/[.,!?;:'"«»()]/g, "").replace(/\s+/g, " ");
+}
+
+function renderUsaloCard() {
+  clearAutoTimer();
+  stopSpeech();
+  state.answered = false;
+  renderDots();
+  const list = APP_DATA.round3;
+  const item = list[state.idx];
+
+  document.getElementById("viewRoot").innerHTML =
+    '<section class="story-card">' +
+      '<div class="round-header">' +
+        '<div class="round-pill">Round 3 · Usalo! — Real Recall</div>' +
+        '<div class="card-counter">Card ' + (state.idx + 1) + ' / ' + list.length + '</div>' +
+      '</div>' +
+      '<div class="card-grid">' +
+        '<div class="art-col">' +
+          '<button class="art-frame" id="artBtn" type="button" aria-label="Tap illustration for a visual clue">' +
+            '<img src="' + imgSrc(item.img) + '" alt="Illustrated scene for recall card ' + (state.idx + 1) + '">' +
+          '</button>' +
+          '<div class="art-caption"><span>Tap picture for clue · Tocca l&rsquo;immagine per un indizio</span></div>' +
+          '<div class="clue-box" id="clueBox">' + biHTML(item.clue_it, item.clue_en) + '</div>' +
+        '</div>' +
+        '<div class="work-col">' +
+          '<div class="topic-tag">Scrivi in italiano · Type from memory</div>' +
+          '<div class="sentence-box">' +
+            '<div style="margin-bottom:10px; font-size:0.92em;">' + biHTML(item.prompt_it, item.prompt_en) + '</div>' +
+            '<p class="usalo-frame">' + item.before + '<span class="blank-slot" id="blankPreview">_______</span>' + item.after + '</p>' +
+            '<div class="type-row">' +
+              '<input class="type-input" id="usaloInput" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Type the Italian expression…">' +
+              '<button class="check-btn" id="usaloCheck" type="button">Check · Controlla</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="r3-tools">' + '<button class="chips-toggle" id="chipsToggle" type="button">Need word chips? · Usa le tessere</button>' + '<button class="why-btn" id="whyBtn" type="button">💡 Why? · Come mai?</button>' + '</div>' +
+          '<div class="chips-tray" id="chipsTray">' +
+            item.chips.map(function(c) { return '<button class="chip-btn" type="button" data-chip="' + c + '">' + c + '</button>'; }).join("") +
+            '<button class="chip-clear" id="chipClear" type="button">Clear · Cancella</button>' +
+          '</div>' +
+          '<div class="hint-banner" id="hintBanner">' + biHTML(item.hint_it, item.hint_en) + '</div>' +
+          whyDrawer(item) + '<div class="feedback-banner" id="feedbackBanner" role="status" aria-live="polite"></div>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+
+  const inp = document.getElementById("usaloInput");
+  const prev = document.getElementById("blankPreview");
+  function syncPreview() { prev.textContent = inp.value.trim() ? inp.value.trim() : "_______"; }
+  inp.addEventListener("input", syncPreview);
+  inp.addEventListener("keydown", function(e) { if (e.key === "Enter") { e.preventDefault(); checkUsalo(); } });
+
+  document.getElementById("artBtn").onclick = function() { sfx.hint(); document.getElementById("clueBox").classList.toggle("show"); };
+  document.getElementById("chipsToggle").onclick = function() { sfx.click(); document.getElementById("chipsTray").classList.toggle("open"); };
+  document.querySelectorAll("[data-chip]").forEach(function(btn) {
+    btn.onclick = function() {
+      sfx.click();
+      const cur = inp.value.trim();
+      inp.value = cur ? cur + " " + btn.dataset.chip : btn.dataset.chip;
+      syncPreview();
+      inp.focus();
+    };
+  });
+  document.getElementById("chipClear").onclick = function() { sfx.click(); inp.value = ""; syncPreview(); inp.focus(); };
+  document.getElementById("usaloCheck").onclick = checkUsalo;
+}
+
+function checkUsalo() {
+  if (state.answered) return;
+  const item = APP_DATA.round3[state.idx];
+  const inp = document.getElementById("usaloInput");
+  const val = normalizeAnswer(inp.value);
+  const accepted = (item.accepted || [item.target]).map(normalizeAnswer);
+  const bare = (item.bare || []).map(normalizeAnswer);
+  const fb = document.getElementById("feedbackBanner");
+
+  if (!val) {
+    sfx.gentle();
+    fb.className = "feedback-banner show gentle";
+    fb.innerHTML = biHTML(
+      "Scrivi la risposta o usa le tessere qui sopra per iniziare!",
+      "Type your Italian answer or tap <em>Need word chips?</em> above to get started!"
+    );
+    return;
+  }
+
+  if (accepted.includes(val)) {
+    state.answered = true;
+    sfx.good(); confettiPop();
+    markDone("r3", item.id);
+    inp.disabled = true;
+    document.getElementById("usaloCheck").disabled = true;
+    fb.className = "feedback-banner show";
+    fb.innerHTML =
+      '<div class="feedback-head"><span>Bravissimo! · Natural Italian!</span></div>' +
+      '<p style="margin:0 0 8px; font-family:Georgia,serif; font-size:1.05em;">' + item.full_it + '</p>' +
+      biHTML(item.why_it, item.why_en) +
+      '<div class="feedback-actions">' +
+        '<button class="listen-btn" id="usaloListen" type="button">Listen · Ascolta</button>' +
+        '<span class="auto-note">Read the why, then tap Next · Leggi e poi Avanti</span>' +
+        '<button class="next-btn" id="nextNow" type="button">Next · Avanti →</button>' +
+      '</div>';
+    const lBtn = document.getElementById("usaloListen");
+    lBtn.onclick = function() { playClip(item.audio, lBtn); };
+    setTimeout(function(){ if (state.view === "r3") playClip(item.audio, lBtn); }, 900);
+    document.getElementById("nextNow").onclick = function() { sfx.click(); advanceCard(); };
+    openWhyAfterCorrect();
+  } else if (bare.includes(val)) {
+    sfx.gentle();
+    fb.className = "feedback-banner show gentle";
+    fb.innerHTML =
+      '<div class="feedback-head"><span>Quasi! · Almost there!</span></div>' +
+      biHTML(
+        "La parola è giusta, ma qui in italiano serve l'espressione completa: <strong>" + item.target + "</strong>. Prova a scriverla così!",
+        "You got the right word! In this sentence, natural Italian uses <strong>" + item.target + "</strong>. Try typing that exact phrase!"
+      );
+    inp.focus();
+  } else {
+    sfx.gentle();
+    fb.className = "feedback-banner show gentle";
+    fb.innerHTML =
+      '<div class="feedback-head"><span>Riprova! · Let&rsquo;s model it together</span></div>' +
+      biHTML(
+        "Piccolo aiuto: " + item.hint_it + " (Oppure apri <em>Usa le tessere</em>!)",
+        "Helpful nudge: " + item.hint_en + " (Or open <em>Need word chips?</em>)"
+      );
+    inp.focus();
+  }
+}
+
+function advanceCard() {
+  clearAutoTimer();
+  stopSpeech();
+  const list = getRoundList(state.view);
+  if (state.idx + 1 < list.length) {
+    state.idx += 1;
+    resetVotesNow();
+    if (state.view === "r3") renderUsaloCard();
+    else renderVFCard();
+  } else {
+    renderRoundDone();
+  }
+}
+
+function renderRoundDone() {
+  sfx.fanfare();
+  const finished = state.view;
+  state.view = "done";
+  renderDots();
+  const nextMap = {
+    r1: ["r2", "Continue to Round 2 · Cultura →"],
+    r2: ["r3", "Continue to Round 3 · Usalo! →"],
+    r3: ["r4", "Continue to Round 4 · Roman Inventions →"],
+    r4: ["r5", "Continue to Round 5 · Who Ruled Italy? →"],
+    r5: ["r6", "Continue to Round 6 · Latin&rsquo;s Footprint →"],
+    r6: [null, "Back to Home · Torna all&rsquo;inizio"]
+  };
+  const pair = nextMap[finished] || [null, "Back to Home · Torna all&rsquo;inizio"];
+  const nextRound = pair[0], nextLabel = pair[1];
+
+  document.getElementById("viewRoot").innerHTML =
+    '<section class="story-card done-box">' +
+      '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+        '<circle cx="32" cy="32" r="28" fill="#163D2C" stroke="#C8922A" stroke-width="3"/>' +
+        '<path d="M32 14L36.2 26.8L49 31L36.2 35.2L32 48L27.8 35.2L15 31L27.8 26.8L32 14Z" fill="#E7C266"/>' +
+      '</svg>' +
+      '<h2>Ottimo lavoro! · Round Complete!</h2>' +
+      '<div style="max-width:640px; margin:12px auto;">' +
+        biHTML(
+          "Hai completato tutte le carte di questo round! Puoi continuare con il round successivo o ripassare quando vuoi.",
+          "You explored every card in this round! Jump into the next round or replay anytime."
+        ) +
+      '</div>' +
+      '<div class="done-actions">' +
+        '<button class="primary-cta" id="doneNext" type="button">' + nextLabel + '</button>' +
+        '<button class="primary-cta crimson" id="doneReplay" type="button">Replay Round · Ripeti</button>' +
+      '</div>' +
+    '</section>';
+
+  document.getElementById("doneNext").onclick = function() {
+    sfx.click();
+    if (nextRound) startRound(nextRound, 0);
+    else renderHome();
+  };
+  document.getElementById("doneReplay").onclick = function() {
+    sfx.click();
+    startRound(finished, 0);
+  };
+}
+
+document.getElementById("btnHome").onclick = function() { sfx.click(); renderHome(); };
+document.getElementById("btnLang").onclick = function(e) {
+  sfx.click();
+  const order = ["both", "en", "it"];
+  state.lang = order[(order.indexOf(state.lang) + 1) % order.length];
+  document.body.setAttribute("data-lang", state.lang);
+  e.currentTarget.textContent = state.lang === "both" ? "EN + IT" : state.lang.toUpperCase();
+};
+document.getElementById("btnProjector").onclick = function(e) {
+  sfx.click();
+  state.projector = !state.projector;
+  document.body.classList.toggle("projector", state.projector);
+  e.currentTarget.classList.toggle("active", state.projector);
+  e.currentTarget.setAttribute("aria-pressed", String(state.projector));
+};
+document.getElementById("btnSound").onclick = function(e) {
+  soundOn = !soundOn;
+  e.currentTarget.textContent = soundOn ? "Sound: On" : "Sound: Off";
+  e.currentTarget.classList.toggle("active", soundOn);
+  e.currentTarget.setAttribute("aria-pressed", String(soundOn));
+  if (soundOn) sfx.click();
+};
+document.getElementById("btnHint").onclick = function() {
+  const hb = document.getElementById("hintBanner");
+  if (hb) { sfx.hint(); hb.classList.toggle("show"); }
+  else { sfx.click(); }
+};
+document.getElementById("btnVoteToggle").onclick = function(e) {
+  sfx.click();
+  state.voteOpen = !state.voteOpen;
+  document.getElementById("voteBar").classList.toggle("open", state.voteOpen);
+  e.currentTarget.classList.toggle("active", state.voteOpen);
+  e.currentTarget.setAttribute("aria-pressed", String(state.voteOpen));
+};
+document.getElementById("voteVero").onclick = function() { sfx.click(); state.votes.v += 1; updateVoteUI(); };
+document.getElementById("voteFalso").onclick = function() { sfx.click(); state.votes.f += 1; updateVoteUI(); };
+document.getElementById("voteLock").onclick = function() {
+  if (!/^r[12456]$/.test(state.view)) return;
+  if (state.votes.v === state.votes.f) { sfx.gentle(); return; }
+  submitVF(state.votes.v > state.votes.f);
+};
+document.getElementById("voteReset").onclick = function() {
+  sfx.click();
+  if (!state.resetArmed) {
+    state.resetArmed = true;
+    updateVoteUI();
+    state.resetTimer = setTimeout(function() { state.resetArmed = false; updateVoteUI(); }, 4000);
+  } else {
+    resetVotesNow();
+  }
+};
+
+const params = new URLSearchParams(window.location.search);
+const rParam = params.get("r");
+
+// ===== ITALIAN 2 OVERRIDES =====
+ROUND_LABELS.r1="Round 1 · Anglicisms — True or False?";
+ROUND_LABELS.r2="Round 2 · Italian Culture — True or False?";
+ROUND_LABELS.r4="Round 3 · Roman Inventions";
+ROUND_LABELS.r5="Round 4 · Who Ruled Italy?";
+ROUND_LABELS.r6="Round 5 · Latin&rsquo;s Footprint";
+function renderHome(){
+  clearAutoTimer(); stopSpeech(); state.view="home"; renderDots();
+  var tiles=[["r1","Round 1","Anglicisms","14 real Italian words borrowed from English vs. fakes."],["r2","Round 2","Italian Culture","10 facts about December holidays, food and daily life."],["r4","Round 3","Roman Inventions","10 ancient Roman inventions vs. myths."],["r5","Round 4","Who Ruled Italy?","11 cards from Etruscans to Napoleon."],["r6","Round 5","Latin&rsquo;s Footprint","10 surprising Latin word origins."]];
+  var cls=["","crimson","gold-cta","","crimson"];
+  document.getElementById("viewRoot").innerHTML='<section class="story-card"><div class="hub-grid"><div class="hero-col"><div class="hero-frame"><img src="'+imgSrc("hero")+'" alt="Sunlit Italian piazza"></div><div class="hero-badge">🎄 Buone Feste &amp; Buon Anno! 🕛✨</div></div><div>'+
+   '<span class="hub-badge">Italian 2 · 5 Rounds · 55 Questions</span><h1 class="hub-title">Vero o Falso: True or False?</h1>'+
+   '<div class="directions-box"><strong>How to play:</strong> Read each statement, then tap <strong>VERO</strong> (true) or <strong>FALSO</strong> (false). Tap the picture for a clue or use <strong>Hint</strong>. After a right answer, read <strong>Why?</strong> and tap <strong>Next →</strong> when you&rsquo;re ready.</div>'+
+   '<div style="font-size:0.84em;color:var(--ink-muted);margin-bottom:10px;"><strong>Class Vote (Projector):</strong> open <em>Class Vote</em> in the top bar — the class majority wins.</div>'+
+   '<button class="primary-cta" id="startR1" type="button">Start Round 1</button></div></div><div class="round-cards">'+
+   tiles.map(function(x,i){return '<article class="round-tile '+x[0]+'"><div><div class="round-meta">'+x[1].toUpperCase()+' · '+state.progress[x[0]].length+'/'+getRoundList(x[0]).length+' explored</div><h3>'+x[2]+'</h3><div style="margin-top:6px;font-size:0.84em;">'+x[3]+'</div></div><button class="primary-cta '+cls[i]+'" data-go="'+x[0]+'" type="button">Open '+x[1]+'</button></article>';}).join("")+
+   '</div></section>';
+  document.getElementById("startR1").onclick=function(){sfx.click();startRound("r1",0);};
+  document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){sfx.click();startRound(b.dataset.go,0);};});
+}
+function renderRoundDone(){
+  sfx.fanfare(); var finished=state.view; state.view="done"; renderDots();
+  var nm={r1:["r2","Continue to Round 2 →"],r2:["r4","Continue to Round 3 →"],r4:["r5","Continue to Round 4 →"],r5:["r6","Continue to Round 5 →"],r6:[null,"Back to Home"]};
+  var p=nm[finished]||[null,"Back to Home"];
+  document.getElementById("viewRoot").innerHTML='<section class="story-card done-box"><h2>Ottimo lavoro! · Round Complete!</h2><p>You explored every card in this round. Keep going or replay anytime.</p><div class="done-actions"><button class="primary-cta" id="doneNext" type="button">'+p[1]+'</button><button class="primary-cta crimson" id="doneReplay" type="button">Replay Round</button></div></section>';
+  document.getElementById("doneNext").onclick=function(){sfx.click(); if(p[0]) startRound(p[0],0); else renderHome();};
+  document.getElementById("doneReplay").onclick=function(){sfx.click(); startRound(finished,0);};
+}
+if (rParam === "1") startRound("r1", 0, false);
+else if (rParam === "2") startRound("r2", 0, false);
+else if (rParam === "3") startRound("r4", 0, false);
+else if (rParam === "4") startRound("r5", 0, false);
+else if (rParam === "5") startRound("r6", 0, false);
+else renderHome();
+
+</script>
+</body>
+</html>
