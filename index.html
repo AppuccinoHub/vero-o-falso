@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vero o Falso — Italian Anglicisms &amp; Cultura (Italiano 3)</title>
+<style>
+:root {
+  --pine-dark: #133526;
+  --pine: #163D2C;
+  --pine-mid: #1E563B;
+  --pine-soft: #E9F1EC;
+  --crimson: #8F1D2C;
+  --crimson-mid: #A82436;
+  --crimson-soft: #FBECEF;
+  --gold: #C8922A;
+  --gold-light: #E7C266;
+  --gold-ink: #7A5207;
+  --gold-soft: #FDF5E3;
+  --bg: #F3EDE0;
+  --surface: #FBF8F1;
+  --surface-alt: #F6F0E4;
+  --ink: #1A241F;
+  --ink-muted: #42524A;
+  --border: #D9CCB0;
+  --shadow: 0 10px 28px rgba(22, 61, 44, 0.12);
+  --radius: 18px;
+  --base-size: 18px;
+}
+body.projector { --base-size: 24px; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: hidden;
+  background-color: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--base-size); line-height: 1.5; -webkit-font-smoothing: antialiased;
+}
+body {
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(200, 146, 42, 0.08) 0, rgba(200, 146, 42, 0) 26%),
+    radial-gradient(circle at 88% 18%, rgba(22, 61, 44, 0.07) 0, rgba(22, 61, 44, 0) 28%),
+    radial-gradient(circle at 85% 86%, rgba(143, 29, 44, 0.06) 0, rgba(143, 29, 44, 0) 30%),
+    radial-gradient(circle at 15% 85%, rgba(200, 146, 42, 0.07) 0, rgba(200, 146, 42, 0) 28%);
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+.holiday-trim {
+  width: 100%; height: 10px;
+  background: repeating-linear-gradient(90deg, var(--pine-dark) 0 28px, var(--gold) 28px 34px, var(--crimson) 34px 62px, var(--gold) 62px 68px);
+  border-bottom: 2px solid var(--gold-light);
+}
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: linear-gradient(180deg, var(--pine-dark) 0%, var(--pine) 100%);
+  color: #FBF8F1; border-bottom: 3px solid var(--gold);
+  box-shadow: 0 4px 16px rgba(19, 53, 38, 0.22);
+}
+.topbar-inner {
+  max-width: 1220px; margin: 0 auto; padding: 10px 14px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; background: transparent; border: none;
+  color: #FBF8F1; cursor: pointer; padding: 4px 6px; border-radius: 10px; text-align: left;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.brand:hover { background: rgba(255,255,255,0.08); }
+.brand-title { font-size: 1.18em; font-weight: 700; letter-spacing: 0.01em; line-height: 1.15; color: #FBF8F1; }
+.brand-sub {
+  display: block; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.65em; color: var(--gold-light); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600;
+}
+.progress-dots { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; max-width: 100%; }
+.dot {
+  width: 11px; height: 11px; border-radius: 50%;
+  background: rgba(251, 248, 241, 0.28); border: 1.5px solid rgba(231, 194, 102, 0.6);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.dot.done { background: var(--gold-light); border-color: #FFF7DE; }
+.dot.current { background: #FBF8F1; border-color: var(--gold-light); transform: scale(1.28); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.top-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 999px;
+  border: 1.5px solid var(--gold-light); background: rgba(251, 248, 241, 0.1);
+  color: #FBF8F1; font-size: 0.78em; font-weight: 700; cursor: pointer; line-height: 1.1; white-space: nowrap;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.top-btn:hover { background: rgba(231, 194, 102, 0.24); }
+.top-btn:active { transform: scale(0.96); }
+.top-btn.active { background: var(--gold-light); color: var(--pine-dark); border-color: #FFF7DE; }
+.top-btn:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 2px; }
+.festive-motifs {
+  max-width: 1220px; width: 100%; margin: 0 auto; padding: 6px 16px 0;
+  display: flex; align-items: center; justify-content: space-between; pointer-events: none; opacity: 0.9;
+}
+.main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 12px 16px 32px; }
+.bi { display: flex; flex-direction: column; gap: 5px; }
+.bi-line { display: flex; align-items: baseline; gap: 8px; }
+.lang-pill {
+  flex: 0 0 auto; display: inline-block; font-size: 0.66em; font-weight: 800;
+  letter-spacing: 0.05em; padding: 2px 6px; border-radius: 5px; text-transform: uppercase;
+}
+.lang-pill.it { background: var(--pine-soft); color: var(--pine-dark); border: 1px solid rgba(22, 61, 44, 0.25); }
+.lang-pill.en { background: var(--gold-soft); color: var(--gold-ink); border: 1px solid rgba(200, 146, 42, 0.35); }
+body[data-lang="en"] .bi-it { display: none !important; }
+body[data-lang="it"] .bi-en { display: none !important; }
+.story-card {
+  background: var(--surface); border: 2px solid var(--gold); border-radius: var(--radius);
+  box-shadow: var(--shadow), inset 0 0 0 4px var(--surface), inset 0 0 0 5.5px rgba(200, 146, 42, 0.36);
+  padding: 22px; position: relative;
+}
+.vote-bar {
+  background: var(--surface); border: 2px solid var(--pine); border-radius: 16px;
+  padding: 12px 16px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(22, 61, 44, 0.1); display: none;
+}
+.vote-bar.open { display: block; }
+.vote-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.vote-title { font-weight: 800; color: var(--pine-dark); font-size: 0.92em; display: flex; align-items: center; gap: 8px; }
+.vote-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vote-btn {
+  padding: 8px 14px; border-radius: 12px; font-weight: 800; font-size: 0.85em;
+  cursor: pointer; border: 2px solid var(--gold); transition: transform 0.1s ease;
+}
+.vote-btn:active { transform: scale(0.95); }
+.vote-btn.vero { background: var(--pine); color: #FBF8F1; }
+.vote-btn.falso { background: var(--crimson); color: #FBF8F1; }
+.vote-btn.lock { background: var(--gold-soft); color: var(--pine-dark); border-color: var(--gold); }
+.vote-btn.reset { background: #EFE8D8; color: var(--ink); border-color: #B9A989; }
+.vote-btn.reset.confirm { background: var(--crimson); color: #FBF8F1; border-color: var(--gold-light); }
+.vote-meter-wrap { margin-top: 10px; display: flex; align-items: center; gap: 10px; }
+.vote-meter {
+  flex: 1; height: 14px; background: #E8DFCA; border-radius: 999px;
+  overflow: hidden; display: flex; border: 1px solid #CBB993;
+}
+.vote-fill-v { background: var(--pine-mid); height: 100%; transition: width 0.2s ease; }
+.vote-fill-f { background: var(--crimson-mid); height: 100%; transition: width 0.2s ease; }
+.vote-status { font-size: 0.82em; font-weight: 700; color: var(--pine-dark); min-width: 150px; text-align: right; }
+.hub-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; align-items: center; }
+.hero-frame {
+  border: 3px solid var(--gold); border-radius: 16px; padding: 6px;
+  background: linear-gradient(135deg, #FBF8F1, #F1E5C8); box-shadow: 0 8px 22px rgba(22, 61, 44, 0.14);
+}
+.hero-frame img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.hub-title { font-family: Georgia, "Times New Roman", serif; font-size: 2em; line-height: 1.15; color: var(--pine-dark); margin: 0 0 8px; }
+.hub-badge {
+  display: inline-flex; align-items: center; gap: 6px; background: var(--crimson); color: #FBF8F1;
+  font-size: 0.76em; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--gold-light); margin-bottom: 10px;
+}
+.directions-box {
+  background: var(--surface-alt); border: 1.5px solid var(--border); border-left: 5px solid var(--pine);
+  border-radius: 12px; padding: 14px 16px; margin: 14px 0;
+}
+.round-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+.round-tile {
+  background: var(--surface); border: 2px solid var(--border); border-top: 5px solid var(--pine);
+  border-radius: 15px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+  gap: 10px; box-shadow: 0 4px 14px rgba(22, 61, 44, 0.07);
+}
+.round-tile.r2 { border-top-color: var(--crimson); }
+.round-tile.r3 { border-top-color: var(--gold); }
+.round-tile h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.12em; color: var(--pine-dark); }
+.round-meta { font-size: 0.8em; font-weight: 700; color: var(--gold-ink); }
+.primary-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px;
+  border-radius: 12px; border: 2px solid var(--gold);
+  background: linear-gradient(180deg, var(--pine-mid) 0%, var(--pine-dark) 100%);
+  color: #FBF8F1; font-size: 0.95em; font-weight: 800; cursor: pointer; width: 100%;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.primary-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(22, 61, 44, 0.22); }
+.primary-cta:active { transform: translateY(0); }
+.primary-cta.crimson { background: linear-gradient(180deg, var(--crimson-mid) 0%, var(--crimson) 100%); }
+.primary-cta.gold-cta { background: linear-gradient(180deg, #9A6B11 0%, #754E07 100%); }
+.round-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 14px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1.5px solid var(--border);
+}
+.round-pill {
+  display: inline-flex; align-items: center; gap: 8px; font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 1.1em; color: var(--pine-dark);
+}
+.card-counter {
+  font-size: 0.85em; font-weight: 800; color: var(--crimson); background: var(--crimson-soft);
+  padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(143, 29, 44, 0.28);
+}
+.card-grid { display: grid; grid-template-columns: minmax(260px, 44%) 1fr; gap: 24px; align-items: start; }
+.art-col { display: flex; flex-direction: column; gap: 10px; }
+.art-frame {
+  border: 3px solid var(--gold); border-radius: 16px; padding: 6px;
+  background: linear-gradient(145deg, #FFFDF7, #EFE2C2);
+  box-shadow: 0 8px 20px rgba(22, 61, 44, 0.14); cursor: pointer;
+  transition: transform 0.15s ease; width: 100%; text-align: left;
+}
+.art-frame:hover { transform: translateY(-2px); }
+.art-frame img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.art-caption {
+  font-size: 0.78em; font-weight: 700; color: var(--ink-muted); text-align: center;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.clue-box {
+  display: none; background: var(--gold-soft); border: 1.5px solid var(--gold);
+  border-radius: 12px; padding: 10px 12px; font-size: 0.88em;
+}
+.clue-box.show { display: block; }
+.work-col { display: flex; flex-direction: column; gap: 14px; }
+.topic-tag {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  background: var(--pine-soft); color: var(--pine-dark); border: 1px solid rgba(22, 61, 44, 0.25);
+  border-radius: 999px; padding: 4px 12px; font-size: 0.78em; font-weight: 800;
+}
+.sentence-box { background: #FFFDF8; border: 2px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+.italian-sentence { font-family: Georgia, "Times New Roman", serif; font-size: 1.48em; line-height: 1.38; color: var(--ink); margin: 0 0 12px; }
+.italian-sentence mark {
+  background: #F9E3A6; color: var(--pine-dark); padding: 1px 6px; border-radius: 6px;
+  font-weight: 700; border-bottom: 2px solid var(--gold);
+}
+.listen-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+  border: 2px solid var(--pine); background: var(--pine-soft); color: var(--pine-dark);
+  font-size: 0.88em; font-weight: 800; cursor: pointer; transition: background 0.15s ease, transform 0.1s ease;
+}
+.listen-btn:hover { background: #D7E8DD; }
+.listen-btn:active { transform: scale(0.96); }
+.listen-btn.playing { background: var(--pine); color: #FBF8F1; }
+.vf-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.vf-btn {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 18px 16px; border-radius: 16px; border: 3px solid var(--gold-light);
+  color: #FBF8F1; font-family: Georgia, "Times New Roman", serif; font-size: 1.35em; font-weight: 700;
+  letter-spacing: 0.04em; cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.vf-btn::after {
+  content: ""; position: absolute; inset: 4px; border-radius: 11px;
+  border: 1px dashed rgba(255, 245, 214, 0.45); pointer-events: none;
+}
+.vf-btn.vero { background: linear-gradient(180deg, #216143 0%, #163D2C 100%); box-shadow: 0 6px 0 #0D261B, 0 10px 18px rgba(22, 61, 44, 0.22); }
+.vf-btn.falso { background: linear-gradient(180deg, #B2283B 0%, #8F1D2C 100%); box-shadow: 0 6px 0 #5E111C, 0 10px 18px rgba(143, 29, 44, 0.22); }
+.vf-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
+.vf-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.3); }
+.vf-btn:disabled { opacity: 0.65; cursor: default; transform: none; }
+.vf-btn.chosen { outline: 4px solid var(--gold); outline-offset: 2px; opacity: 1; }
+.vf-sub {
+  display: block; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.48em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #FCE9B8;
+}
+.hint-banner { display: none; background: var(--gold-soft); border: 2px solid var(--gold); border-radius: 14px; padding: 12px 15px; }
+.hint-banner.show { display: block; }
+.feedback-banner { display: none; border-radius: 14px; padding: 15px 18px; border: 2px solid var(--pine); background: var(--pine-soft); }
+.feedback-banner.show { display: block; }
+.feedback-banner.gentle { border-color: var(--gold); background: #FEF8EB; }
+.feedback-head { font-family: Georgia, "Times New Roman", serif; font-size: 1.08em; font-weight: 700; color: var(--pine-dark); margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+.feedback-banner.gentle .feedback-head { color: var(--crimson); }
+.feedback-actions { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.auto-note { font-size: 0.8em; font-weight: 700; color: var(--pine); }
+.next-btn { padding: 10px 18px; border-radius: 12px; border: 2px solid var(--gold); background: var(--pine); color: #FBF8F1; font-size: 0.9em; font-weight: 800; cursor: pointer; }
+.next-btn:hover { background: var(--pine-mid); }
+.usalo-frame { font-family: Georgia, "Times New Roman", serif; font-size: 1.35em; line-height: 1.5; color: var(--ink); margin: 0 0 12px; }
+.blank-slot {
+  display: inline-block; min-width: 110px; padding: 2px 10px;
+  border-bottom: 3px solid var(--crimson); background: var(--gold-soft);
+  border-radius: 6px 6px 0 0; color: var(--pine-dark); font-weight: 700;
+}
+.type-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.type-input {
+  flex: 1; min-width: 190px; padding: 12px 14px; border-radius: 12px;
+  border: 2px solid var(--pine); background: #FFFFFF; color: var(--ink); font-size: 1em; font-weight: 600;
+}
+.check-btn {
+  padding: 12px 20px; border-radius: 12px; border: 2px solid var(--gold);
+  background: linear-gradient(180deg, var(--pine-mid), var(--pine-dark));
+  color: #FBF8F1; font-size: 0.95em; font-weight: 800; cursor: pointer;
+}
+.chips-toggle {
+  align-self: flex-start; background: transparent; border: 1.5px solid var(--pine);
+  color: var(--pine-dark); border-radius: 999px; padding: 6px 14px; font-size: 0.82em; font-weight: 700; cursor: pointer;
+}
+.chips-toggle:hover { background: var(--pine-soft); }
+.chips-tray {
+  display: none; flex-wrap: wrap; gap: 8px; padding: 12px;
+  background: var(--surface-alt); border: 1.5px dashed var(--gold); border-radius: 12px;
+}
+.chips-tray.open { display: flex; }
+.chip-btn {
+  padding: 8px 14px; border-radius: 999px; border: 2px solid var(--pine);
+  background: #FFFDF8; color: var(--pine-dark); font-size: 0.92em; font-weight: 700; cursor: pointer;
+}
+.chip-btn:hover { background: var(--pine-soft); }
+.chip-clear {
+  padding: 8px 12px; border-radius: 999px; border: 1.5px solid var(--crimson);
+  background: var(--crimson-soft); color: var(--crimson); font-size: 0.84em; font-weight: 700; cursor: pointer;
+}
+.done-box { text-align: center; padding: 20px 10px; }
+.done-box h2 { font-family: Georgia, "Times New Roman", serif; color: var(--pine-dark); font-size: 1.8em; margin: 10px 0 8px; }
+.done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+.done-actions .primary-cta { width: auto; min-width: 210px; }
+.footer { text-align: center; padding: 14px 16px 22px; font-size: 0.78em; color: var(--ink-muted); border-top: 1px solid var(--border); margin-top: auto; }
+@media (max-width: 880px) {
+  .hub-grid, .card-grid, .round-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .topbar-inner { padding: 8px 10px; }
+  .story-card { padding: 14px; }
+  .vf-buttons { grid-template-columns: 1fr; }
+  .italian-sentence { font-size: 1.25em; }
+  .top-btn { padding: 6px 9px; font-size: 0.74em; }
+  .festive-motifs { display: none; }
+}
+</style>
+</head>
+<body data-lang="both">
+<div class="holiday-trim" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" id="btnHome" type="button" aria-label="Home">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="19" r="13" fill="#8F1D2C" stroke="#E7C266" stroke-width="2.2"/>
+        <rect x="14" y="3" width="8" height="4" rx="1.5" fill="#E7C266"/>
+        <path d="M18 11L19.8 16.2L25 18L19.8 19.8L18 25L16.2 19.8L11 18L16.2 16.2L18 11Z" fill="#FBF8F1"/>
+      </svg>
+      <span>
+        <span class="brand-title">Vero o Falso</span>
+        <span class="brand-sub">Italiano 3 · Anglicisms &amp; Cultura</span>
+      </span>
+    </button>
+    <div class="progress-dots" id="progressDots" aria-label="Progress"></div>
+    <div class="controls">
+      <button class="top-btn active" id="btnLang" type="button" title="Toggle EN + IT / EN / IT">EN + IT</button>
+      <button class="top-btn" id="btnProjector" type="button" aria-pressed="false">Projector</button>
+      <button class="top-btn active" id="btnSound" type="button" aria-pressed="true">Sound: On</button>
+      <button class="top-btn" id="btnHint" type="button">Hint</button>
+      <button class="top-btn" id="btnVoteToggle" type="button" aria-pressed="false">Class Vote</button>
+    </div>
+  </div>
+</header>
+<div class="festive-motifs" aria-hidden="true">
+  <svg width="180" height="24" viewBox="0 0 180 24" fill="none">
+    <path d="M4 12 Q26 3 48 12 Q70 21 92 12" stroke="#1E563B" stroke-width="2.2" fill="none"/>
+    <circle cx="26" cy="8" r="3.4" fill="#8F1D2C"/>
+    <circle cx="48" cy="12" r="3.4" fill="#C8922A"/>
+    <circle cx="70" cy="16" r="3.4" fill="#8F1D2C"/>
+    <path d="M118 4 V20 M110 12 H126 M112.5 6.5 L123.5 17.5 M123.5 6.5 L112.5 17.5" stroke="#1E563B" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M150 4 L152 10 L158 12 L152 14 L150 20 L148 14 L142 12 L148 10 Z" fill="#C8922A"/>
+  </svg>
+  <svg width="180" height="24" viewBox="0 0 180 24" fill="none">
+    <path d="M18 4 L20 10 L26 12 L20 14 L18 20 L16 14 L10 12 L16 10 Z" fill="#C8922A"/>
+    <circle cx="48" cy="12" r="8.5" stroke="#163D2C" stroke-width="1.8" fill="#FBF8F1"/>
+    <path d="M48 6.5 V12 L52 13.5" stroke="#8F1D2C" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M74 12 Q96 21 118 12 Q140 3 162 12" stroke="#1E563B" stroke-width="2.2" fill="none"/>
+    <circle cx="96" cy="16" r="3.4" fill="#8F1D2C"/>
+    <circle cx="118" cy="12" r="3.4" fill="#C8922A"/>
+    <circle cx="140" cy="8" r="3.4" fill="#8F1D2C"/>
+  </svg>
+</div>
+<main class="main" id="appMain">
+  <section class="vote-bar" id="voteBar" aria-label="Class Vote">
+    <div class="vote-row">
+      <div class="vote-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#C8922A"/></svg>
+        <span>Class Vote · Voto di classe</span>
+      </div>
+      <div class="vote-controls">
+        <button class="vote-btn vero" id="voteVero" type="button">+1 VERO (<span id="countVero">0</span>)</button>
+        <button class="vote-btn falso" id="voteFalso" type="button">+1 FALSO (<span id="countFalso">0</span>)</button>
+        <button class="vote-btn lock" id="voteLock" type="button">Use Majority · Usa la maggioranza</button>
+        <button class="vote-btn reset" id="voteReset" type="button">Reset votes</button>
+      </div>
+    </div>
+    <div class="vote-meter-wrap">
+      <div class="vote-meter" aria-hidden="true">
+        <div class="vote-fill-v" id="voteFillV" style="width:50%"></div>
+        <div class="vote-fill-f" id="voteFillF" style="width:50%"></div>
+      </div>
+      <div class="vote-status" id="voteStatus">Waiting for votes</div>
+    </div>
+  </section>
+  <div id="viewRoot"></div>
+</main>
+<footer class="footer">
+  Made with AI by Asu Sco · Italiano 3 · Works offline &amp; on Chromebooks, phones, and classroom projectors · No accounts or student data collected.
+</footer>
+<script>
+const APP_DATA = {"round1":[{"id":"r1_01","img":"r1_smoking","audio":"r1_01","term":"lo smoking","sentence":"Stasera Marco indossa <mark>lo smoking</mark> per la festa.","answer":true,"clue_en":"Look at what Marco is wearing: a formal black tuxedo with a bow tie.","clue_it":"Guarda cosa indossa Marco: un abito elegante nero con il papillon.","hint_en":"In Italy, this borrowed English word has nothing to do with cigarettes — it's formal evening wear!","hint_it":"In Italia questa parola inglese non riguarda il fumo: è un abito elegante da sera!","why_en":"Vero! In Italy, <strong>lo smoking</strong> means a <em>tuxedo</em> (from the old British 'smoking jacket'), never the act of smoking.","why_it":"Vero! In italiano <strong>lo smoking</strong> indica l'abito elegante da sera maschile, mai l'azione di fumare."},{"id":"r1_02","img":"r1_mister","audio":"r1_02","term":"il mister","sentence":"<mark>Il mister</mark> parla alla squadra prima della partita.","answer":true,"clue_en":"A soccer coach on the pitch with a whistle and tactical clipboard.","clue_it":"Un allenatore di calcio in campo con fischietto e lavagnetta.","hint_en":"Think about Italian soccer (calcio): players and fans use this word every weekend.","hint_it":"Pensa al calcio italiano: giocatori e tifosi usano questa parola ogni fine settimana.","why_en":"Vero! <strong>Il mister</strong> is everyday Italian for a sports or soccer coach (<em>l'allenatore</em>), dating back to early English coaches in Italy.","why_it":"Vero! <strong>Il mister</strong> è il modo più comune in Italia per chiamare l'allenatore di calcio o di una squadra."},{"id":"r1_03","img":"r1_ticket","audio":"r1_03","term":"il ticket","sentence":"In clinica pago <mark>il ticket</mark> per la visita medica.","answer":true,"clue_en":"A clinic reception desk handing over a healthcare copay receipt.","clue_it":"Lo sportello di una clinica con la ricevuta per la visita medica.","hint_en":"For a train or movie ticket, Italians say <em>il biglietto</em>. Where do they actually use <em>il ticket</em>?","hint_it":"Per il treno o il cinema si dice <em>il biglietto</em>. Dove si usa davvero <em>il ticket</em>?","why_en":"Vero! In Italy, <strong>il ticket</strong> (<em>ticket sanitario</em>) is a public-healthcare copay. For trains, buses, or movies, say <em>il biglietto</em>.","why_it":"Vero! In Italia <strong>il ticket</strong> (<em>ticket sanitario</em>) è il contributo per le visite mediche. Per treni o cinema si dice <em>il biglietto</em>."},{"id":"r1_04","img":"r1_footing","audio":"r1_04","term":"il footing","sentence":"Ogni mattina Elena fa <mark>footing</mark> nel parco.","answer":true,"clue_en":"Elena is jogging outdoors along a sunny park path.","clue_it":"Elena corre nel parco lungo un viale alberato.","hint_en":"It sounds like English, yet native English speakers rarely use this word for running!","hint_it":"Sembra inglese, ma chi parla inglese quasi non usa questa parola per correre!","why_en":"Vero! <strong>Fare footing</strong> is a classic Italian pseudo-anglicism meaning <em>to go jogging</em> (alongside <em>fare jogging</em> or <em>correre</em>).","why_it":"Vero! <strong>Fare footing</strong> è un classico anglicismo usato in Italia per dire <em>correre per tenersi in forma</em> (jogging)."},{"id":"r1_05","img":"r1_punch","audio":"r1_05","term":"il punch / il ponce","sentence":"D'inverno a Livorno molti ordinano un <mark>punch</mark> caldo o un <mark>ponce</mark>.","answer":true,"clue_en":"A steaming glass mug of warm spiced citrus drink in a Tuscan café.","clue_it":"Una tazza fumante di bevanda calda speziata agli agrumi in un bar toscano.","hint_en":"Check both the drink and boxing meanings: is standalone <em>il punch</em> in Italian dictionaries?","hint_it":"Pensa alle bevande calde invernali (e anche al pugilato): <em>il punch</em> è davvero nel dizionario italiano?","why_en":"Vero! Standalone <strong>il punch</strong> (or <strong>il ponce</strong>, famous in Livorno) is in Treccani for a hot spiced winter drink — and in boxing for a heavy blow.","why_it":"Vero! <strong>Il punch</strong> (o <strong>il ponce</strong>, celebre a Livorno) è registrato nella Treccani come bevanda calda speziata, e nel pugilato come colpo deciso."},{"id":"r1_06","img":"r1_smart_working","audio":"r1_06","term":"lo smart working","sentence":"Oggi papà lavora da casa in <mark>smart working</mark>.","answer":true,"clue_en":"A parent working on a laptop at a sunny home desk instead of an office.","clue_it":"Un genitore che lavora al computer dalla scrivania di casa.","hint_en":"In US English we say 'remote work' or 'WFH.' What do Italian offices and newspapers say?","hint_it":"In inglese americano si dice 'remote work'. Come si chiama in Italia il lavoro agile da casa?","why_en":"Vero! <strong>Lo smart working</strong> is the standard everyday Italian phrase for working remotely / from home (<em>lavoro agile</em>).","why_it":"Vero! <strong>Lo smart working</strong> è l'espressione più usata in Italia per il lavoro agile o da casa."},{"id":"r1_07","img":"r1_body","audio":"r1_07","term":"il body","sentence":"La ballerina indossa un <mark>body</mark> nero per le prove.","answer":true,"clue_en":"A dancer wearing a black fitted leotard in a sunlit studio.","clue_it":"Una ballerina che indossa un capo aderente nero in sala prove.","hint_en":"For a human body, Italians say <em>il corpo</em>. Here <em>il body</em> is something you wear!","hint_it":"Per il corpo umano si dice <em>il corpo</em>. Qui <em>il body</em> è qualcosa che si indossa!","why_en":"Vero! In Italian, <strong>il body</strong> means a <em>bodysuit</em> or <em>leotard</em> (for dance, fashion, or babies) — never a human body (<em>il corpo</em>).","why_it":"Vero! In italiano <strong>il body</strong> è il capo d'abbigliamento aderente (per danza, moda o neonati), non il corpo umano (<em>il corpo</em>)."},{"id":"r1_08","img":"r1_cringe","audio":"r1_08","term":"cringe","sentence":"Quel video vecchio è davvero <mark>cringe</mark>!","answer":true,"clue_en":"Two Italian teens laughing and wincing at an awkward old video on a phone.","clue_it":"Due ragazzi che ridono imbarazzati guardando un vecchio video sul telefono.","hint_en":"Italian teens and even the Accademia della Crusca have talked about this slang adjective.","hint_it":"I ragazzi italiani — e persino l'Accademia della Crusca — usano e studiano questo aggettivo!","why_en":"Vero! <strong>Cringe</strong> is widely used in current Italian teen slang (documented by the Accademia della Crusca) to mean awkward or secondhand-embarrassing.","why_it":"Vero! <strong>Cringe</strong> è usatissimo nel linguaggio giovanile italiano (documentato dall'Accademia della Crusca) per dire imbarazzante."},{"id":"r1_09","img":"r1_find_your_punch","audio":"r1_09","term":"find your punch","sentence":"Prima della partita, l'allenatore dice sempre: <mark>find your punch</mark>!","answer":false,"clue_en":"A coach giving a locker-room pep talk before a match.","clue_it":"Un allenatore che motiva la squadra negli spogliatoi prima della partita.","hint_en":"Standalone <em>il punch</em> is real in Italian, but is the full English phrase 'find your punch' used as an Italian slogan?","hint_it":"La parola <em>punch</em> esiste da sola, ma la frase intera 'find your punch' si usa davvero in Italia?","why_en":"Falso! Neither 'find your punch' nor 'trovare il tuo punch' is a real Italian expression or slogan. Coaches say <em>trova la grinta!</em> or <em>dai tutto!</em>","why_it":"Falso! 'Find your punch' non è un modo di dire né uno slogan usato in Italia. Un allenatore direbbe <em>trova la grinta!</em> o <em>dai tutto!</em>"},{"id":"r1_10","img":"r1_street_caffe","audio":"r1_10","term":"lo street-caffè","sentence":"La mattina prendiamo uno <mark>street-caffè</mark> al bar.","answer":false,"clue_en":"A barista sliding a small ceramic espresso cup across a marble bar counter.","clue_it":"Un barista che serve un espresso in tazzina sul bancone di marmo.","hint_en":"Italians do say <em>street food</em> — but do they call their morning espresso 'street-caffè'?","hint_it":"In Italia si dice <em>street food</em>, ma il caffè della mattina si chiama davvero 'street-caffè'?","why_en":"Falso! 'Lo street-caffè' is invented. In Italy you order <em>un caffè al banco</em> (at the counter) or <em>un caffè d'asporto</em> (to go).","why_it":"Falso! 'Street-caffè' non esiste in italiano. Al bar si prende <em>un caffè al banco</em> oppure <em>un caffè d'asporto</em>."},{"id":"r1_11","img":"r1_brain_break","audio":"r1_11","term":"il brain-break","sentence":"Durante la lezione facciamo un <mark>brain-break</mark> di cinque minuti.","answer":false,"clue_en":"Students stretching and chatting during a short classroom break.","clue_it":"Studenti che si rilassano e chiacchierano durante una pausa in classe.","hint_en":"US teachers say 'brain break' all the time — does it show up in Italian high schools?","hint_it":"Nelle scuole americane si dice 'brain break', ma si usa davvero nei licei italiani?","why_en":"Falso! 'Brain-break' is not an Italian school anglicism. Italian students say <em>una pausa</em> or <em>l'intervallo</em> (the mid-morning break).","why_it":"Falso! 'Brain-break' non si usa nella scuola italiana: gli studenti dicono <em>una pausa</em> oppure <em>l'intervallo</em>."},{"id":"r1_12","img":"r1_sun_walk","audio":"r1_12","term":"il sun-walk","sentence":"Ad agosto facciamo un <mark>sun-walk</mark> sul lungomare.","answer":false,"clue_en":"Friends strolling along a sunny Italian seaside promenade.","clue_it":"Amici che camminano con calma sul lungomare al sole.","hint_en":"Italy already has one of the most famous Italian words in the world for a leisurely walk!","hint_it":"L'italiano ha già una parola famosissima in tutto il mondo per una camminata rilassante!","why_en":"Falso! 'Sun-walk' is completely made up. Italians have their own iconic word: <em>una passeggiata</em> (or <em>fare due passi</em>).","why_it":"Falso! 'Sun-walk' è inventato: in italiano si dice <em>fare una passeggiata</em> oppure <em>fare due passi</em>."},{"id":"r1_13","img":"r1_study_mood","audio":"r1_13","term":"lo study-mood","sentence":"Stasera sono in <mark>study-mood</mark> per l'interrogazione.","answer":false,"clue_en":"A teenager focused at a sunlit wooden desk with notebooks and highlighters.","clue_it":"Uno studente concentrato alla scrivania con quaderni ed evidenziatori.","hint_en":"Italian teens do use <em>mood</em> on social media, but is 'essere in study-mood' a standard Italian anglicism?","hint_it":"I ragazzi usano <em>mood</em> sui social, ma 'essere in study-mood' è un'espressione diffusa in Italia?","why_en":"Falso! While <em>mood</em> appears on social media, 'study-mood' is not an established Italian phrase. Students say <em>sono in modalità studio</em> or <em>devo mettermi sotto</em>.","why_it":"Falso! Anche se <em>mood</em> compare sui social, 'study-mood' non è un'espressione italiana: si dice <em>sono in modalità studio</em> o <em>devo mettermi sotto</em>."},{"id":"r1_14","img":"r1_food_club","audio":"r1_14","term":"il food-club","sentence":"Domenica andiamo al <mark>food-club</mark> con i nonni.","answer":false,"clue_en":"A multi-generational Italian family eating pasta under a sunlit outdoor pergola.","clue_it":"Una famiglia riunita a tavola all'aperto sotto un pergolato con piatti di pasta.","hint_en":"Would Italian grandparents ever call their favorite Sunday pasta spot a 'food-club'?","hint_it":"I nonni italiani chiamerebbero mai il loro ristorante preferito della domenica 'food-club'?","why_en":"Falso! 'Food-club' is fake. Families in Italy go to <em>la trattoria</em>, <em>l'osteria</em>, or <em>il ristorante</em>.","why_it":"Falso! 'Food-club' è inventato: in Italia con la famiglia si va in <em>trattoria</em>, in <em>osteria</em> o al <em>ristorante</em>."}],"round2":[{"id":"r2_01","img":"r2_gubbio","audio":"r2_01","tag_en":"December Holiday","tag_it":"Feste di dicembre","sentence":"A Gubbio, in Umbria, accendono l'albero di Natale più grande del mondo sul fianco di una montagna.","answer":true,"clue_en":"Thousands of green and gold lights forming a giant pine tree up a dark mountain slope.","clue_it":"Migliaia di luci verdi e dorate che disegnano un gigantesco albero sul fianco della montagna.","hint_en":"Think of Monte Ingino in Umbria — lit up every December since 1981!","hint_it":"Pensa al Monte Ingino in Umbria, acceso ogni dicembre dal 1981!","why_en":"Vero! The lights on Monte Ingino in Gubbio stretch over 750 meters up the mountainside and hold the Guinness World Record for the world's largest holiday light tree.","why_it":"Vero! Le luci sul Monte Ingino a Gubbio superano i 750 metri di altezza e detengono il record mondiale come albero luminoso più grande del mondo."},{"id":"r2_02","img":"r2_rosso","audio":"r2_02","tag_en":"New Year's Eve","tag_it":"Capodanno","sentence":"A Capodanno molte persone in Italia indossano qualcosa di rosso per portare fortuna.","answer":true,"clue_en":"Festive bright red winter items beside confetti and a clock approaching midnight.","clue_it":"Accessori rossi festivi accanto ai coriandoli e a un orologio vicino alla mezzanotte.","hint_en":"This playful New Year's Eve color tradition is famous all across Italy.","hint_it":"Questa simpatica tradizione di Capodanno legata a un colore è famosissima in tutta Italia.","why_en":"Vero! Wearing something red on New Year's Eve (especially <em>l'intimo rosso a Capodanno</em>) is a classic secular Italian good-luck tradition.","why_it":"Vero! Indossare qualcosa di rosso a Capodanno (soprattutto <em>l'intimo rosso</em>) è una celebre tradizione portafortuna in Italia."},{"id":"r2_03","img":"r2_lenticchie","audio":"r2_03","tag_en":"New Year's Eve","tag_it":"Capodanno","sentence":"La notte del 31 dicembre gli italiani mangiano le lenticchie per augurare fortuna e prosperità.","answer":true,"clue_en":"A steaming rustic ceramic bowl of golden-brown cooked lentils on a festive table.","clue_it":"Una ciotola rustica di lenticchie calde su una tavola festiva di Capodanno.","hint_en":"Look at the tiny round shape of lentils — what do they resemble?","hint_it":"Guarda la forma piccola e rotonda delle lenticchie: a cosa assomigliano?","why_en":"Vero! Eating <strong>le lenticchie</strong> on New Year's Eve is an ancient tradition: their round, coin-like shape symbolizes prosperity and good fortune for the new year.","why_it":"Vero! Mangiare <strong>le lenticchie</strong> a Capodanno è un'antica usanza: la loro forma rotonda ricorda le monete e simboleggia prosperità."},{"id":"r2_04","img":"r2_befana","audio":"r2_04","tag_en":"January 6","tag_it":"6 gennaio","sentence":"Il 6 gennaio la Befana porta dolci ai bambini e carbone dolce a chi ha fatto qualche marachella.","answer":true,"clue_en":"A cheerful folk grandmother on a broomstick carrying candy and sweet black sugar coal.","clue_it":"Una simpatica vecchina sulla scopa con un sacco pieno di caramelle e carbone dolce.","hint_en":"In Italy, the holiday season wraps up on January 6 — and the 'coal' is actually edible!","hint_it":"In Italia le feste si chiudono il 6 gennaio, e il 'carbone' si può mangiare davvero!","why_en":"Vero! On January 6, Italian folklore celebrates <strong>la Befana</strong>, who fills stockings with treats — and even the 'coal' (<em>carbone dolce</em>) is actually crunchy black sugar candy!","why_it":"Vero! Il 6 gennaio nel folklore italiano arriva <strong>la Befana</strong> con la calza piena di dolci — e il <em>carbone dolce</em> è in realtà zucchero caramellato!"},{"id":"r2_05","img":"r2_limone","audio":"r2_05","tag_en":"December Holiday","tag_it":"Feste di dicembre","sentence":"In Italia, il 24 dicembre le famiglie appendono un limone fresco sulla porta di casa per chiamare la neve.","answer":false,"clue_en":"A bright yellow lemon tied with a red ribbon to an Italian wooden front door.","clue_it":"Un limone giallo appeso con un fiocco rosso alla porta d'ingresso.","hint_en":"Lemons are iconic in southern Italy (Amalfi, Sorrento, Sicily), where snow is super rare — does this sound real?","hint_it":"I limoni sono tipici del Sud Italia, dove la neve è rarissima: ti sembra una tradizione vera?","why_en":"Falso! Totally invented! Lemons are famous in southern Italy (Amalfi, Sorrento, Sicily), not for hanging on doors to summon snow.","why_it":"Falso! È tutto inventato! I limoni sono famosi nel Sud Italia (Amalfi, Sorrento, Sicilia), ma non si appendono alle porte per chiamare la neve."},{"id":"r2_06","img":"r2_cappuccino","audio":"r2_06","tag_en":"Food Culture","tag_it":"Cultura del cibo","sentence":"In Italia quasi nessuno ordina il cappuccino dopo un pranzo o una cena abbondante.","answer":true,"clue_en":"A foamy cappuccino with heart latte art beside a breakfast cornetto in morning sunlight.","clue_it":"Un cappuccino schiumoso accanto a un cornetto nella luce del mattino.","hint_en":"Think about Italian daily habits: when do people usually drink milk-based coffee?","hint_it":"Pensa alle abitudini quotidiane in Italia: a che ora si beve di solito il caffè con il latte?","why_en":"Vero! In Italy, cappuccino is typically a morning breakfast drink (<em>a colazione</em>); after lunch or dinner, most people order a plain espresso (<em>un caffè</em>). Note: it's a cultural habit, not a strict law!","why_it":"Vero! In Italia il cappuccino si beve quasi sempre <em>a colazione</em>; dopo pranzo o cena di solito si prende un espresso (<em>un caffè</em>). È un'abitudine culturale, non una legge!"},{"id":"r2_07","img":"r2_san_marino","audio":"r2_07","tag_en":"Geography","tag_it":"Geografia","sentence":"Esiste un piccolo paese indipendente, San Marino, completamente circondato dall'Italia.","answer":true,"clue_en":"Medieval stone fortress towers perched high on a steep mountain cliff.","clue_it":"Torri medievali in pietra costruite in cima a una rupe panoramica.","hint_en":"It sits in central-northern Italy near Emilia-Romagna and Marche and is one of the world's oldest republics.","hint_it":"Si trova tra l'Emilia-Romagna e le Marche ed è una delle repubbliche più antiche del mondo.","why_en":"Vero! The Republic of <strong>San Marino</strong> is an independent microstate completely surrounded by Italy, founded in 301 CE — one of the oldest republics in the world.","why_it":"Vero! La Repubblica di <strong>San Marino</strong> è uno stato indipendente completamente circondato dall'Italia ed è una delle repubbliche più antiche del mondo."},{"id":"r2_08","img":"r2_azzurri","audio":"r2_08","tag_en":"Sports & History","tag_it":"Sport e storia","sentence":"La nazionale italiana di calcio gioca in maglia azzurra anche se l'azzurro non è sulla bandiera italiana.","answer":true,"clue_en":"A royal-blue soccer jersey folded beside a soccer ball on a sunny pitch.","clue_it":"Una maglia da calcio azzurra piegata accanto a un pallone sul prato.","hint_en":"The Italian flag is green, white, and red — yet what nickname do Italian national teams have?","hint_it":"La bandiera italiana è verde, bianca e rossa, ma come vengono chiamati i giocatori della nazionale?","why_en":"Vero! Italy's national teams wear <strong>la maglia azzurra</strong> (and are nicknamed <em>gli Azzurri</em>) in honor of historic Savoy blue, even though the flag is green, white, and red.","why_it":"Vero! Le nazionali italiane indossano <strong>la maglia azzurra</strong> (da cui il soprannome <em>gli Azzurri</em>) per lo storico azzurro Savoia, anche se la bandiera è verde, bianca e rossa."},{"id":"r2_09","img":"r2_passeggiata","audio":"r2_09","tag_en":"Daily Life","tag_it":"Vita quotidiana","sentence":"La passeggiata serale in Italia è una gara sportiva di cinque chilometri con il cronometro.","answer":false,"clue_en":"Friends and families strolling slowly with gelato cones in a golden-hour piazza.","clue_it":"Amici e famiglie che camminano lentamente con il gelato in piazza al tramonto.","hint_en":"Look closely at the picture — does anyone look like they're racing a stopwatch?","hint_it":"Guarda bene l'immagine: sembra una corsa con il cronometro o un momento rilassato?","why_en":"Falso! <strong>La passeggiata</strong> is the opposite of a race — it's a relaxed, social evening stroll through town to chat, get gelato, and run into neighbors.","why_it":"Falso! <strong>La passeggiata</strong> non è affatto una gara: è un momento rilassato per camminare in centro, chiacchierare, prendere un gelato e salutare gli amici."},{"id":"r2_10","img":"r2_etna","audio":"r2_10","tag_en":"Geography & Nature","tag_it":"Geografia e natura","sentence":"L'Etna, in Sicilia, è il vulcano attivo più alto d'Europa.","answer":true,"clue_en":"A tall snow-dusted volcano with a gentle plume of white steam above Sicilian lemon groves.","clue_it":"Un grande vulcano innevato con un filo di vapore sopra i limoneti siciliani.","hint_en":"Rising over 3,300 meters above eastern Sicily, it's a UNESCO World Heritage site.","hint_it":"Supera i 3.300 metri nella Sicilia orientale ed è patrimonio UNESCO.","why_en":"Vero! <strong>L'Etna</strong> towers over eastern Sicily (over 3,300 m / 10,900 ft) and is Europe's tallest active volcano.","why_it":"Vero! <strong>L'Etna</strong>, nella Sicilia orientale, supera i 3.300 metri ed è il vulcano attivo più alto d'Europa."}],"round3":[{"id":"r3_01","img":"r1_smoking","audio":"r3_01","prompt_en":"Complete the Italian sentence for: \"For the fancy gala, Luca is wearing a <strong>tuxedo</strong>.\"","prompt_it":"Completa la frase italiana per: \"Per il gala elegante, Luca porta <strong>un abito da sera elegante</strong>.\"","before":"Per il gala elegante, Luca porta ","after":".","target":"lo smoking","bare":["smoking"],"chips":["lo","smoking","il","ticket","la"],"clue_en":"Remember the false friend for tuxedo — include the masculine article <em>lo</em>!","clue_it":"Ricorda il falso amico per l'abito da sera — metti anche l'articolo <em>lo</em>!","hint_en":"Two words: article <strong>lo</strong> + the borrowed word starting with <strong>s...</strong>","hint_it":"Due parole: l'articolo <strong>lo</strong> + la parola che inizia con <strong>s...</strong>","full_it":"Per il gala elegante, Luca porta <strong>lo smoking</strong>.","why_en":"Nice recall! <strong>Lo smoking</strong> uses <em>lo</em> (before s + consonant) and means tuxedo.","why_it":"Ottimo! <strong>Lo smoking</strong> vuole l'articolo <em>lo</em> (davanti a s + consonante) e indica l'abito da sera."},{"id":"r3_02","img":"r1_mister","audio":"r3_02","prompt_en":"Complete the Italian sentence for: \"After practice, <strong>the coach</strong> greets the whole team.\"","prompt_it":"Completa la frase italiana per: \"Dopo l'allenamento, <strong>l'allenatore</strong> saluta tutta la squadra.\"","before":"Dopo l'allenamento, ","after":" saluta tutta la squadra.","target":"il mister","bare":["mister"],"chips":["il","mister","lo","body","un"],"clue_en":"Everyday Italian soccer term for coach — include the article <em>il</em>!","clue_it":"La parola usata nel calcio italiano per l'allenatore — con l'articolo <em>il</em>!","hint_en":"Two words: <strong>il</strong> + <strong>m...</strong>","hint_it":"Due parole: <strong>il</strong> + <strong>m...</strong>","full_it":"Dopo l'allenamento, <strong>il mister</strong> saluta tutta la squadra.","why_en":"Spot on! <strong>Il mister</strong> is how players and fans refer to the soccer coach.","why_it":"Perfetto! <strong>Il mister</strong> è il termine usato da giocatori e tifosi per l'allenatore."},{"id":"r3_03","img":"r1_ticket","audio":"r3_03","prompt_en":"Complete the Italian sentence for: \"Before the blood work, I pay <strong>the medical copay</strong> at the desk.\"","prompt_it":"Completa la frase italiana per: \"Prima dell'esame del sangue, pago <strong>il contributo sanitario</strong> allo sportello.\"","before":"Prima dell'esame del sangue, pago ","after":" allo sportello.","target":"il ticket","bare":["ticket"],"chips":["il","ticket","lo","footing","la"],"clue_en":"Healthcare copay in Italy (not a train ticket!) — include <em>il</em>.","clue_it":"Il contributo per le visite mediche in Italia — con l'articolo <em>il</em>.","hint_en":"Two words: <strong>il</strong> + <strong>t...</strong>","hint_it":"Due parole: <strong>il</strong> + <strong>t...</strong>","full_it":"Prima dell'esame del sangue, pago <strong>il ticket</strong> allo sportello.","why_en":"Well done! <strong>Il ticket</strong> is specifically the public-healthcare copay in Italy.","why_it":"Benissimo! <strong>Il ticket</strong> indica proprio il contributo sanitario per visite ed esami."},{"id":"r3_04","img":"r1_footing","audio":"r3_04","prompt_en":"Complete the Italian sentence for: \"On weekends Chiara goes <strong>jogging</strong> along the river.\"","prompt_it":"Completa la frase italiana per: \"Nel fine settimana Chiara <strong>corre per allenarsi</strong> lungo il fiume.\"","before":"Nel fine settimana Chiara fa ","after":" lungo il fiume.","target":"footing","bare":["il footing"],"chips":["footing","smoking","cringe","body","punch"],"clue_en":"After <em>fa</em>, use the one-word Italian anglicism for jogging!","clue_it":"Dopo <em>fa</em>, scrivi l'anglicismo di una sola parola che significa correre!","hint_en":"One word starting with <strong>f...</strong> (used in <em>fare ...</em>).","hint_it":"Una parola che inizia con <strong>f...</strong> (usata con <em>fare ...</em>).","full_it":"Nel fine settimana Chiara fa <strong>footing</strong> lungo il fiume.","why_en":"Great! <strong>Fare footing</strong> means to go jogging in Italian.","why_it":"Ottimo! <strong>Fare footing</strong> significa correre per tenersi in forma."},{"id":"r3_05","img":"r1_punch","audio":"r3_05","prompt_en":"Complete the Italian sentence for: \"When it's cold, we drink a hot <strong>spiced drink</strong> at the café.\"","prompt_it":"Completa la frase italiana per: \"Quando fa freddo, beviamo una <strong>bevanda calda speziata</strong> al bar.\"","before":"Quando fa freddo, beviamo ","after":" caldo al bar.","target":"un punch","accepted":["un punch","un ponce"],"bare":["punch","ponce"],"chips":["un","punch","ponce","il","mister"],"clue_en":"Remember the hot spiced winter drink from Livorno — include <em>un</em>!","clue_it":"Ricorda la bevanda calda speziata tipica di Livorno — metti anche <em>un</em>!","hint_en":"Two words: <strong>un</strong> + <strong>p...</strong> (both <em>un punch</em> and <em>un ponce</em> work!).","hint_it":"Due parole: <strong>un</strong> + <strong>p...</strong> (vanno bene sia <em>un punch</em> sia <em>un ponce</em>!).","full_it":"Quando fa freddo, beviamo <strong>un punch</strong> caldo al bar.","why_en":"Bravo! Both <strong>un punch</strong> and <strong>un ponce</strong> are authentic Italian for the hot spiced winter drink.","why_it":"Bravo! Sia <strong>un punch</strong> sia <strong>un ponce</strong> sono forme autentiche in italiano."},{"id":"r3_06","img":"r1_smart_working","audio":"r3_06","prompt_en":"Complete the Italian sentence for: \"On Fridays my mom works from home in <strong>remote work</strong>.\"","prompt_it":"Completa la frase italiana per: \"Il venerdì mia madre lavora da casa in <strong>lavoro agile</strong>.\"","before":"Il venerdì mia madre lavora da casa in ","after":".","target":"smart working","bare":["lo smart working"],"chips":["smart","working","footing","body","ticket"],"clue_en":"Two-word English-style phrase Italians use for working from home!","clue_it":"Espressione di due parole usata in Italia per lavorare da casa!","hint_en":"Two words: <strong>smart ...</strong> (after <em>in</em>, no article needed).","hint_it":"Due parole: <strong>smart ...</strong> (dopo <em>in</em> non serve l'articolo).","full_it":"Il venerdì mia madre lavora da casa in <strong>smart working</strong>.","why_en":"Exact! <strong>In smart working</strong> is the standard everyday Italian phrase for remote work.","why_it":"Esatto! <strong>In smart working</strong> è la forma più comune in Italia per il lavoro da casa."},{"id":"r3_07","img":"r1_body","audio":"r3_07","prompt_en":"Complete the Italian sentence for: \"For the dance show, Sofia puts on a red <strong>leotard / bodysuit</strong>.\"","prompt_it":"Completa la frase italiana per: \"Per lo spettacolo di danza, Sofia mette <strong>un capo aderente</strong> rosso.\"","before":"Per lo spettacolo di danza, Sofia mette ","after":" rosso.","target":"un body","bare":["body"],"chips":["un","body","lo","smoking","mister"],"clue_en":"A dance leotard — include the indefinite article <em>un</em>!","clue_it":"Il capo aderente per la danza — includi l'articolo <em>un</em>!","hint_en":"Two words: <strong>un</strong> + <strong>b...</strong>","hint_it":"Due parole: <strong>un</strong> + <strong>b...</strong>","full_it":"Per lo spettacolo di danza, Sofia mette <strong>un body</strong> rosso.","why_en":"Great memory! In Italian, <strong>un body</strong> means a leotard or bodysuit.","why_it":"Ottima memoria! In italiano <strong>un body</strong> è il capo aderente per la danza o la moda."},{"id":"r3_08","img":"r1_cringe","audio":"r3_08","prompt_en":"Complete the Italian sentence for: \"That old middle-school photo is really <strong>awkward / cringe</strong>!\"","prompt_it":"Completa la frase italiana per: \"Quella vecchia foto delle medie è proprio <strong>imbarazzante</strong>!\"","before":"Quella vecchia foto delle medie è proprio ","after":"!","target":"cringe","bare":[],"chips":["cringe","footing","punch","ticket","body"],"clue_en":"The modern Italian teen slang adjective for secondhand embarrassment!","clue_it":"L'aggettivo del linguaggio giovanile italiano per qualcosa di imbarazzante!","hint_en":"One word starting with <strong>c...</strong>","hint_it":"Una sola parola che inizia con <strong>c...</strong>","full_it":"Quella vecchia foto delle medie è proprio <strong>cringe</strong>!","why_en":"Perfetto! Italian teens use <strong>cringe</strong> as an invariable adjective (it never changes endings!).","why_it":"Perfetto! I ragazzi italiani usano <strong>cringe</strong> come aggettivo invariabile."}]};
+const imgSrc = function(k) { return "img/" + k + ".webp"; };
+const audioSrc = function(k) { return "audio/" + k + ".mp3"; };
+
+const STORE_KEY = "vof_italiano3_progress_v1";
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return { r1: [], r2: [], r3: [] };
+    const parsed = JSON.parse(raw);
+    return {
+      r1: Array.isArray(parsed.r1) ? parsed.r1 : [],
+      r2: Array.isArray(parsed.r2) ? parsed.r2 : [],
+      r3: Array.isArray(parsed.r3) ? parsed.r3 : []
+    };
+  } catch (_e) {
+    return { r1: [], r2: [], r3: [] };
+  }
+}
+function saveProgress(p) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(p)); } catch (_e) {}
+}
+
+let soundOn = true;
+let audioCtx = null;
+function getCtx() {
+  if (!soundOn) return null;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  } catch (_e) { return null; }
+}
+function playTone(freq, dur, type, vol, delay) {
+  const ctx = getCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime + (delay || 0);
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type || "sine";
+  osc.frequency.setValueAtTime(freq, now);
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(vol || 0.09, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + dur + 0.02);
+}
+const sfx = {
+  click: function() { playTone(540, 0.06, "triangle", 0.06, 0); },
+  hint: function() { playTone(660, 0.08, "sine", 0.07, 0); playTone(880, 0.12, "sine", 0.06, 0.07); },
+  good: function() { playTone(523.25, 0.11, "triangle", 0.09, 0); playTone(659.25, 0.11, "triangle", 0.09, 0.09); playTone(783.99, 0.18, "triangle", 0.09, 0.18); },
+  gentle: function() { playTone(392, 0.12, "sine", 0.07, 0); playTone(349.23, 0.16, "sine", 0.07, 0.1); },
+  fanfare: function() { [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i) { playTone(f, 0.16, "triangle", 0.09, i * 0.09); }); }
+};
+
+let currentAudio = null;
+function stopSpeech() {
+  if (currentAudio) {
+    try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (_e) {}
+    currentAudio = null;
+  }
+  document.querySelectorAll(".listen-btn.playing").forEach(function(b) { b.classList.remove("playing"); });
+}
+function playClip(key, btnEl) {
+  stopSpeech();
+  const src = audioSrc(key);
+  if (!src) return;
+  const a = new Audio(src);
+  currentAudio = a;
+  if (btnEl) btnEl.classList.add("playing");
+  a.addEventListener("ended", function() { if (btnEl) btnEl.classList.remove("playing"); });
+  a.addEventListener("error", function() { if (btnEl) btnEl.classList.remove("playing"); });
+  a.play().catch(function() { if (btnEl) btnEl.classList.remove("playing"); });
+}
+
+const state = {
+  view: "home",
+  idx: 0,
+  lang: "both",
+  projector: false,
+  answered: false,
+  autoTimer: null,
+  progress: loadProgress(),
+  voteOpen: false,
+  votes: { v: 0, f: 0 },
+  resetArmed: false,
+  resetTimer: null
+};
+
+function clearAutoTimer() {
+  if (state.autoTimer) { clearTimeout(state.autoTimer); state.autoTimer = null; }
+}
+
+function biHTML(itText, enText) {
+  return '<div class="bi">' +
+    '<div class="bi-line bi-it"><span class="lang-pill it">IT</span><span>' + itText + '</span></div>' +
+    '<div class="bi-line bi-en"><span class="lang-pill en">EN</span><span>' + enText + '</span></div>' +
+    '</div>';
+}
+
+function resetVotesNow() {
+  state.votes = { v: 0, f: 0 };
+  state.resetArmed = false;
+  if (state.resetTimer) clearTimeout(state.resetTimer);
+  updateVoteUI();
+}
+function updateVoteUI() {
+  const v = state.votes.v;
+  const f = state.votes.f;
+  document.getElementById("countVero").textContent = String(v);
+  document.getElementById("countFalso").textContent = String(f);
+  const tot = v + f;
+  const pctV = tot === 0 ? 50 : Math.round((v / tot) * 100);
+  document.getElementById("voteFillV").style.width = pctV + "%";
+  document.getElementById("voteFillF").style.width = (100 - pctV) + "%";
+  const st = document.getElementById("voteStatus");
+  if (tot === 0) st.textContent = "Waiting for votes";
+  else if (v > f) st.textContent = "Majority: VERO (" + v + "–" + f + ")";
+  else if (f > v) st.textContent = "Majority: FALSO (" + f + "–" + v + ")";
+  else st.textContent = "Tie (" + v + "–" + f + ")";
+  const rBtn = document.getElementById("voteReset");
+  if (state.resetArmed) { rBtn.textContent = "Confirm reset?"; rBtn.classList.add("confirm"); }
+  else { rBtn.textContent = "Reset votes"; rBtn.classList.remove("confirm"); }
+}
+
+function renderDots() {
+  const el = document.getElementById("progressDots");
+  if (state.view !== "r1" && state.view !== "r2" && state.view !== "r3") {
+    el.innerHTML = "";
+    return;
+  }
+  const list = state.view === "r1" ? APP_DATA.round1 : state.view === "r2" ? APP_DATA.round2 : APP_DATA.round3;
+  const doneSet = new Set(state.progress[state.view] || []);
+  el.innerHTML = list.map(function(item, i) {
+    const cls = ["dot"];
+    if (doneSet.has(item.id)) cls.push("done");
+    if (i === state.idx) cls.push("current");
+    return '<span class="' + cls.join(" ") + '" title="Card ' + (i + 1) + '"></span>';
+  }).join("");
+}
+
+function renderHome() {
+  clearAutoTimer();
+  stopSpeech();
+  state.view = "home";
+  renderDots();
+  const r1Done = state.progress.r1.length;
+  const r2Done = state.progress.r2.length;
+  const r3Done = state.progress.r3.length;
+
+  document.getElementById("viewRoot").innerHTML =
+    '<section class="story-card">' +
+      '<div class="hub-grid">' +
+        '<div class="hero-frame"><img src="' + imgSrc("hero") + '" alt="Sunlit Italian piazza welcome illustration"></div>' +
+        '<div>' +
+          '<span class="hub-badge">Italiano 3 · December Holiday Edition</span>' +
+          '<h1 class="hub-title">Vero o Falso: Italian Anglicisms &amp; Cultura</h1>' +
+          '<div class="directions-box">' +
+            biHTML(
+              "<strong>Come si gioca:</strong> Ascolta e leggi ogni frase in italiano, poi scegli <strong>VERO</strong> (usato davvero in Italia) o <strong>FALSO</strong> (inventato!). Tocca l'immagine per un indizio, oppure usa <strong>Hint</strong> in alto. Nel Round 3 scrivi o componi le espressioni vere!",
+              "<strong>How to play:</strong> Listen to and read each Italian sentence, then choose <strong>VERO</strong> (really used in Italy) or <strong>FALSO</strong> (made up!). Tap any illustration for a visual clue, or tap <strong>Hint</strong> at the top. In Round 3, type or build the real expressions from memory!"
+            ) +
+          '</div>' +
+          '<div style="font-size:0.86em; color:var(--ink-muted); margin-bottom:12px;">' +
+            biHTML(
+              "<strong>Voto di classe (Proiettore):</strong> Apri <em>Class Vote</em> in alto per votare insieme — vince sempre la maggioranza della classe.",
+              "<strong>Class Vote (Projector):</strong> Open <em>Class Vote</em> in the top bar to tally whole-class votes — the class majority wins, with a 2-step reset."
+            ) +
+          '</div>' +
+          '<button class="primary-cta" id="startR1" type="button">Start Round 1 · Inizia il Round 1</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="round-cards">' +
+        '<article class="round-tile r1">' +
+          '<div>' +
+            '<div class="round-meta">ROUND 1 · ' + r1Done + '/' + APP_DATA.round1.length + ' explored</div>' +
+            '<h3>Anglicisms — Vero o Falso?</h3>' +
+            '<div style="margin-top:8px; font-size:0.88em;">' +
+              biHTML("14 parole tra veri anglicismi italiani (e falsi amici!) e trappole inventate.", "14 cards of real Italian anglicisms (and false friends!) vs. plausible fakes.") +
+            '</div>' +
+          '</div>' +
+          '<button class="primary-cta" data-go="r1" type="button">Open Round 1</button>' +
+        '</article>' +
+        '<article class="round-tile r2">' +
+          '<div>' +
+            '<div class="round-meta">ROUND 2 · ' + r2Done + '/' + APP_DATA.round2.length + ' explored</div>' +
+            '<h3>Cultura — Feste &amp; Italia</h3>' +
+            '<div style="margin-top:8px; font-size:0.88em;">' +
+              biHTML("10 curiosità su Natale, Capodanno, cibo, geografia, sport e vita quotidiana.", "10 claims on December holidays, New Year's Eve, food, geography, sports &amp; daily life.") +
+            '</div>' +
+          '</div>' +
+          '<button class="primary-cta crimson" data-go="r2" type="button">Open Round 2</button>' +
+        '</article>' +
+        '<article class="round-tile r3">' +
+          '<div>' +
+            '<div class="round-meta">ROUND 3 · ' + r3Done + '/' + APP_DATA.round3.length + ' explored</div>' +
+            '<h3>Usalo! — Scrivi in italiano</h3>' +
+            '<div style="margin-top:8px; font-size:0.88em;">' +
+              biHTML("8 sfide per scrivere (o comporre con le tessere) i veri anglicismi in contesto.", "8 recall prompts to type (or build with word chips) the real anglicisms in context.") +
+            '</div>' +
+          '</div>' +
+          '<button class="primary-cta gold-cta" data-go="r3" type="button">Open Round 3</button>' +
+        '</article>' +
+      '</div>' +
+    '</section>';
+
+  document.getElementById("startR1").onclick = function() { sfx.click(); startRound("r1", 0); };
+  document.querySelectorAll("[data-go]").forEach(function(btn) {
+    btn.onclick = function() { sfx.click(); startRound(btn.dataset.go, 0); };
+  });
+}
+
+function startRound(roundKey, index) {
+  clearAutoTimer();
+  stopSpeech();
+  state.view = roundKey;
+  state.idx = index || 0;
+  state.answered = false;
+  resetVotesNow();
+  if (roundKey === "r1" || roundKey === "r2") renderVFCard();
+  else renderUsaloCard();
+}
+
+function markDone(roundKey, id) {
+  if (!state.progress[roundKey].includes(id)) {
+    state.progress[roundKey].push(id);
+    saveProgress(state.progress);
+  }
+  renderDots();
+}
+
+function renderVFCard() {
+  clearAutoTimer();
+  stopSpeech();
+  state.answered = false;
+  renderDots();
+  const list = state.view === "r1" ? APP_DATA.round1 : APP_DATA.round2;
+  const item = list[state.idx];
+  const roundLabel = state.view === "r1"
+    ? "Round 1 · Anglicisms — Vero o Falso?"
+    : "Round 2 · Cultura — Vero o Falso?";
+  const topicTag = state.view === "r2"
+    ? '<div class="topic-tag">' + item.tag_it + ' · ' + item.tag_en + '</div>'
+    : '<div class="topic-tag">Anglicismo · Focus: ' + item.term + '</div>';
+
+  document.getElementById("viewRoot").innerHTML =
+    '<section class="story-card">' +
+      '<div class="round-header">' +
+        '<div class="round-pill">' + roundLabel + '</div>' +
+        '<div class="card-counter">Card ' + (state.idx + 1) + ' / ' + list.length + '</div>' +
+      '</div>' +
+      '<div class="card-grid">' +
+        '<div class="art-col">' +
+          '<button class="art-frame" id="artBtn" type="button" aria-label="Tap illustration for a visual clue">' +
+            '<img src="' + imgSrc(item.img) + '" alt="Illustrated scene for card ' + (state.idx + 1) + '">' +
+          '</button>' +
+          '<div class="art-caption"><span>Tap picture for clue · Tocca l'immagine per un indizio</span></div>' +
+          '<div class="clue-box" id="clueBox">' + biHTML(item.clue_it, item.clue_en) + '</div>' +
+        '</div>' +
+        '<div class="work-col">' +
+          topicTag +
+          '<div class="sentence-box">' +
+            '<p class="italian-sentence">' + item.sentence + '</p>' +
+            '<button class="listen-btn" id="listenBtn" type="button">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>' +
+              '<span>Listen · Ascolta</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="hint-banner" id="hintBanner">' + biHTML(item.hint_it, item.hint_en) + '</div>' +
+          '<div class="vf-buttons">' +
+            '<button class="vf-btn vero" id="btnVero" type="button">' +
+              '<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="rgba(255,255,255,0.14)" stroke="#E7C266" stroke-width="2"/><path d="M8.5 14.5L12.2 18.2L19.8 10.5" stroke="#FBF8F1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+              '<span>VERO<span class="vf-sub">Real · Vero</span></span>' +
+            '</button>' +
+            '<button class="vf-btn falso" id="btnFalso" type="button">' +
+              '<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="rgba(255,255,255,0.14)" stroke="#E7C266" stroke-width="2"/><path d="M14 7.5L15.8 12.2L20.5 14L15.8 15.8L14 20.5L12.2 15.8L7.5 14L12.2 12.2L14 7.5Z" fill="#FBF8F1"/></svg>' +
+              '<span>FALSO<span class="vf-sub">Fake · Inventato</span></span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="feedback-banner" id="feedbackBanner" role="status" aria-live="polite"></div>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+
+  document.getElementById("artBtn").onclick = function() {
+    sfx.hint();
+    document.getElementById("clueBox").classList.toggle("show");
+  };
+  document.getElementById("listenBtn").onclick = function(e) {
+    playClip(item.audio, e.currentTarget);
+  };
+  document.getElementById("btnVero").onclick = function() { submitVF(true); };
+  document.getElementById("btnFalso").onclick = function() { submitVF(false); };
+}
+
+function submitVF(choice) {
+  if (state.answered) return;
+  state.answered = true;
+  const list = state.view === "r1" ? APP_DATA.round1 : APP_DATA.round2;
+  const item = list[state.idx];
+  const isRight = (choice === item.answer);
+
+  const btnV = document.getElementById("btnVero");
+  const btnF = document.getElementById("btnFalso");
+  btnV.disabled = true;
+  btnF.disabled = true;
+  (choice ? btnV : btnF).classList.add("chosen");
+
+  markDone(state.view, item.id);
+  const fb = document.getElementById("feedbackBanner");
+  fb.classList.add("show");
+
+  if (isRight) {
+    sfx.good();
+    fb.classList.remove("gentle");
+    fb.innerHTML =
+      '<div class="feedback-head"><span>Esatto! · Spot on!</span></div>' +
+      biHTML(item.why_it, item.why_en) +
+      '<div class="feedback-actions">' +
+        '<span class="auto-note">Moving to next card automatically… · Avanti automaticamente…</span>' +
+        '<button class="next-btn" id="nextNow" type="button">Next · Avanti →</button>' +
+      '</div>';
+    document.getElementById("nextNow").onclick = function() { sfx.click(); advanceCard(); };
+    state.autoTimer = setTimeout(advanceCard, 2100);
+  } else {
+    sfx.gentle();
+    fb.classList.add("gentle");
+    fb.innerHTML =
+      '<div class="feedback-head"><span>Ecco perché · Here's the real story</span></div>' +
+      biHTML(item.why_it, item.why_en) +
+      '<div class="feedback-actions">' +
+        '<span class="auto-note">Take a moment to read why, then continue.</span>' +
+        '<button class="next-btn" id="nextNow" type="button">Got it · Avanti →</button>' +
+      '</div>';
+    document.getElementById("nextNow").onclick = function() { sfx.click(); advanceCard(); };
+  }
+}
+
+function normalizeAnswer(s) {
+  return s.toLowerCase().trim().replace(/[.,!?;:'"«»()]/g, "").replace(/\s+/g, " ");
+}
+
+function renderUsaloCard() {
+  clearAutoTimer();
+  stopSpeech();
+  state.answered = false;
+  renderDots();
+  const list = APP_DATA.round3;
+  const item = list[state.idx];
+
+  document.getElementById("viewRoot").innerHTML =
+    '<section class="story-card">' +
+      '<div class="round-header">' +
+        '<div class="round-pill">Round 3 · Usalo! — Real Recall</div>' +
+        '<div class="card-counter">Card ' + (state.idx + 1) + ' / ' + list.length + '</div>' +
+      '</div>' +
+      '<div class="card-grid">' +
+        '<div class="art-col">' +
+          '<button class="art-frame" id="artBtn" type="button" aria-label="Tap illustration for a visual clue">' +
+            '<img src="' + imgSrc(item.img) + '" alt="Illustrated scene for recall card ' + (state.idx + 1) + '">' +
+          '</button>' +
+          '<div class="art-caption"><span>Tap picture for clue · Tocca l'immagine per un indizio</span></div>' +
+          '<div class="clue-box" id="clueBox">' + biHTML(item.clue_it, item.clue_en) + '</div>' +
+        '</div>' +
+        '<div class="work-col">' +
+          '<div class="topic-tag">Scrivi in italiano · Type from memory</div>' +
+          '<div class="sentence-box">' +
+            '<div style="margin-bottom:10px; font-size:0.92em;">' + biHTML(item.prompt_it, item.prompt_en) + '</div>' +
+            '<p class="usalo-frame">' + item.before + '<span class="blank-slot" id="blankPreview">_______</span>' + item.after + '</p>' +
+            '<div class="type-row">' +
+              '<input class="type-input" id="usaloInput" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Type the Italian expression…">' +
+              '<button class="check-btn" id="usaloCheck" type="button">Check · Controlla</button>' +
+            '</div>' +
+          '</div>' +
+          '<button class="chips-toggle" id="chipsToggle" type="button">Need word chips? · Usa le tessere</button>' +
+          '<div class="chips-tray" id="chipsTray">' +
+            item.chips.map(function(c) { return '<button class="chip-btn" type="button" data-chip="' + c + '">' + c + '</button>'; }).join("") +
+            '<button class="chip-clear" id="chipClear" type="button">Clear · Cancella</button>' +
+          '</div>' +
+          '<div class="hint-banner" id="hintBanner">' + biHTML(item.hint_it, item.hint_en) + '</div>' +
+          '<div class="feedback-banner" id="feedbackBanner" role="status" aria-live="polite"></div>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+
+  const inp = document.getElementById("usaloInput");
+  const prev = document.getElementById("blankPreview");
+  function syncPreview() { prev.textContent = inp.value.trim() ? inp.value.trim() : "_______"; }
+  inp.addEventListener("input", syncPreview);
+  inp.addEventListener("keydown", function(e) { if (e.key === "Enter") { e.preventDefault(); checkUsalo(); } });
+
+  document.getElementById("artBtn").onclick = function() { sfx.hint(); document.getElementById("clueBox").classList.toggle("show"); };
+  document.getElementById("chipsToggle").onclick = function() { sfx.click(); document.getElementById("chipsTray").classList.toggle("open"); };
+  document.querySelectorAll("[data-chip]").forEach(function(btn) {
+    btn.onclick = function() {
+      sfx.click();
+      const cur = inp.value.trim();
+      inp.value = cur ? cur + " " + btn.dataset.chip : btn.dataset.chip;
+      syncPreview();
+      inp.focus();
+    };
+  });
+  document.getElementById("chipClear").onclick = function() { sfx.click(); inp.value = ""; syncPreview(); inp.focus(); };
+  document.getElementById("usaloCheck").onclick = checkUsalo;
+}
+
+function checkUsalo() {
+  if (state.answered) return;
+  const item = APP_DATA.round3[state.idx];
+  const inp = document.getElementById("usaloInput");
+  const val = normalizeAnswer(inp.value);
+  const accepted = (item.accepted || [item.target]).map(normalizeAnswer);
+  const bare = (item.bare || []).map(normalizeAnswer);
+  const fb = document.getElementById("feedbackBanner");
+
+  if (!val) {
+    sfx.gentle();
+    fb.className = "feedback-banner show gentle";
+    fb.innerHTML = biHTML(
+      "Scrivi la risposta o usa le tessere qui sopra per iniziare!",
+      "Type your Italian answer or tap <em>Need word chips?</em> above to get started!"
+    );
+    return;
+  }
+
+  if (accepted.includes(val)) {
+    state.answered = true;
+    sfx.good();
+    markDone("r3", item.id);
+    inp.disabled = true;
+    document.getElementById("usaloCheck").disabled = true;
+    fb.className = "feedback-banner show";
+    fb.innerHTML =
+      '<div class="feedback-head"><span>Bravissimo! · Natural Italian!</span></div>' +
+      '<p style="margin:0 0 8px; font-family:Georgia,serif; font-size:1.05em;">' + item.full_it + '</p>' +
+      biHTML(item.why_it, item.why_en) +
+      '<div class="feedback-actions">' +
+        '<button class="listen-btn" id="usaloListen" type="button">Listen · Ascolta</button>' +
+        '<span class="auto-note">Moving to next card…</span>' +
+        '<button class="next-btn" id="nextNow" type="button">Next · Avanti →</button>' +
+      '</div>';
+    const lBtn = document.getElementById("usaloListen");
+    lBtn.onclick = function() { playClip(item.audio, lBtn); };
+    playClip(item.audio, lBtn);
+    document.getElementById("nextNow").onclick = function() { sfx.click(); advanceCard(); };
+    state.autoTimer = setTimeout(advanceCard, 2400);
+  } else if (bare.includes(val)) {
+    sfx.gentle();
+    fb.className = "feedback-banner show gentle";
+    fb.innerHTML =
+      '<div class="feedback-head"><span>Quasi! · Almost there!</span></div>' +
+      biHTML(
+        "La parola è giusta, ma qui in italiano serve l'espressione completa: <strong>" + item.target + "</strong>. Prova a scriverla così!",
+        "You got the right word! In this sentence, natural Italian uses <strong>" + item.target + "</strong>. Try typing that exact phrase!"
+      );
+    inp.focus();
+  } else {
+    sfx.gentle();
+    fb.className = "feedback-banner show gentle";
+    fb.innerHTML =
+      '<div class="feedback-head"><span>Riprova! · Let's model it together</span></div>' +
+      biHTML(
+        "Piccolo aiuto: " + item.hint_it + " (Oppure apri <em>Usa le tessere</em>!)",
+        "Helpful nudge: " + item.hint_en + " (Or open <em>Need word chips?</em>)"
+      );
+    inp.focus();
+  }
+}
+
+function advanceCard() {
+  clearAutoTimer();
+  stopSpeech();
+  const list = state.view === "r1" ? APP_DATA.round1 : state.view === "r2" ? APP_DATA.round2 : APP_DATA.round3;
+  if (state.idx + 1 < list.length) {
+    state.idx += 1;
+    resetVotesNow();
+    if (state.view === "r1" || state.view === "r2") renderVFCard();
+    else renderUsaloCard();
+  } else {
+    renderRoundDone();
+  }
+}
+
+function renderRoundDone() {
+  sfx.fanfare();
+  const finished = state.view;
+  state.view = "done";
+  renderDots();
+  const nextRound = finished === "r1" ? "r2" : finished === "r2" ? "r3" : null;
+  const nextLabel = nextRound === "r2"
+    ? "Continue to Round 2 · Cultura →"
+    : nextRound === "r3"
+    ? "Continue to Round 3 · Usalo! →"
+    : "Back to Home · Torna all'inizio";
+
+  document.getElementById("viewRoot").innerHTML =
+    '<section class="story-card done-box">' +
+      '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+        '<circle cx="32" cy="32" r="28" fill="#163D2C" stroke="#C8922A" stroke-width="3"/>' +
+        '<path d="M32 14L36.2 26.8L49 31L36.2 35.2L32 48L27.8 35.2L15 31L27.8 26.8L32 14Z" fill="#E7C266"/>' +
+      '</svg>' +
+      '<h2>Ottimo lavoro! · Round Complete!</h2>' +
+      '<div style="max-width:640px; margin:12px auto;">' +
+        biHTML(
+          "Hai completato tutte le carte di questo round! Puoi continuare con il round successivo o ripassare quando vuoi.",
+          "You explored every card in this round! Jump into the next round or replay anytime."
+        ) +
+      '</div>' +
+      '<div class="done-actions">' +
+        '<button class="primary-cta" id="doneNext" type="button">' + nextLabel + '</button>' +
+        '<button class="primary-cta crimson" id="doneReplay" type="button">Replay Round · Ripeti</button>' +
+      '</div>' +
+    '</section>';
+
+  document.getElementById("doneNext").onclick = function() {
+    sfx.click();
+    if (nextRound) startRound(nextRound, 0);
+    else renderHome();
+  };
+  document.getElementById("doneReplay").onclick = function() {
+    sfx.click();
+    startRound(finished, 0);
+  };
+}
+
+document.getElementById("btnHome").onclick = function() { sfx.click(); renderHome(); };
+document.getElementById("btnLang").onclick = function(e) {
+  sfx.click();
+  const order = ["both", "en", "it"];
+  state.lang = order[(order.indexOf(state.lang) + 1) % order.length];
+  document.body.setAttribute("data-lang", state.lang);
+  e.currentTarget.textContent = state.lang === "both" ? "EN + IT" : state.lang.toUpperCase();
+};
+document.getElementById("btnProjector").onclick = function(e) {
+  sfx.click();
+  state.projector = !state.projector;
+  document.body.classList.toggle("projector", state.projector);
+  e.currentTarget.classList.toggle("active", state.projector);
+  e.currentTarget.setAttribute("aria-pressed", String(state.projector));
+};
+document.getElementById("btnSound").onclick = function(e) {
+  soundOn = !soundOn;
+  e.currentTarget.textContent = soundOn ? "Sound: On" : "Sound: Off";
+  e.currentTarget.classList.toggle("active", soundOn);
+  e.currentTarget.setAttribute("aria-pressed", String(soundOn));
+  if (soundOn) sfx.click();
+};
+document.getElementById("btnHint").onclick = function() {
+  const hb = document.getElementById("hintBanner");
+  if (hb) { sfx.hint(); hb.classList.toggle("show"); }
+  else { sfx.click(); }
+};
+document.getElementById("btnVoteToggle").onclick = function(e) {
+  sfx.click();
+  state.voteOpen = !state.voteOpen;
+  document.getElementById("voteBar").classList.toggle("open", state.voteOpen);
+  e.currentTarget.classList.toggle("active", state.voteOpen);
+  e.currentTarget.setAttribute("aria-pressed", String(state.voteOpen));
+};
+document.getElementById("voteVero").onclick = function() { sfx.click(); state.votes.v += 1; updateVoteUI(); };
+document.getElementById("voteFalso").onclick = function() { sfx.click(); state.votes.f += 1; updateVoteUI(); };
+document.getElementById("voteLock").onclick = function() {
+  if (state.view !== "r1" && state.view !== "r2") return;
+  if (state.votes.v === state.votes.f) { sfx.gentle(); return; }
+  submitVF(state.votes.v > state.votes.f);
+};
+document.getElementById("voteReset").onclick = function() {
+  sfx.click();
+  if (!state.resetArmed) {
+    state.resetArmed = true;
+    updateVoteUI();
+    state.resetTimer = setTimeout(function() { state.resetArmed = false; updateVoteUI(); }, 4000);
+  } else {
+    resetVotesNow();
+  }
+};
+
+const params = new URLSearchParams(window.location.search);
+const rParam = params.get("r");
+if (rParam === "1") startRound("r1", 0);
+else if (rParam === "2") startRound("r2", 0);
+else if (rParam === "3") startRound("r3", 0);
+else renderHome();
+
+</script>
+</body>
+</html>
