@@ -508,6 +508,33 @@ document.addEventListener("click", function(e){
   if (c) copyQuestion(c.dataset.id);
 });
 
+
+const ORDER_KEY = "vof_italiano3_order_v1";
+const ORIG = { r1: APP_DATA.round1.slice(), r2: APP_DATA.round2.slice() };
+function fyShuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=a[i]; a[i]=a[j]; a[j]=tmp; } return a; }
+function maxStreak(list){ var best=0,run=0,prev=null; list.forEach(function(x){ run=(x.answer===prev)?run+1:1; prev=x.answer; if(run>best) best=run; }); return best; }
+function makeOrder(key){
+  for(var tries=0;tries<500;tries++){
+    var out;
+    if(key==="r1") out=fyShuffle(ORIG.r1);
+    else { var hol=["r2_01","r2_02","r2_03","r2_04","r2_05"]; out=fyShuffle(ORIG.r2.filter(function(x){return hol.indexOf(x.id)>=0;})).concat(fyShuffle(ORIG.r2.filter(function(x){return hol.indexOf(x.id)<0;}))); }
+    if(maxStreak(out)<=3) return out;
+  }
+  return ORIG[key].slice();
+}
+function applyOrder(key, fresh){
+  var list=null, saved={};
+  try{ saved=JSON.parse(localStorage.getItem(ORDER_KEY)||"{}")||{}; }catch(_e){ saved={}; }
+  if(!fresh && Array.isArray(saved[key]) && saved[key].length===ORIG[key].length){
+    var map={}; ORIG[key].forEach(function(x){ map[x.id]=x; });
+    var ok=saved[key].every(function(id){ return !!map[id]; });
+    if(ok) list=saved[key].map(function(id){ return map[id]; });
+  }
+  if(!list){ list=makeOrder(key); saved[key]=list.map(function(x){return x.id;}); try{ localStorage.setItem(ORDER_KEY, JSON.stringify(saved)); }catch(_e){} }
+  var arr = key==="r1" ? APP_DATA.round1 : APP_DATA.round2;
+  arr.length=0; list.forEach(function(x){ arr.push(x); });
+}
+
 const STORE_KEY = "vof_italiano3_progress_v1";
 function loadProgress() {
   try {
@@ -718,7 +745,8 @@ function renderHome() {
   });
 }
 
-function startRound(roundKey, index) {
+function startRound(roundKey, index, fresh) {
+  if (roundKey === "r1" || roundKey === "r2") applyOrder(roundKey, fresh !== false);
   clearAutoTimer();
   stopSpeech();
   state.view = roundKey;
@@ -1086,8 +1114,8 @@ document.getElementById("voteReset").onclick = function() {
 
 const params = new URLSearchParams(window.location.search);
 const rParam = params.get("r");
-if (rParam === "1") startRound("r1", 0);
-else if (rParam === "2") startRound("r2", 0);
+if (rParam === "1") startRound("r1", 0, false);
+else if (rParam === "2") startRound("r2", 0, false);
 else if (rParam === "3") startRound("r3", 0);
 else renderHome();
 
