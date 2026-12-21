@@ -543,7 +543,7 @@ function renderHome() {
           '<h1 class="hub-title">Vero o Falso: Italian Anglicisms &amp; Cultura</h1>' +
           '<div class="directions-box">' +
             biHTML(
-              "<strong>Come si gioca:</strong> Ascolta e leggi ogni frase in italiano, poi scegli <strong>VERO</strong> (usato davvero in Italia) o <strong>FALSO</strong> (inventato!). Tocca l'immagine per un indizio, oppure usa <strong>Hint</strong> in alto. Nel Round 3 scrivi o componi le espressioni vere!",
+              "<strong>Come si gioca:</strong> Ascolta e leggi ogni frase in italiano, poi scegli <strong>VERO</strong> (usato davvero in Italia) o <strong>FALSO</strong> (inventato!). Tocca l&rsquo;immagine per un indizio, oppure usa <strong>Hint</strong> in alto. Nel Round 3 scrivi o componi le espressioni vere!",
               "<strong>How to play:</strong> Listen to and read each Italian sentence, then choose <strong>VERO</strong> (really used in Italy) or <strong>FALSO</strong> (made up!). Tap any illustration for a visual clue, or tap <strong>Hint</strong> at the top. In Round 3, type or build the real expressions from memory!"
             ) +
           '</div>' +
@@ -572,7 +572,7 @@ function renderHome() {
             '<div class="round-meta">ROUND 2 · ' + r2Done + '/' + APP_DATA.round2.length + ' explored</div>' +
             '<h3>Cultura — Feste &amp; Italia</h3>' +
             '<div style="margin-top:8px; font-size:0.88em;">' +
-              biHTML("10 curiosità su Natale, Capodanno, cibo, geografia, sport e vita quotidiana.", "10 claims on December holidays, New Year's Eve, food, geography, sports &amp; daily life.") +
+              biHTML("10 curiosità su Natale, Capodanno, cibo, geografia, sport e vita quotidiana.", "10 claims on December holidays, New Year&rsquo;s Eve, food, geography, sports &amp; daily life.") +
             '</div>' +
           '</div>' +
           '<button class="primary-cta crimson" data-go="r2" type="button">Open Round 2</button>' +
@@ -640,7 +640,7 @@ function renderVFCard() {
           '<button class="art-frame" id="artBtn" type="button" aria-label="Tap illustration for a visual clue">' +
             '<img src="' + imgSrc(item.img) + '" alt="Illustrated scene for card ' + (state.idx + 1) + '">' +
           '</button>' +
-          '<div class="art-caption"><span>Tap picture for clue · Tocca l'immagine per un indizio</span></div>' +
+          '<div class="art-caption"><span>Tap picture for clue · Tocca l&rsquo;immagine per un indizio</span></div>' +
           '<div class="clue-box" id="clueBox">' + biHTML(item.clue_it, item.clue_en) + '</div>' +
         '</div>' +
         '<div class="work-col">' +
@@ -712,7 +712,7 @@ function submitVF(choice) {
     sfx.gentle();
     fb.classList.add("gentle");
     fb.innerHTML =
-      '<div class="feedback-head"><span>Ecco perché · Here's the real story</span></div>' +
+      '<div class="feedback-head"><span>Ecco perché · Here&rsquo;s the real story</span></div>' +
       biHTML(item.why_it, item.why_en) +
       '<div class="feedback-actions">' +
         '<span class="auto-note">Take a moment to read why, then continue.</span>' +
@@ -745,7 +745,7 @@ function renderUsaloCard() {
           '<button class="art-frame" id="artBtn" type="button" aria-label="Tap illustration for a visual clue">' +
             '<img src="' + imgSrc(item.img) + '" alt="Illustrated scene for recall card ' + (state.idx + 1) + '">' +
           '</button>' +
-          '<div class="art-caption"><span>Tap picture for clue · Tocca l'immagine per un indizio</span></div>' +
+          '<div class="art-caption"><span>Tap picture for clue · Tocca l&rsquo;immagine per un indizio</span></div>' +
           '<div class="clue-box" id="clueBox">' + biHTML(item.clue_it, item.clue_en) + '</div>' +
         '</div>' +
         '<div class="work-col">' +
@@ -844,7 +844,7 @@ function checkUsalo() {
     sfx.gentle();
     fb.className = "feedback-banner show gentle";
     fb.innerHTML =
-      '<div class="feedback-head"><span>Riprova! · Let's model it together</span></div>' +
+      '<div class="feedback-head"><span>Riprova! · Let&rsquo;s model it together</span></div>' +
       biHTML(
         "Piccolo aiuto: " + item.hint_it + " (Oppure apri <em>Usa le tessere</em>!)",
         "Helpful nudge: " + item.hint_en + " (Or open <em>Need word chips?</em>)"
